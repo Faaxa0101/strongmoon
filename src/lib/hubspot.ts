@@ -15,7 +15,7 @@
  *   trackFormSubmission('contact_form', { name, email, phone, trade, ... });
  */
 
-type FormPayload = Record<string, string | number | boolean>;
+type FormPayload = Record<string, string | number | boolean | readonly string[]>;
 
 declare global {
   interface Window {
