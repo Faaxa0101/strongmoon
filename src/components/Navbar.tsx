@@ -1,5 +1,6 @@
 import { ArrowRight, ChevronDown, Menu, Phone, X } from 'lucide-react'; // Phone used in mobile menu
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import '../styles/navigation.css';
 import { Link, useLocation } from 'react-router-dom';
 import { hl } from '../utils/highlightSEO';
 import logoDark from '../faaxa-dark.svg';
@@ -37,19 +38,53 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, key } = useLocation();
+  const menuButton = useRef<HTMLButtonElement | null>(null);
   const isLightHeroPage = pathname === '/services/local-seo' || pathname === '/services/local-seo/';
   const isBlackNavPage = pathname === '/services/ai-search' || pathname === '/services/ai-search/';
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleDropdown = (name: string) => {
-    setActiveDropdown(prev => prev === name ? null : name);
-  };
+  function closeMenus() {
+    setActiveDropdown(null);
+    setIsOpen(false);
+  }
+
+  useEffect(() => {
+    closeMenus();
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    desktop.addEventListener('change', closeMenus);
+    return () => desktop.removeEventListener('change', closeMenus);
+  }, [key]);
+
+  const menuOpen = isOpen || activeDropdown !== null;
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        closeMenus();
+        menuButton.current?.focus();
+      }
+    }
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
+  function dropdownProps(name: string) {
+    return {
+      'aria-expanded': activeDropdown === name,
+      'aria-controls': activeDropdown === name ? name : undefined,
+      onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
+        menuButton.current = e.currentTarget;
+        setActiveDropdown(prev => prev === name ? null : name);
+      },
+    };
+  }
 
   const scrolled = isScrolled || isOpen;
   const navBg = isBlackNavPage ? 'bg-zinc-950' : scrolled ? 'bg-white shadow-md' : 'bg-transparent';
@@ -67,10 +102,13 @@ export default function Navbar() {
 
   return (
     <>
-      {activeDropdown && (
-        <div className="fixed inset-0 z-40" onClick={() => setActiveDropdown(null)} />
-      )}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${navBg}`}>
+      {menuOpen && <div className="fixed inset-0 z-40" onClick={closeMenus} />}
+      <nav
+        className={`site-nav fixed top-0 left-0 right-0 z-50 ${navBg}`}
+        onBlur={event => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeMenus();
+        }}
+      >
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="flex items-center h-[74px] sm:h-20 lg:h-[88px] pt-[7px] sm:pt-0">
             {/* Centered nav group: logo + links + CTA */}
@@ -80,11 +118,11 @@ export default function Navbar() {
                   <img src={currentLogo} alt="FAAXA Logo" className="h-[39px] md:h-[53px] w-auto transition-all duration-300" />
                 </Link>
                 <div className="relative">
-                  <button onClick={() => toggleDropdown('who-we-serve')} className={`flex items-center gap-1 px-8 py-2 text-xl font-normal whitespace-nowrap transition-colors ${activeDropdown === 'who-we-serve' ? activeText : textColor}`}>
+                  <button {...dropdownProps('who-we-serve')} className={`flex items-center gap-1 px-8 py-2 text-xl font-normal whitespace-nowrap transition-colors ${activeDropdown === 'who-we-serve' ? activeText : textColor}`}>
                     Who We Serve <ChevronDown className="w-4 h-4" />
                   </button>
                   {activeDropdown === 'who-we-serve' && (
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-2xl shadow-2xl p-6 z-50 w-[440px]">
+                    <div id="who-we-serve" className="nav-dropdown absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-2xl p-6 z-50 w-[440px]">
                       <div className="grid grid-cols-2 gap-x-10 gap-y-4 mb-5">
                         {whoWeServeItems.map(item => (
                           <Link key={item.href} to={item.href} onClick={() => setActiveDropdown(null)} className="text-zinc-900 font-semibold text-sm hover:text-primary-600 transition-colors">{hl(item.label)}</Link>
@@ -95,11 +133,11 @@ export default function Navbar() {
                   )}
                 </div>
                 <div className="relative">
-                  <button onClick={() => toggleDropdown('solutions')} className={`flex items-center gap-1 px-8 py-2 text-xl font-normal whitespace-nowrap transition-colors ${activeDropdown === 'solutions' ? activeText : textColor}`}>
+                  <button {...dropdownProps('solutions')} className={`flex items-center gap-1 px-8 py-2 text-xl font-normal whitespace-nowrap transition-colors ${activeDropdown === 'solutions' ? activeText : textColor}`}>
                     Solutions <ChevronDown className="w-4 h-4" />
                   </button>
                   {activeDropdown === 'solutions' && (
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-2xl shadow-2xl p-6 z-50 w-[400px]">
+                    <div id="solutions" className="nav-dropdown absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-2xl p-6 z-50 w-[400px]">
                       <div className="grid grid-cols-2 gap-x-10 gap-y-4 mb-5">
                         {solutionsItems.map(item => (
                           <Link key={item.href} to={item.href} onClick={() => setActiveDropdown(null)} className="text-zinc-900 font-semibold text-sm hover:text-primary-600 transition-colors">{hl(item.label)}</Link>
@@ -110,11 +148,11 @@ export default function Navbar() {
                   )}
                 </div>
                 <div className="relative">
-                  <button onClick={() => toggleDropdown('pricing')} className={`flex items-center gap-1 px-8 py-2 text-xl font-normal whitespace-nowrap transition-colors ${activeDropdown === 'pricing' ? activeText : textColor}`}>
+                  <button {...dropdownProps('pricing')} className={`flex items-center gap-1 px-8 py-2 text-xl font-normal whitespace-nowrap transition-colors ${activeDropdown === 'pricing' ? activeText : textColor}`}>
                     Growth Plans <ChevronDown className="w-4 h-4" />
                   </button>
                   {activeDropdown === 'pricing' && (
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-2xl shadow-2xl p-5 z-50 w-[320px]">
+                    <div id="pricing" className="nav-dropdown absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-2xl p-5 z-50 w-[320px]">
                       <div className="space-y-2">
                         {pricingItems.map(item => (
                           <Link key={item.href} to={item.href} onClick={() => setActiveDropdown(null)} className="block p-3 rounded-xl hover:bg-zinc-50 transition-colors group">
@@ -136,7 +174,17 @@ export default function Navbar() {
                 <Link to="/">
                   <img src={mobileLogo} alt="FAAXA Logo" className="h-[57px] w-auto transition-all duration-300" />
                 </Link>
-                <button onClick={() => setIsOpen(!isOpen)} className={`p-2 -mr-2 transition-colors ${mobileIconColorFinal}`}>
+                <button
+                  type="button"
+                  aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                  aria-expanded={isOpen}
+                  aria-controls={isOpen ? 'mobile-navigation' : undefined}
+                  onClick={event => {
+                    menuButton.current = event.currentTarget;
+                    setIsOpen(prev => !prev);
+                  }}
+                  className={`grid size-[44px] -mr-2 place-items-center transition-colors ${mobileIconColorFinal}`}
+                >
                   {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                 </button>
               </div>
@@ -146,7 +194,7 @@ export default function Navbar() {
           {!scrolled && <div className="hidden lg:block max-w-7xl mx-auto h-px bg-primary-500/30" />}
         </div>
         {isOpen && (
-          <div className="lg:hidden bg-white border-t border-zinc-100 shadow-xl overflow-y-auto max-h-[80vh]">
+          <div id="mobile-navigation" className="lg:hidden bg-white border-t border-zinc-100 shadow-xl overflow-y-auto">
             <div className="px-4 pt-3 pb-6">
               {/* Who We Serve */}
               <div className="mb-4">

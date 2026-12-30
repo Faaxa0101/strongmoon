@@ -154,9 +154,6 @@ export default function CompanyPage() {
 
       {/* Why European = Advantage */}
       <section className="faaxa-body decision company-advantage decision-dark relative z-10 bg-zinc-950 text-white py-20 sm:py-28 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-1/4 w-[500px] h-[400px] bg-primary-500/8 rounded-full blur-[120px]" />
-        </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-500 mb-5">The honest answer</p>
@@ -203,7 +200,7 @@ export default function CompanyPage() {
             {stats.map((s, i) => (
               <div key={i}
                 className="company-metric">
-                <p className="text-4xl sm:text-5xl font-black text-zinc-950 tracking-tight mb-2">{s.value}</p>
+                <p className="text-4xl sm:text-5xl font-bold text-zinc-950 tracking-tight mb-2">{s.value}</p>
                 <p className="text-sm font-bold text-zinc-800 mb-1">{s.label}</p>
                 <p className="text-xs text-zinc-400">{s.sub}</p>
               </div>
@@ -214,9 +211,6 @@ export default function CompanyPage() {
 
       {/* Values */}
       <section className="faaxa-body decision company-values decision-dark relative z-10 bg-zinc-950 py-14 sm:py-32 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[400px] bg-blue-600/10 rounded-full blur-[120px]" />
-        </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-500 mb-5">Our values</p>

@@ -127,15 +127,16 @@ const faqSchema = {
 };
 
 export default function ContactPage() {
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
 
   useEffect(() => {
-    if (hash === '#contact-form') {
-      setTimeout(() => {
-        document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
-    }
-  }, [hash]);
+    if (hash !== '#contact-form') return;
+    // A repeat click on the booking link creates a new entry with the same hash.
+    const timer = window.setTimeout(() => {
+      document.getElementById('contact-form')?.scrollIntoView({ block: 'start' });
+    }, 100);
+    return () => window.clearTimeout(timer);
+  }, [hash, key]);
 
   const [form, setForm] = useState({
     name: '',
@@ -790,7 +791,6 @@ export default function ContactPage() {
           </div>
 
         </div>
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary-500/5 rounded-full blur-[120px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
       </section>
 
       {/* Bottom CTA */}

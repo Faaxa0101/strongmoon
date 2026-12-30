@@ -6,7 +6,7 @@ import { ThreadsLogoIcon } from '@phosphor-icons/react/dist/csr/ThreadsLogo';
 import { Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { hl } from '../utils/highlightSEO';
-import logoDark from '../faaxa-dark.svg';
+import logoLight from '../faaxa-light.svg';
 import '../styles/footer.css';
 
 export default function Footer() {
@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="footer-groups">
           <div className="footer-brand">
             <Link to="/">
-              <img src={logoDark} alt="FAAXA Logo" width="142" height="55" />
+              <img src={logoLight} alt="FAAXA Logo" width="142" height="55" />
             </Link>
             <p>The only full-service growth system built exclusively for contractors and home service businesses.</p>
             <div className="footer-social">

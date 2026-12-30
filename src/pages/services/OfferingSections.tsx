@@ -11,7 +11,7 @@ export function Benefits({ items, numbered = false }: { items: Feature[]; number
     <ul className="offer-benefits">
       {items.map(({ title, desc }, i) => (
         <li key={title}>
-          <span aria-hidden="true">{numbered ? String(i + 1).padStart(2, '0') : <Check size={19} strokeWidth={3} />}</span>
+          <span aria-hidden="true">{numbered ? String(i + 1).padStart(2, '0') : <Check size={16} strokeWidth={2} />}</span>
           <div><h3>{title}</h3><p>{desc}</p></div>
         </li>
       ))}

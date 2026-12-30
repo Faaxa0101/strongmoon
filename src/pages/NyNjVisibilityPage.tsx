@@ -1,5 +1,5 @@
 import '../styles/conversion.css';
-import { Fragment, useState } from 'react';
+import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'motion/react';
 import HubSpotTracking from '../components/HubSpotTracking';
@@ -94,6 +94,15 @@ export default function NyNjVisibilityPage() {
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [showModal, setShowModal] = useState(false);
+  const bookingRef = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const dialog = bookingRef.current;
+    if (!showModal || !dialog) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [showModal]);
+
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -252,21 +261,21 @@ export default function NyNjVisibilityPage() {
               <div className="hidden sm:block h-8 w-px bg-zinc-200" />
 
               <div className="flex items-center gap-2 text-sm">
-                <span className="font-black text-zinc-950">50+</span>
+                <span className="font-bold text-zinc-950">50+</span>
                 <span className="text-zinc-600">contractors audited</span>
               </div>
 
               <div className="hidden sm:block h-8 w-px bg-zinc-200" />
 
               <div className="flex items-center gap-2 text-sm">
-                <span className="font-black text-zinc-950">10+</span>
+                <span className="font-bold text-zinc-950">10+</span>
                 <span className="text-zinc-600">trades served</span>
               </div>
 
               <div className="hidden sm:block h-8 w-px bg-zinc-200" />
 
               <div className="flex items-center gap-2 text-sm">
-                <span className="font-black text-primary-600">90-day</span>
+                <span className="font-bold text-primary-600">90-day</span>
                 <span className="text-zinc-600">results guarantee</span>
               </div>
             </div>
@@ -277,7 +286,7 @@ export default function NyNjVisibilityPage() {
         <section className="faaxa-body decision audit-problem decision-paper bg-zinc-50 py-20 sm:py-28">
           <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-600 mb-4">If this sounds familiar</p>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 leading-tight mb-6">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 leading-tight mb-6">
               Your Phone Isn't Ringing<br className="hidden sm:block" /> Like It Used To.
             </h2>
             <p className="text-base sm:text-lg text-zinc-600 max-w-2xl mx-auto leading-relaxed mb-14">
@@ -307,7 +316,7 @@ export default function NyNjVisibilityPage() {
                   className="bg-white rounded-2xl ring-1 ring-black/[0.05] p-6 sm:p-8 text-left"
                 >
                   <div className="text-2xl mb-4">{p.icon}</div>
-                  <h3 className="text-lg font-black text-zinc-950 mb-2 leading-tight">{p.title}</h3>
+                  <h3 className="text-lg font-bold text-zinc-950 mb-2 leading-tight">{p.title}</h3>
                   <p className="text-sm text-zinc-600 leading-relaxed">{p.body}</p>
                 </div>
               ))}
@@ -317,16 +326,14 @@ export default function NyNjVisibilityPage() {
 
         {/* ─── SECTION 3.5: COST OF WAITING (urgency math) ─── */}
         <section className="faaxa-body decision audit-cost decision-dark relative bg-zinc-950 text-white py-20 sm:py-28 overflow-hidden">
-          <div className="absolute top-0 left-1/3 w-[600px] h-[400px] bg-red-500/10 rounded-full blur-[140px] pointer-events-none" />
-          <div className="absolute bottom-0 right-0 w-[400px] h-[300px] bg-primary-500/10 rounded-full blur-[100px] pointer-events-none" />
 
           <div className="relative max-w-5xl mx-auto px-5 sm:px-8">
             <div className="text-center mb-14">
               <div className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded-full px-3 py-1.5 mb-6">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
-                <span className="text-[11px] font-black tracking-[0.18em] uppercase text-red-300">Happening right now in your zip code</span>
+                <span className="text-[11px] font-bold tracking-[0.18em] uppercase text-red-300">Happening right now in your zip code</span>
               </div>
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-[-0.01em] leading-[1.06] mb-6 max-w-3xl mx-auto">
+              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.01em] leading-[1.06] mb-6 max-w-3xl mx-auto">
                 Every Week You Wait,<br className="hidden sm:block" />{' '}
                 <span className="text-primary-500">Another Contractor Takes Your Spot.</span>
               </h2>
@@ -356,10 +363,10 @@ export default function NyNjVisibilityPage() {
               ].map((s, i) => (
                 <div
                   key={s.label}
-                  className="bg-white/[0.04] border border-white/10 rounded-2xl p-7 sm:p-8 text-left backdrop-blur"
+                  className="bg-white/[0.04] border border-white/10 rounded-2xl p-7 sm:p-8 text-left"
                 >
-                  <p className="text-4xl sm:text-5xl font-black text-primary-500 tracking-[-0.02em] leading-none mb-2">{s.big}</p>
-                  <p className="text-xs font-black uppercase tracking-[0.14em] text-white/60 mb-4">{s.label}</p>
+                  <p className="text-4xl sm:text-5xl font-bold text-primary-500 tracking-[-0.02em] leading-none mb-2">{s.big}</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/60 mb-4">{s.label}</p>
                   <p className="text-sm text-white/70 leading-relaxed">{s.body}</p>
                 </div>
               ))}
@@ -368,11 +375,11 @@ export default function NyNjVisibilityPage() {
             {/* Early-mover frame */}
             <div className="bg-primary-500/8 border border-primary-500/30 rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto text-center">
               <p className="text-base sm:text-lg text-white/90 leading-relaxed">
-                <span className="font-black text-primary-500">The good news:</span> this isn't extinction, it's a window. The contractors who get audited and start fixing gaps in the next 90 days will own their zip code's AI shortlist for the next decade. The ones who wait will pay to dislodge them.
+                <span className="font-bold text-primary-500">The good news:</span> this isn't extinction, it's a window. The contractors who get audited and start fixing gaps in the next 90 days will own their zip code's AI shortlist for the next decade. The ones who wait will pay to dislodge them.
               </p>
               <button
                 onClick={openBooking}
-                className="mt-6 inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-7 pr-3 py-3.5 rounded-full font-black text-base sm:text-lg transition-all group"
+                className="mt-6 inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-7 pr-3 py-3.5 rounded-full font-bold text-base sm:text-lg transition-all group"
               >
                 Get In Front Of The Wave
                 <span className="w-10 h-10 rounded-full bg-zinc-900/15 flex items-center justify-center group-hover:bg-zinc-900/25 transition-all">
@@ -387,7 +394,7 @@ export default function NyNjVisibilityPage() {
         <section className="faaxa-body decision audit-offer bg-white py-20 sm:py-28">
           <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-600 mb-4">The offer</p>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 leading-tight mb-12">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 leading-tight mb-12">
               Here's What You Get, Free, No Strings Attached
             </h2>
 
@@ -397,19 +404,19 @@ export default function NyNjVisibilityPage() {
                   key={item}
                   className="flex items-start gap-4 bg-zinc-50 ring-1 ring-black/[0.04] rounded-2xl p-5"
                 >
-                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary-500 text-zinc-900 flex items-center justify-center text-sm font-black">✓</span>
+                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary-500 text-zinc-900 flex items-center justify-center text-sm font-bold">✓</span>
                   <span className="text-base text-zinc-800 leading-snug font-semibold">{item}</span>
                 </li>
               ))}
             </ul>
 
             <p className="text-lg sm:text-xl font-bold text-zinc-700 mb-8">
-              Total value: <span className="line-through text-zinc-400">$497</span>. Yours <span className="text-primary-600 font-black">FREE</span>.
+              Total value: <span className="line-through text-zinc-400">$497</span>. Yours <span className="text-primary-600 font-bold">FREE</span>.
             </p>
 
             <button
               onClick={openBooking}
-              className="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-7 pr-3 py-3.5 rounded-full font-black text-base sm:text-lg transition-all group"
+              className="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-7 pr-3 py-3.5 rounded-full font-bold text-base sm:text-lg transition-all group"
             >
               Claim My Free Audit
               <span className="w-10 h-10 rounded-full bg-zinc-900/15 flex items-center justify-center group-hover:bg-zinc-900/25 transition-all">
@@ -421,17 +428,16 @@ export default function NyNjVisibilityPage() {
 
         {/* ─── SECTION 5: SCARCITY BLOCK ─── */}
         <section className="faaxa-body decision audit-availability decision-dark relative bg-zinc-950 text-white py-20 sm:py-28 overflow-hidden">
-          <div className="absolute top-0 left-1/3 w-[500px] h-[400px] bg-primary-500/10 rounded-full blur-[120px] pointer-events-none" />
 
           <div className="relative max-w-3xl mx-auto px-5 sm:px-8 text-center">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-500 mb-4">Scarcity</p>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-12">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight mb-12">
               We Only Audit 10 Businesses Per Month.
             </h2>
 
-            <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-6 sm:p-8 mb-10 backdrop-blur">
+            <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-6 sm:p-8 mb-10">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-black uppercase tracking-[0.18em] text-white/50">This month</span>
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-white/50">This month</span>
                 <span className="text-sm font-bold text-white">{SPOTS_TAKEN} of {SPOTS_TOTAL} spots taken</span>
               </div>
 
@@ -446,7 +452,7 @@ export default function NyNjVisibilityPage() {
 
               <div className="flex items-center justify-between text-xs">
                 <span className="text-white/40">Taken</span>
-                <span className="text-primary-500 font-black">{SPOTS_LEFT} spots left</span>
+                <span className="text-primary-500 font-bold">{SPOTS_LEFT} spots left</span>
               </div>
             </div>
 
@@ -456,7 +462,7 @@ export default function NyNjVisibilityPage() {
 
             <button
               onClick={openBooking}
-              className="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-7 pr-3 py-3.5 rounded-full font-black text-base sm:text-lg transition-all group"
+              className="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-7 pr-3 py-3.5 rounded-full font-bold text-base sm:text-lg transition-all group"
             >
               Secure My Spot Now
               <span className="w-10 h-10 rounded-full bg-zinc-900/15 flex items-center justify-center group-hover:bg-zinc-900/25 transition-all">
@@ -470,7 +476,7 @@ export default function NyNjVisibilityPage() {
         <section className="faaxa-body decision audit-steps bg-white py-20 sm:py-28">
           <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-600 mb-4">How it works</p>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 leading-tight mb-14">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 leading-tight mb-14">
               3 Steps. 30 Minutes. Zero Fluff.
             </h2>
 
@@ -480,10 +486,10 @@ export default function NyNjVisibilityPage() {
                   <div
                     className="bg-zinc-50 ring-1 ring-black/[0.05] rounded-2xl p-6 sm:p-8 text-center"
                   >
-                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-500 text-zinc-900 text-xl font-black mb-4">
+                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-500 text-zinc-900 text-xl font-bold mb-4">
                       {s.n}
                     </div>
-                    <h3 className="text-lg font-black text-zinc-950 mb-2">{s.title}</h3>
+                    <h3 className="text-lg font-bold text-zinc-950 mb-2">{s.title}</h3>
                     <p className="text-sm text-zinc-600 leading-relaxed">{s.desc}</p>
                   </div>
                   {i < steps.length - 1 && (
@@ -503,7 +509,7 @@ export default function NyNjVisibilityPage() {
         <section className="faaxa-body decision audit-stories decision-paper bg-zinc-50 py-20 sm:py-28">
           <div className="max-w-5xl mx-auto px-5 sm:px-8">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-600 mb-4 text-center">Social proof</p>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 leading-tight text-center mb-14">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 leading-tight text-center mb-14">
               Real Businesses. Real Results.
             </h2>
 
@@ -524,7 +530,7 @@ export default function NyNjVisibilityPage() {
                     "{t.quote}"
                   </p>
                   <div className="border-t border-zinc-100 pt-4">
-                    <p className="text-sm font-black text-zinc-950">{t.name}</p>
+                    <p className="text-sm font-bold text-zinc-950">{t.name}</p>
                     <p className="text-xs text-zinc-500">{t.role}</p>
                   </div>
                 </div>
@@ -537,7 +543,7 @@ export default function NyNjVisibilityPage() {
         <section className="faaxa-body decision audit-faq bg-white py-20 sm:py-28">
           <div className="max-w-3xl mx-auto px-5 sm:px-8">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-600 mb-4 text-center">FAQ</p>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 leading-tight text-center mb-14">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 leading-tight text-center mb-14">
               You're Probably Wondering...
             </h2>
 
@@ -557,10 +563,9 @@ export default function NyNjVisibilityPage() {
 
         {/* ─── SECTION 9: FINAL CTA ─── */}
         <section className="faaxa-body decision decision-close decision-dark relative bg-zinc-950 text-white overflow-hidden py-24 sm:py-32">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-primary-500/10 rounded-full blur-[140px] pointer-events-none" />
 
           <div className="relative max-w-3xl mx-auto px-5 sm:px-8 text-center">
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-[-0.02em] leading-[1.06] mb-6">
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.02em] leading-[1.06] mb-6">
               Don't Wait Until 2027 to Find Out You're <span className="text-primary-500">Invisible.</span>
             </h2>
             <p className="text-base sm:text-xl text-zinc-300 leading-relaxed mb-10 max-w-xl mx-auto">
@@ -568,7 +573,7 @@ export default function NyNjVisibilityPage() {
             </p>
             <button
               onClick={openBooking}
-              className="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-8 pr-3 py-4 rounded-full font-black text-base sm:text-xl transition-all group shadow-2xl shadow-primary-500/20"
+              className="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-8 pr-3 py-4 rounded-full font-bold text-base sm:text-xl transition-all group"
             >
               Book My Free AI Visibility Audit Now
               <span className="w-11 h-11 rounded-full bg-zinc-900/15 flex items-center justify-center group-hover:bg-zinc-900/25 transition-all">
@@ -596,19 +601,22 @@ export default function NyNjVisibilityPage() {
 
         {/* ─── BOOKING MODAL ─── */}
         {showModal && (
-          <div
-            className="fixed inset-0 z-50 bg-zinc-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
-            onClick={() => setShowModal(false)}
+          <dialog
+            ref={bookingRef}
+            className="audit-dialog"
+            aria-labelledby="audit-heading"
+            onClose={() => setShowModal(false)}
+            onClick={() => bookingRef.current?.close()}
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.25 }}
-              className="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl my-8"
+              className="relative bg-white p-6 sm:p-8"
               onClick={(e) => e.stopPropagation()}
             >
               <button
-                onClick={() => setShowModal(false)}
+                onClick={() => bookingRef.current?.close()}
                 className="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-500 transition-colors"
                 aria-label="Close"
               >
@@ -620,21 +628,21 @@ export default function NyNjVisibilityPage() {
                   <div className="w-14 h-14 rounded-full bg-primary-500/15 flex items-center justify-center mx-auto mb-5">
                     <svg className="w-7 h-7 text-primary-600" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-11" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </div>
-                  <h3 className="text-2xl font-black text-zinc-950 mb-3">Your spot is reserved.</h3>
+                  <h3 id="audit-heading" className="text-2xl font-semibold text-zinc-950 mb-3">Your spot is reserved.</h3>
                   <p className="text-sm text-zinc-600 leading-relaxed mb-6">
                     Check your email inside 24 hours. We will send your audit booking link and start pulling your data.
                   </p>
                   <button
-                    onClick={() => setShowModal(false)}
-                    className="text-sm font-black text-primary-600 hover:text-primary-700"
+                    onClick={() => bookingRef.current?.close()}
+                    className="text-sm font-semibold text-primary-600 hover:text-primary-700"
                   >
                     Close
                   </button>
                 </div>
               ) : (
                 <>
-                  <p className="text-[11px] font-black uppercase tracking-[0.18em] text-primary-600 mb-2">{SPOTS_LEFT} spots left this month</p>
-                  <h3 className="text-2xl font-black text-zinc-950 leading-tight mb-2">Reserve your free audit.</h3>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-600 mb-2">{SPOTS_LEFT} spots left this month</p>
+                  <h3 id="audit-heading" className="text-2xl font-semibold text-zinc-950 leading-tight mb-2">Reserve your free audit.</h3>
                   <p className="text-sm text-zinc-500 mb-6">Four fields. We do the rest.</p>
 
                   <form onSubmit={handleSubmit} className="space-y-3">
@@ -642,6 +650,8 @@ export default function NyNjVisibilityPage() {
                       required
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      aria-label="Your name"
+                      autoComplete="name"
                       placeholder="Your name"
                       className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-white text-zinc-900 placeholder:text-zinc-400 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all"
                     />
@@ -649,6 +659,8 @@ export default function NyNjVisibilityPage() {
                       required
                       value={form.company}
                       onChange={(e) => setForm({ ...form, company: e.target.value })}
+                      aria-label="Company name"
+                      autoComplete="organization"
                       placeholder="Company name"
                       className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-white text-zinc-900 placeholder:text-zinc-400 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all"
                     />
@@ -657,6 +669,8 @@ export default function NyNjVisibilityPage() {
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      aria-label="Email"
+                      autoComplete="email"
                       placeholder="Email"
                       className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-white text-zinc-900 placeholder:text-zinc-400 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all"
                     />
@@ -665,13 +679,15 @@ export default function NyNjVisibilityPage() {
                       type="tel"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      aria-label="Phone"
+                      autoComplete="tel"
                       placeholder="Phone"
                       className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-white text-zinc-900 placeholder:text-zinc-400 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all"
                     />
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full bg-primary-500 hover:bg-primary-400 disabled:opacity-60 text-zinc-900 font-black py-4 rounded-full transition-colors text-base"
+                      className="w-full bg-primary-500 hover:bg-primary-400 disabled:opacity-60 text-zinc-900 font-semibold py-4 rounded-full transition-colors text-base"
                     >
                       {submitting ? 'Reserving...' : 'Reserve My Spot'}
                     </button>
@@ -682,7 +698,7 @@ export default function NyNjVisibilityPage() {
                 </>
               )}
             </motion.div>
-          </div>
+          </dialog>
         )}
       </div>
     </>

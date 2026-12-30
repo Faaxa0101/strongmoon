@@ -233,32 +233,30 @@ export default function PilotPage() {
             className="bg-zinc-950 rounded-3xl p-8 sm:p-14 text-center mb-12 relative overflow-hidden ring-1 ring-white/5">
             {/* Grid pattern */}
             <div className="absolute inset-0 opacity-[0.06] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary-500/12 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute bottom-0 right-0 w-[300px] h-[200px] bg-blue-500/8 rounded-full blur-[80px] pointer-events-none" />
 
             <div className="relative">
               {/* Verified tag */}
               <div className="inline-flex items-center gap-2 bg-primary-500/10 border border-primary-500/25 rounded-full px-3 py-1 mb-6">
                 <svg className="w-3 h-3 text-primary-500" viewBox="0 0 12 12" fill="none"><path d="M6 1l1.5 3L11 4.5 8.5 7 9 10.5 6 9l-3 1.5L3.5 7 1 4.5 4.5 4 6 1z" fill="currentColor"/></svg>
-                <span className="text-[10px] font-black uppercase tracking-[0.18em] text-primary-400">Pilot offer · United States</span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary-400">Pilot offer · United States</span>
               </div>
 
-              <p className="text-5xl sm:text-7xl lg:text-8xl font-black text-primary-500 tracking-[-0.04em] mb-3 leading-none">Free for 90 days</p>
-              <p className="text-xl sm:text-2xl font-black text-white tracking-tight mb-2">Full system. Zero cost.</p>
+              <p className="text-5xl sm:text-7xl lg:text-8xl font-bold text-primary-500 tracking-[-0.04em] mb-3 leading-none">Free for 90 days</p>
+              <p className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">Full system. Zero cost.</p>
               <p className="text-sm text-zinc-400 mb-8">Our full Dominance plan, all six services, for 3 months</p>
 
               {/* Stat row — bigger numbers, labeled columns */}
               <div className="grid grid-cols-3 gap-px bg-white/8 rounded-2xl overflow-hidden max-w-xl mx-auto">
                 <div className="bg-zinc-950 px-4 py-5">
-                  <p className="text-3xl sm:text-4xl font-black text-white/40 leading-none mb-1 line-through decoration-red-500/60">{SPOTS_TOTAL}</p>
+                  <p className="text-3xl sm:text-4xl font-bold text-white/40 leading-none mb-1 line-through decoration-red-500/60">{SPOTS_TOTAL}</p>
                   <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/50">pilot full</p>
                 </div>
                 <div className="bg-zinc-950 px-4 py-5">
-                  <p className="text-3xl sm:text-4xl font-black text-primary-500 leading-none mb-1">{SPOTS_CLAIMED}</p>
+                  <p className="text-3xl sm:text-4xl font-bold text-primary-500 leading-none mb-1">{SPOTS_CLAIMED}</p>
                   <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/50">claimed</p>
                 </div>
                 <div className="bg-zinc-950 px-4 py-5">
-                  <p className="text-3xl sm:text-4xl font-black text-white leading-none mb-1">90<span className="text-lg text-white/50">d</span></p>
+                  <p className="text-3xl sm:text-4xl font-bold text-white leading-none mb-1">90<span className="text-lg text-white/50">d</span></p>
                   <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/50">engagement</p>
                 </div>
               </div>
@@ -268,22 +266,20 @@ export default function PilotPage() {
           {/* Deal — Hormozi emphasis hierarchy: FREE + GUARANTEE are hero, the other two are supporting */}
           <div className="rounded-3xl overflow-hidden ring-1 ring-white/5">
             <div className="bg-zinc-950 p-6 sm:p-10 relative">
-              <div className="absolute top-0 right-0 w-[500px] h-[300px] bg-primary-500/8 rounded-full blur-[120px] pointer-events-none" />
 
               <div className="relative">
                 <div className="flex items-center gap-3 mb-8">
                   <div className="h-px w-8 bg-primary-500" />
-                  <p className="text-[11px] font-black tracking-[0.22em] uppercase text-primary-500">The deal</p>
+                  <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-primary-500">The deal</p>
                 </div>
 
                 {/* HERO ROW 1: You pay — FREE dominates */}
                 <div
-                  className="relative mb-4 rounded-3xl bg-gradient-to-br from-primary-500 to-primary-400 p-6 sm:p-10 overflow-hidden">
-                  <div className="absolute -top-10 -right-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+                  className="relative mb-4 rounded-3xl bg-primary-500 p-6 sm:p-10 overflow-hidden">
                   <div className="relative grid sm:grid-cols-[1fr_auto] gap-6 items-center">
                     <div>
-                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-900/60 mb-2">You pay</p>
-                      <p className="text-6xl sm:text-8xl font-black text-zinc-950 tracking-[-0.05em] leading-[0.85] mb-3">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-900/60 mb-2">You pay</p>
+                      <p className="text-6xl sm:text-8xl font-bold text-zinc-950 tracking-[-0.05em] leading-[0.85] mb-3">
                         $0<span className="text-zinc-950/40">.00</span>
                       </p>
                       <p className="text-sm sm:text-base font-bold text-zinc-950/80 leading-snug max-w-md">
@@ -292,8 +288,8 @@ export default function PilotPage() {
                     </div>
                     {/* Offer anchor */}
                     <div className="flex sm:flex-col items-center gap-3 sm:gap-1 sm:text-right border-t sm:border-t-0 sm:border-l border-zinc-950/15 pt-4 sm:pt-0 sm:pl-6">
-                      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-zinc-950/60">For</p>
-                      <p className="text-2xl sm:text-3xl font-black text-zinc-950/60 tracking-tight">90 days</p>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-950/60">For</p>
+                      <p className="text-2xl sm:text-3xl font-bold text-zinc-950/60 tracking-tight">90 days</p>
                     </div>
                   </div>
                 </div>
@@ -310,7 +306,7 @@ export default function PilotPage() {
                         <svg className="w-4 h-4" viewBox="0 0 24 24">{line.svg}</svg>
                       </div>
                       <div>
-                        <p className="text-xs font-black uppercase tracking-[0.15em] text-primary-500 mb-1.5">{line.bold}</p>
+                        <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary-500 mb-1.5">{line.bold}</p>
                         <p className="text-sm text-zinc-300 leading-relaxed">{line.rest}</p>
                       </div>
                     </div>
@@ -324,9 +320,9 @@ export default function PilotPage() {
                   {/* Corner stamp */}
                   <div className="promise-mark absolute top-6 right-6 sm:top-8 sm:right-8 hidden sm:flex items-center justify-center w-20 h-20 rounded-full border-2 border-primary-500/40 text-primary-500 rotate-[8deg]">
                     <div className="text-center">
-                      <p className="text-[8px] font-black uppercase tracking-[0.18em] leading-tight">Signed</p>
-                      <p className="text-[10px] font-black uppercase tracking-[0.15em] leading-tight">90-day</p>
-                      <p className="text-[8px] font-black uppercase tracking-[0.18em] leading-tight">promise</p>
+                      <p className="text-[8px] font-bold uppercase tracking-[0.18em] leading-tight">Signed</p>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.15em] leading-tight">90-day</p>
+                      <p className="text-[8px] font-bold uppercase tracking-[0.18em] leading-tight">promise</p>
                     </div>
                   </div>
 
@@ -336,12 +332,12 @@ export default function PilotPage() {
                         <svg className="w-6 h-6 text-primary-500" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V6l-8-4z" stroke="currentColor" strokeWidth="2" fill="none"/><path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg>
                       </div>
                       <div>
-                        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary-500">The guarantee</p>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-500">The guarantee</p>
                         <p className="text-xs text-zinc-500">We eat the risk. You do not.</p>
                       </div>
                     </div>
 
-                    <p className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-[1.1] mb-5">
+                    <p className="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-[1.1] mb-5">
                       No measurable lead growth in <span className="text-primary-500">90 days</span>?<br />
                       <span className="text-white/70">You keep everything. We walk.</span>
                     </p>
@@ -366,14 +362,12 @@ export default function PilotPage() {
 
             <div className="bg-gradient-to-r from-zinc-900 via-zinc-900/80 to-zinc-900 flex items-center gap-4 px-6 sm:px-10 py-4 border-y border-white/5">
               <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-              <span className="text-[11px] font-black tracking-[0.22em] uppercase text-primary-500 text-center text-balance">What this looks like in practice</span>
+              <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-primary-500 text-center text-balance">What this looks like in practice</span>
               <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
             </div>
 
             {/* Result card */}
             <div className="bg-zinc-950 p-6 sm:p-10 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-[400px] h-[250px] bg-primary-500/10 rounded-full blur-[100px] pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-[200px] h-[150px] bg-green-500/5 rounded-full blur-[80px] pointer-events-none" />
 
               <div className="relative">
                 {/* Attribution strip */}
@@ -382,27 +376,27 @@ export default function PilotPage() {
                     <svg className="w-5 h-5 text-primary-500" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 7v5c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V7l-8-5z" stroke="currentColor" strokeWidth="1.5"/></svg>
                   </div>
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.18em] text-zinc-500">Case study · verified</p>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">Case study · verified</p>
                     <p className="text-sm font-bold text-white">Roofing contractor · Texas</p>
                   </div>
                 </div>
 
                 {/* Headline */}
-                <p className="text-xl sm:text-2xl font-black text-white leading-[1.2] mb-6 max-w-2xl">
+                <p className="text-xl sm:text-2xl font-bold text-white leading-[1.2] mb-6 max-w-2xl">
                   From 3 leads a month to a phone that would not stop ringing.
                 </p>
 
                 {/* Before / After transformation row */}
                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-5 mb-6 max-w-xl">
                   <div className="bg-white/[0.04] border border-white/8 rounded-xl p-4">
-                    <p className="text-[10px] font-black uppercase tracking-[0.15em] text-zinc-500 mb-1">Before</p>
-                    <p className="text-2xl sm:text-3xl font-black text-white/80 leading-none mb-1">3<span className="text-sm text-white/40 font-bold">/mo</span></p>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-zinc-500 mb-1">Before</p>
+                    <p className="text-2xl sm:text-3xl font-bold text-white/80 leading-none mb-1">3<span className="text-sm text-white/40 font-bold">/mo</span></p>
                     <p className="text-[11px] text-zinc-500 leading-snug">inbound leads</p>
                   </div>
                   <svg className="w-6 h-6 text-primary-500 flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   <div className="bg-primary-500/10 border border-primary-500/30 rounded-xl p-4">
-                    <p className="text-[10px] font-black uppercase tracking-[0.15em] text-primary-400 mb-1">After 60 days</p>
-                    <p className="text-2xl sm:text-3xl font-black text-primary-500 leading-none mb-1">+11<span className="text-sm text-primary-400/60 font-bold">/mo</span></p>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-primary-400 mb-1">After 60 days</p>
+                    <p className="text-2xl sm:text-3xl font-bold text-primary-500 leading-none mb-1">+11<span className="text-sm text-primary-400/60 font-bold">/mo</span></p>
                     <p className="text-[11px] text-primary-400/70 leading-snug">booked jobs</p>
                   </div>
                 </div>
@@ -421,7 +415,7 @@ export default function PilotPage() {
                     { label: 'Days to result', v: '60' },
                   ].map((chip, i) => (
                     <div key={i} className="inline-flex items-center gap-2 bg-white/[0.04] border border-white/8 rounded-full px-3 py-1.5">
-                      <span className="text-xs font-black text-primary-500">{chip.v}</span>
+                      <span className="text-xs font-bold text-primary-500">{chip.v}</span>
                       <span className="text-[11px] text-zinc-400">{chip.label}</span>
                     </div>
                   ))}
@@ -435,16 +429,15 @@ export default function PilotPage() {
       {/* Who qualifies */}
       <section className="faaxa-body decision pilot-fit decision-dark bg-zinc-950 py-16 sm:py-24 overflow-hidden">
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="absolute top-0 right-0 w-[500px] h-[350px] bg-primary-500/8 rounded-full blur-[120px] pointer-events-none" />
 
           <div className="relative">
             {/* Header */}
             <div className="mb-12 max-w-3xl">
               <div className="inline-flex items-center gap-2 bg-primary-500/10 border border-primary-500/25 rounded-full px-3 py-1 mb-5">
                 <svg className="w-3 h-3 text-primary-500" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
-                <span className="text-[10px] font-black uppercase tracking-[0.18em] text-primary-400">Who qualifies · read this first</span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary-400">Who qualifies · read this first</span>
               </div>
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-[-0.02em] leading-[1.0] mb-6">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-[-0.02em] leading-[1.0] mb-6">
                 This is not for everyone.<br/>
                 <span className="text-white/50">Here is who it is for.</span>
               </h2>
@@ -458,10 +451,9 @@ export default function PilotPage() {
               {qualifications.map((item, i) => (
                 <div key={i}
                   className="group relative overflow-hidden flex items-start gap-5 p-6 sm:p-7 bg-gradient-to-br from-zinc-900/80 to-zinc-900/30 border border-white/8 rounded-3xl hover:border-primary-500/30 hover:from-zinc-900 transition-all">
-                  <div className="absolute -top-16 -left-16 w-40 h-40 bg-primary-500/8 rounded-full blur-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
 
                   {/* Big numbered badge */}
-                  <div className="relative flex-shrink-0 flex items-center justify-center w-14 h-14 rounded-2xl bg-primary-500/10 border border-primary-500/25 text-primary-500 font-black text-lg tracking-tight">
+                  <div className="relative flex-shrink-0 flex items-center justify-center w-14 h-14 rounded-2xl bg-primary-500/10 border border-primary-500/25 text-primary-500 font-bold text-lg tracking-tight">
                     {String(i + 1).padStart(2, '0')}
                   </div>
 
@@ -481,7 +473,7 @@ export default function PilotPage() {
               className="mt-8 flex items-start gap-4 p-6 bg-white/[0.03] border border-white/8 rounded-2xl">
               <svg className="w-6 h-6 text-primary-500 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.8"/><path d="M12 8v5M12 16v.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
               <p className="text-base text-white/70 leading-relaxed">
-                <span className="font-black text-white">All six lines must be true.</span> Not five out of six. We are picking 3 contractors out of every applicant pool. Honest self-selection saves both of us time.
+                <span className="font-bold text-white">All six lines must be true.</span> Not five out of six. We are picking 3 contractors out of every applicant pool. Honest self-selection saves both of us time.
               </p>
             </div>
           </div>
@@ -490,17 +482,15 @@ export default function PilotPage() {
 
       {/* What is included — Hormozi value stack: asymmetric bento, INCLUDED stamps, dark continuity */}
       <section className="faaxa-body decision pilot-includes decision-dark relative bg-zinc-950 py-14 sm:py-20 overflow-hidden">
-        <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-primary-500/8 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[400px] h-[250px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-2 bg-primary-500/10 border border-primary-500/25 rounded-full px-3 py-1 mb-4">
                 <svg className="w-3 h-3 text-primary-500" viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                <span className="text-[10px] font-black uppercase tracking-[0.18em] text-primary-400">6 services · 1 system · zero cost</span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary-400">6 services · 1 system · zero cost</span>
               </div>
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-[-0.02em] leading-[1.0]">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-[-0.02em] leading-[1.0]">
                 Every service.<br/>
                 Every channel.<br/>
                 <span className="text-primary-500">Nothing held back.</span>
@@ -508,13 +498,13 @@ export default function PilotPage() {
             </div>
             <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-5 py-3">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.18em] text-zinc-500 mb-0.5">Pilot offer</p>
-                <p className="text-xl font-black text-white/70 leading-none">Full Dominance</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500 mb-0.5">Pilot offer</p>
+                <p className="text-xl font-bold text-white/70 leading-none">Full Dominance</p>
               </div>
               <svg className="w-5 h-5 text-primary-500" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.18em] text-primary-500 mb-0.5">You pay</p>
-                <p className="text-xl font-black text-primary-500 leading-none">$0<span className="text-sm font-bold">/mo</span></p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary-500 mb-0.5">You pay</p>
+                <p className="text-xl font-bold text-primary-500 leading-none">$0<span className="text-sm font-bold">/mo</span></p>
               </div>
             </div>
           </div>
@@ -524,22 +514,21 @@ export default function PilotPage() {
             {included.map((item, i) => (
               <div key={i}
                 className="group relative overflow-hidden rounded-3xl border border-white/8 bg-gradient-to-br from-zinc-900/80 to-zinc-900/30 hover:border-primary-500/30 hover:from-zinc-900 transition-all p-7 sm:p-8">
-                <div className="absolute -top-20 -right-20 w-56 h-56 bg-primary-500/8 rounded-full blur-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
 
                 <div className="relative">
                   {/* Top row: icon + INCLUDED pill, separated cleanly */}
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-14 h-14 rounded-2xl bg-primary-500 flex items-center justify-center text-zinc-950 shadow-lg shadow-primary-500/20">
+                    <div className="w-14 h-14 rounded-2xl bg-primary-500 flex items-center justify-center text-zinc-950">
                       <svg className="w-7 h-7" viewBox="0 0 24 24">{ServiceIcons[item.icon]}</svg>
                     </div>
                     <div className="inline-flex items-center gap-1.5 bg-primary-500/15 border border-primary-500/30 rounded-full px-3 py-1.5">
                       <svg className="w-3.5 h-3.5 text-primary-500" viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                      <span className="text-[10px] font-black uppercase tracking-[0.14em] text-primary-400">Included</span>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary-400">Included</span>
                     </div>
                   </div>
 
                   {/* Title — big and readable */}
-                  <p className="text-xl sm:text-2xl font-black text-white tracking-tight leading-tight mb-3">{item.label}</p>
+                  <p className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight mb-3">{item.label}</p>
 
                   {/* Description — readable body size */}
                   <p className="text-base text-zinc-400 leading-relaxed">{item.desc}</p>
@@ -551,13 +540,11 @@ export default function PilotPage() {
           {/* Knockout value anchor */}
           <div
             className="mt-6 relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-500 via-primary-500 to-primary-400 p-8 sm:p-10">
-            <div className="absolute -top-20 -right-20 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-            <div className="absolute -bottom-20 -left-10 w-64 h-64 bg-zinc-900/10 rounded-full blur-2xl pointer-events-none" />
 
             <div className="relative grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-6 sm:gap-8 items-center">
               <div className="text-center sm:text-left">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-950/60 mb-2">Pilot offer</p>
-                <p className="text-3xl sm:text-4xl font-black text-zinc-950/80 leading-tight tracking-tight">Full Dominance plan</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-950/60 mb-2">Pilot offer</p>
+                <p className="text-3xl sm:text-4xl font-bold text-zinc-950/80 leading-tight tracking-tight">Full Dominance plan</p>
                 <p className="text-xs font-bold text-zinc-950/60 mt-2">All six services, 90 days</p>
               </div>
 
@@ -566,8 +553,8 @@ export default function PilotPage() {
               </div>
 
               <div className="text-center sm:text-right">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-950/60 mb-2">Your cost</p>
-                <p className="text-5xl sm:text-7xl font-black text-zinc-950 leading-none tracking-[-0.04em]">$0</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-950/60 mb-2">Your cost</p>
+                <p className="text-5xl sm:text-7xl font-bold text-zinc-950 leading-none tracking-[-0.04em]">$0</p>
                 <p className="text-xs font-bold text-zinc-950/60 mt-2">For 90 days. Nothing owed.</p>
               </div>
             </div>
@@ -584,15 +571,15 @@ export default function PilotPage() {
               className="text-center py-16 px-8 bg-zinc-950 rounded-3xl ring-1 ring-white/5">
               <div className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded-full px-3 py-1 mb-6">
                 <span className="w-2 h-2 rounded-full bg-red-400" />
-                <span className="text-[10px] font-black uppercase tracking-[0.18em] text-red-300">Pilot full · applications closed</span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-red-300">Pilot full · applications closed</span>
               </div>
-              <h3 className="text-3xl sm:text-4xl font-black text-white tracking-tight mb-4">All {SPOTS_TOTAL} pilot spots are claimed.</h3>
+              <h3 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">All {SPOTS_TOTAL} pilot spots are claimed.</h3>
               <p className="text-base text-zinc-400 leading-relaxed max-w-md mx-auto mb-8">
                 Thank you to every contractor who applied. The pilot is now closed. If you want to be first in line when we open the next round, or you would rather start on a paid plan now, get in touch.
               </p>
               <a
                 href="/contact#contact-form"
-                className="inline-flex items-center gap-3 bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-7 pr-3 py-3.5 rounded-full font-black text-base transition-all group">
+                className="inline-flex items-center gap-3 bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-7 pr-3 py-3.5 rounded-full font-bold text-base transition-all group">
                 Talk to us about a paid plan
                 <span className="w-10 h-10 rounded-full bg-zinc-900/10 flex items-center justify-center group-hover:bg-zinc-900/20 transition-all">
                   <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -605,13 +592,13 @@ export default function PilotPage() {
               <div className="w-16 h-16 rounded-full bg-green-500/15 flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-green-400" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" strokeWidth="2"/><path d="M10 16l4 4 8-8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </div>
-              <h3 className="text-2xl font-black text-white mb-3">Application received.</h3>
+              <h3 className="text-2xl font-bold text-white mb-3">Application received.</h3>
               <p className="text-base text-zinc-400 leading-relaxed">We read every application personally. If your business is a fit, you will hear from us within 3 business days.</p>
             </motion.div>
           ) : (
             <>
               <div className="text-center mb-10">
-                <div className="inline-flex items-center gap-2 bg-white border border-zinc-200 rounded-full px-4 py-1.5 mb-5 shadow-sm">
+                <div className="inline-flex items-center gap-2 bg-white border border-zinc-200 rounded-full px-4 py-1.5 mb-5">
                   <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
                   <span className="text-xs font-bold text-zinc-700">{SPOTS_REMAINING} of {SPOTS_TOTAL} spots remaining</span>
                 </div>
@@ -621,33 +608,33 @@ export default function PilotPage() {
               </div>
 
               <form
-                onSubmit={handleSubmit} className="relative bg-white rounded-3xl p-6 sm:p-10 ring-1 ring-black/[0.06] shadow-xl shadow-zinc-900/[0.04]">
+                onSubmit={handleSubmit} className="relative bg-white rounded-3xl p-6 sm:p-10 ring-1 ring-black/[0.06]">
                 {/* Top accent bar */}
                 <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-primary-500 via-primary-400 to-primary-500 rounded-t-3xl" />
 
                 {/* Group 1: How we reach you */}
                 <div className="mb-8">
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-8 h-8 rounded-lg bg-primary-500/10 border border-primary-500/25 flex items-center justify-center text-primary-500 font-black text-xs">01</div>
-                    <p className="text-xs font-black tracking-[0.18em] uppercase text-zinc-900">How we reach you</p>
+                    <div className="w-8 h-8 rounded-lg bg-primary-500/10 border border-primary-500/25 flex items-center justify-center text-primary-500 font-bold text-xs">01</div>
+                    <p className="text-xs font-bold tracking-[0.18em] uppercase text-zinc-900">How we reach you</p>
                     <div className="flex-1 h-px bg-zinc-100" />
                   </div>
                   <div className="space-y-4">
                     <div>
-                      <label className={labelClass}>Company name</label>
-                      <input type="text" name="name" required value={form.name} onChange={handleChange}
+                      <label htmlFor="pilot-name" className={labelClass}>Company name</label>
+                      <input type="text" id="pilot-name" name="name" required value={form.name} onChange={handleChange}
                         placeholder="Smith Roofing LLC" className={inputClass} />
                     </div>
 
                     <div>
-                      <label className={labelClass}>Business email</label>
-                      <input type="email" name="email" required value={form.email} onChange={handleChange}
+                      <label htmlFor="pilot-email" className={labelClass}>Business email</label>
+                      <input type="email" id="pilot-email" name="email" required value={form.email} onChange={handleChange}
                         placeholder="you@yourcompany.com" className={inputClass} />
                     </div>
 
                     <div>
-                      <label className={labelClass}>Phone number</label>
-                      <input type="tel" name="phone" required value={form.phone} onChange={handleChange}
+                      <label htmlFor="pilot-phone" className={labelClass}>Phone number</label>
+                      <input type="tel" id="pilot-phone" name="phone" required value={form.phone} onChange={handleChange}
                         placeholder="+1 (555) 000-0000" className={inputClass} />
                     </div>
                   </div>
@@ -656,14 +643,14 @@ export default function PilotPage() {
                 {/* Group 2: Qualification */}
                 <div className="mb-8 pt-8 border-t border-zinc-100">
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-8 h-8 rounded-lg bg-primary-500/10 border border-primary-500/25 flex items-center justify-center text-primary-500 font-black text-xs">02</div>
-                    <p className="text-xs font-black tracking-[0.18em] uppercase text-zinc-900">Your business</p>
+                    <div className="w-8 h-8 rounded-lg bg-primary-500/10 border border-primary-500/25 flex items-center justify-center text-primary-500 font-bold text-xs">02</div>
+                    <p className="text-xs font-bold tracking-[0.18em] uppercase text-zinc-900">Your business</p>
                     <div className="flex-1 h-px bg-zinc-100" />
                   </div>
                   <div className="space-y-4">
                     <div>
-                      <label className={labelClass}>Industry / Trade</label>
-                      <select name="industry" required value={form.industry} onChange={handleChange}
+                      <label htmlFor="pilot-industry" className={labelClass}>Industry / Trade</label>
+                      <select id="pilot-industry" name="industry" required value={form.industry} onChange={handleChange}
                         className={inputClass}>
                         <option value="">Select your trade...</option>
                         <option value="Roofing">Roofing</option>
@@ -681,8 +668,8 @@ export default function PilotPage() {
                     </div>
 
                     <div>
-                      <label className={labelClass}>Operating State</label>
-                      <select name="state" required value={form.state} onChange={handleChange}
+                      <label htmlFor="pilot-state" className={labelClass}>Operating State</label>
+                      <select id="pilot-state" name="state" required value={form.state} onChange={handleChange}
                         className={inputClass}>
                         <option value="">Select your state...</option>
                         <option value="Alabama">Alabama</option>
@@ -739,8 +726,8 @@ export default function PilotPage() {
                     </div>
 
                     <div>
-                      <label className={labelClass}>Annual Revenue</label>
-                      <select name="revenue" required value={form.revenue} onChange={handleChange}
+                      <label htmlFor="pilot-revenue" className={labelClass}>Annual Revenue</label>
+                      <select id="pilot-revenue" name="revenue" required value={form.revenue} onChange={handleChange}
                         className={inputClass}>
                         <option value="">Select annual revenue...</option>
                         <option value="Under $300k">Under $300k</option>
@@ -755,7 +742,7 @@ export default function PilotPage() {
 
                 <button
                   type="submit" disabled={submitting}
-                  className="relative w-full bg-gradient-to-b from-primary-400 to-primary-500 hover:from-primary-300 hover:to-primary-400 disabled:opacity-60 text-zinc-900 font-black text-base py-5 rounded-2xl transition-all tracking-tight flex items-center justify-center gap-2 group shadow-lg shadow-primary-500/30 hover:shadow-xl hover:shadow-primary-500/40 overflow-hidden">
+                  className="relative w-full bg-primary-500 hover:bg-primary-400 disabled:opacity-60 text-zinc-900 font-bold text-base py-5 rounded-2xl transition-all tracking-tight flex items-center justify-center gap-2 group overflow-hidden">
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                   <span className="relative flex items-center gap-2">
                     {submitting ? (

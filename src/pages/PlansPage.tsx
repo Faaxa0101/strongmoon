@@ -122,7 +122,7 @@ export default function PlansPage() {
             {bundledPlans.map((plan, i) => (
               <div
                 key={i}
-                className={`bg-white rounded-3xl p-8 lg:p-10 border-2 relative flex flex-col ${plan.popular ? 'border-primary-500 shadow-xl shadow-primary-500/10' : 'border-zinc-200'}`}
+                className={`bg-white rounded-3xl p-8 lg:p-10 border-2 relative flex flex-col ${plan.popular ? 'border-primary-500' : 'border-zinc-200'}`}
               >
                 {plan.popular && (
                   <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary-500 text-zinc-900 px-5 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">Most Popular</span>
@@ -202,9 +202,6 @@ export default function PlansPage() {
 
       {/* 90-Day Guarantee */}
       <section className="faaxa-body decision plan-promise decision-dark relative z-10 bg-zinc-950 py-20 sm:py-24 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/3 w-[500px] h-[400px] bg-primary-500/10 rounded-full blur-[120px]" />
-        </div>
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-6">90-day results guarantee.</h2>
           <p className="text-lg text-zinc-400 leading-relaxed max-w-2xl mx-auto mb-8">
@@ -219,11 +216,8 @@ export default function PlansPage() {
 
       {/* US Pilot Program — closed */}
       <section className="faaxa-body decision plan-status relative z-10 bg-primary-500 py-16 sm:py-20 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-zinc-900/20 rounded-full blur-[100px]" />
-        </div>
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="inline-flex items-center gap-1.5 bg-zinc-900 text-primary-400 border border-zinc-900/40 text-[10px] font-black uppercase tracking-[0.18em] px-3 py-1 rounded-full mb-4">
+          <span className="inline-flex items-center gap-1.5 bg-zinc-900 text-primary-400 border border-zinc-900/40 text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1 rounded-full mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
             Pilot full · applications closed
           </span>

@@ -139,14 +139,14 @@ export default function ProFaaxaPage() {
             {/* ─── 2. PROBLEM ─── */}
             <section className="faaxa-body decision pro-problem decision-dark max-w-4xl mx-auto px-6 text-center space-y-8 py-10">
               <h2
-                className="text-4xl md:text-6xl lg:text-7xl font-black uppercase italic tracking-[-0.02em] leading-[0.95]"
+                className="text-4xl md:text-6xl lg:text-7xl font-bold uppercase tracking-[-0.02em] leading-[0.95]"
               >
                 WHY DOES NOBODY <br />
                 <span className="text-red-500">FIND YOU ONLINE?</span>
               </h2>
               <p className="text-xl sm:text-2xl text-white/65 leading-relaxed font-medium">
                 Old websites are invisible. Google pushes them down, and ChatGPT does not even know they exist. <br />
-                People search: <span className="text-white font-black italic">"Bathroom contractor near me"</span>. <br />
+                People search: <span className="text-white font-bold">"Bathroom contractor near me"</span>. <br />
                 If you do not show up on Google's first page and inside the AI's answer, you lose money every single day.
               </p>
             </section>
@@ -158,8 +158,8 @@ export default function ProFaaxaPage() {
             >
               <div className="max-w-6xl mx-auto px-6">
                 <div className="text-center mb-16">
-                  <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase italic mb-4 tracking-[-0.02em]">TWO IN ONE</h2>
-                  <p className="text-amber-400 font-black uppercase tracking-[0.22em] text-sm">YOUR NEW CLIENT MACHINE</p>
+                  <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold uppercase mb-4 tracking-[-0.02em]">TWO IN ONE</h2>
+                  <p className="text-amber-400 font-bold uppercase tracking-[0.22em] text-sm">YOUR NEW CLIENT MACHINE</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -168,7 +168,7 @@ export default function ProFaaxaPage() {
                     style={{ backgroundColor: `${NAVY}80` }}
                   >
                     <div className="text-5xl">🔎</div>
-                    <h3 className="text-2xl sm:text-3xl font-black uppercase">FIRST ON GOOGLE</h3>
+                    <h3 className="text-2xl sm:text-3xl font-bold uppercase">FIRST ON GOOGLE</h3>
                     <p className="text-white/75 font-bold text-lg leading-relaxed">
                       When a homeowner in your town searches "contractor near me", your name is the first one they see. Above the ads. Above the competition.
                     </p>
@@ -178,7 +178,7 @@ export default function ProFaaxaPage() {
                     className="pro-channel bg-primary-500 space-y-4 text-zinc-900"
                   >
                     <div className="text-5xl">🤖</div>
-                    <h3 className="text-2xl sm:text-3xl font-black uppercase">RECOMMENDED BY AI</h3>
+                    <h3 className="text-2xl sm:text-3xl font-bold uppercase">RECOMMENDED BY AI</h3>
                     <p className="font-bold text-lg leading-relaxed">
                       When someone asks ChatGPT or Gemini "who should I hire?", the AI says your name. Not your competitor's. Yours.
                     </p>
@@ -199,27 +199,27 @@ export default function ProFaaxaPage() {
                   </svg>
                 </div>
 
-                <p className="text-2xl sm:text-4xl font-black italic text-white leading-tight mb-10">
+                <p className="text-2xl sm:text-4xl font-bold text-white leading-tight mb-10">
                   "They ranked us first and brought us real clients{' '}
                   <span className="text-amber-400 not-italic uppercase">without spending a cent on ads.</span>"
                 </p>
 
                 <div className="w-14 h-px bg-white/15 mx-auto mb-6" />
 
-                <p className="text-lg sm:text-xl font-black tracking-wide text-white uppercase mb-1.5">Hardwood Flooring Contractor</p>
-                <p className="text-sm font-black tracking-[0.18em] uppercase text-amber-400">Verified Client · European Market</p>
+                <p className="text-lg sm:text-xl font-bold tracking-wide text-white uppercase mb-1.5">Hardwood Flooring Contractor</p>
+                <p className="text-sm font-bold tracking-[0.18em] uppercase text-amber-400">Verified Client · European Market</p>
                 <p className="text-[11px] font-medium tracking-wide text-white/40 mt-2 max-w-md mx-auto">
                   European client result. Individual outcomes vary by market, trade, budget, and execution. Not a guarantee of specific results in the US.
                 </p>
 
                 <div className="mt-12 rounded-[2rem] border-2 border-amber-400/40 p-8 sm:p-10 bg-amber-400/[0.04]">
-                  <p className="text-sm font-black tracking-[0.22em] uppercase text-amber-400 mb-5">— Try It Yourself —</p>
-                  <p className="text-base sm:text-lg font-black tracking-[0.18em] uppercase text-white/60 mb-5">Ask ChatGPT:</p>
-                  <p className="text-2xl sm:text-3xl font-black italic text-white leading-tight">
+                  <p className="text-sm font-bold tracking-[0.22em] uppercase text-amber-400 mb-5">— Try It Yourself —</p>
+                  <p className="text-base sm:text-lg font-bold tracking-[0.18em] uppercase text-white/60 mb-5">Ask ChatGPT:</p>
+                  <p className="text-2xl sm:text-3xl font-bold text-white leading-tight">
                     "Best hardwood flooring company<br />near me"
                   </p>
                   <div className="w-40 h-px bg-amber-400/30 mx-auto mt-6" />
-                  <p className="text-xs font-black tracking-[0.2em] uppercase text-white/40 mt-5">
+                  <p className="text-xs font-bold tracking-[0.2em] uppercase text-white/40 mt-5">
                     Live AI result is proof our system works
                   </p>
                 </div>
@@ -235,7 +235,7 @@ export default function ProFaaxaPage() {
                     className="text-center space-y-4"
                   >
                     <div className="text-6xl mb-4">{s.emoji}</div>
-                    <h3 className={`text-2xl sm:text-3xl font-black uppercase ${s.highlight ? 'text-amber-400' : 'text-white'}`}>
+                    <h3 className={`text-2xl sm:text-3xl font-bold uppercase ${s.highlight ? 'text-amber-400' : 'text-white'}`}>
                       {s.title}
                     </h3>
                     <p className="text-white/65 font-medium text-lg leading-relaxed">{s.desc}</p>
@@ -251,7 +251,7 @@ export default function ProFaaxaPage() {
             <section className="faaxa-body decision pro-audit decision-dark px-6 text-center">
               <a
                 href="#audit-form"
-                className="inline-block bg-amber-500 text-zinc-900 px-12 py-8 rounded-[2rem] font-black text-xl sm:text-2xl uppercase hover:scale-105 active:scale-95 transition-all shadow-2xl shadow-amber-500/25"
+                className="inline-block bg-amber-500 text-zinc-900 px-12 py-8 rounded-[2rem] font-bold text-xl sm:text-2xl uppercase hover:bg-amber-400 transition-colors"
               >
                 I Want My Phone to Ring
               </a>
@@ -259,7 +259,7 @@ export default function ProFaaxaPage() {
 
             {/* ─── 7. FAQ ─── */}
             <section className="faaxa-body decision pro-faq decision-dark max-w-3xl mx-auto px-5 sm:px-8 w-full">
-              <h2 className="text-5xl sm:text-7xl lg:text-8xl font-black italic text-white text-center tracking-[-0.02em] leading-none mb-16">
+              <h2 className="text-5xl sm:text-7xl lg:text-8xl font-bold text-white text-center tracking-[-0.02em] leading-none mb-16">
                 FAQ
               </h2>
 
@@ -278,10 +278,10 @@ export default function ProFaaxaPage() {
 
             {/* ─── 8. PHONE CTA ─── */}
             <section className="faaxa-body decision pro-phone decision-dark px-6 text-center">
-              <p className="text-sm font-black tracking-[0.22em] uppercase text-white/50 mb-4">Prefer to talk?</p>
+              <p className="text-sm font-bold tracking-[0.22em] uppercase text-white/50 mb-4">Prefer to talk?</p>
               <a
                 href={PHONE_TEL}
-                className="inline-flex items-center gap-3 text-3xl sm:text-5xl font-black italic text-white hover:text-amber-400 transition-colors tracking-tight"
+                className="inline-flex items-center gap-3 text-3xl sm:text-5xl font-bold text-white hover:text-amber-400 transition-colors tracking-tight"
               >
                 <span>📞</span> {PHONE_DISPLAY}
               </a>

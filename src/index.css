@@ -38,33 +38,33 @@ h1, h2, h3, h4 { text-wrap: balance; }
    the 78% root size used by the navigation and above-the-fold layouts. */
 :root {
   --faaxa-ink: #151619;
-  --faaxa-paper: #f6f6f2;
+  --faaxa-paper: #f7f8f6;
   --faaxa-gold: #fddd6c;
-  --faaxa-rule: #dcded9;
+  --faaxa-rule: #e0e2df;
   --faaxa-gutter: clamp(20px, 5vw, 72px);
   --faaxa-space: clamp(56px, 7.6vw, 100px);
 }
 :where(.faaxa-body) {
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.7;
   font-weight: 500;
   overflow-wrap: break-word;
 }
 :where(.faaxa-body) :is(p, li) {
   font-weight: 500;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.7;
 }
 :where(.faaxa-body) h2 {
-  font-size: clamp(34px, 4vw, 52px);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -.042em;
+  font-size: clamp(30px, 3.45vw, 46px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -.038em;
 }
 :where(.faaxa-body) h3 {
-  font-size: clamp(20px, 2vw, 26px);
-  font-weight: 800;
-  line-height: 1.22;
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-weight: 650;
+  line-height: 1.3;
   letter-spacing: -.028em;
 }
 :where(.faaxa-body) :is(input, select, textarea) { font-size: max(16px, 1em); }
@@ -72,9 +72,17 @@ h1, h2, h3, h4 { text-wrap: balance; }
   outline: 3px solid #2877df;
   outline-offset: 4px;
 }
-:where(.faaxa-body) :is(section, h2, h3, form, [id]) { scroll-margin-top: 92px; }
+:where(.faaxa-body)[id], :where(.faaxa-body) :is(section, h2, h3, form, [id]) { scroll-margin-top: 92px; }
 .faaxa-shell {
   width: min(1152px, calc(100% - 2 * var(--faaxa-gutter)));
   margin-inline: auto;
 }
 .faaxa-section { padding-block: var(--faaxa-space); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  :where(.faaxa-body, .site-footer, .site-nav) * {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

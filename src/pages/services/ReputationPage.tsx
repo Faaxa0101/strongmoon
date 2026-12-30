@@ -2,104 +2,8 @@ import ServiceTemplate, { ServiceData } from './ServiceTemplate';
 import ReputationSeo from './seo/ReputationContent';
 import ReviewsIllustration from '../../components/ReviewsIllustration';
 import { Link } from 'react-router-dom';
+import ServicePlans from './ServicePlans';
 import { servicePricing } from '../../data/pricing';
-
-function ReputationPricing() {
-  const check = (
-    <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 16 16" fill="none">
-      <circle cx="8" cy="8" r="8" fill="#2563EB" fillOpacity="0.12" />
-      <path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#2563EB" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-
-  const icons = [
-    <svg key="e" className="w-5 h-5 text-blue-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M10 2l2.4 4.8L18 8l-4 3.9.9 5.5L10 15l-4.9 2.4.9-5.5L2 8l5.6-.8z" strokeLinejoin="round"/></svg>,
-    <svg key="g" className="w-5 h-5 text-blue-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M10 2l2.4 4.8L18 8l-4 3.9.9 5.5L10 15l-4.9 2.4.9-5.5L2 8l5.6-.8z" strokeLinejoin="round"/><circle cx="10" cy="10" r="3"/></svg>,
-    <svg key="d" className="w-5 h-5 text-blue-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 10l7-7 7 7M5 8v8h10V8" strokeLinecap="round" strokeLinejoin="round"/></svg>,
-  ];
-
-  const tiers = servicePricing.reputation.tiers;
-
-  return (
-    <section className="relative z-10 bg-zinc-50 py-14 sm:py-20 border-t border-zinc-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-10">
-          <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400 mb-4">Pricing</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight leading-[1.1]">Build your review advantage automatically.</h2>
-          <p className="text-zinc-500 mt-3 text-base max-w-xl">Flat monthly fee. Annual partnership. 90-day results guarantee.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
-          {tiers.map((tier, i) => {
-            const featured = !!tier.badge;
-            return (
-              <div
-                key={i}
-                className={`relative rounded-2xl p-7 flex flex-col ${featured ? 'bg-zinc-950 text-white shadow-2xl' : 'bg-white border border-zinc-200'}`}
-              >
-                {tier.badge && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                    <span className="inline-flex items-center gap-1.5 bg-primary-500 text-zinc-900 text-[10px] font-black uppercase tracking-[0.15em] px-3.5 py-1.5 rounded-full shadow-lg">
-                      <svg className="w-3 h-3" viewBox="0 0 12 12" fill="currentColor"><path d="M6 1l1.2 3.6H11L8.4 6.8l.9 3.6L6 8.6l-3.3 1.8.9-3.6L1 4.6h3.8z"/></svg>
-                      {tier.badge}
-                    </span>
-                  </div>
-                )}
-
-                <div className="flex items-start justify-between mb-5">
-                  <div>
-                    <h3 className={`text-xl font-bold tracking-tight ${featured ? 'text-white' : 'text-zinc-950'}`}>{tier.name}</h3>
-                    <p className={`text-sm mt-1.5 leading-snug ${featured ? 'text-zinc-400' : 'text-zinc-500'}`}>{tier.bestFor}</p>
-                  </div>
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ml-4 ${featured ? 'bg-blue-500/20' : 'bg-blue-50'}`}>
-                    {icons[i]}
-                  </div>
-                </div>
-
-                <div className="mb-6">
-                  <span className={`text-3xl font-black tracking-tight ${featured ? 'text-white' : 'text-zinc-950'}`}>{tier.priceLabel}</span>
-                  {tier.setupFee && (
-                    <p className={`text-xs mt-1 ${featured ? 'text-zinc-500' : 'text-zinc-400'}`}>+ ${tier.setupFee} one-time setup</p>
-                  )}
-                </div>
-
-                {i > 0 && (
-                  <p className={`text-xs font-semibold mb-4 flex items-center gap-1.5 ${featured ? 'text-blue-400' : 'text-blue-600'}`}>
-                    <svg className="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" strokeWidth="1.5"/><path d="M5 7l2 2 2-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                    Everything in {tiers[i - 1].name}, plus:
-                  </p>
-                )}
-                {i === 0 && (
-                  <p className={`text-[10px] font-bold uppercase tracking-wider mb-4 ${featured ? 'text-zinc-500' : 'text-zinc-400'}`}>Package Details</p>
-                )}
-
-                <ul className="space-y-2.5 flex-1 mb-7">
-                  {tier.features.map((f, j) => (
-                    <li key={j} className="flex items-start gap-2">
-                      {check}
-                      <span className={`text-sm ${featured ? 'text-zinc-300' : 'text-zinc-700'}`}>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  to="/contact#contact-form"
-                  className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all duration-200 ${
-                    featured
-                      ? 'bg-primary-500 text-zinc-900 hover:bg-primary-400'
-                      : 'bg-zinc-950 text-white hover:bg-zinc-800'
-                  }`}
-                >
-                  Get started
-                </Link>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 const data: ServiceData = {
   slug: 'reputation',
@@ -173,7 +77,13 @@ const data: ServiceData = {
     areaServed: { '@type': 'Country', name: 'United States' },
     serviceType: 'Online Reputation Management',
   },
-  pricingSection: <ReputationPricing />,
+  pricingSection: (
+    <ServicePlans
+      title="Build your review advantage automatically."
+      subtitle="Flat monthly fee. Annual partnership. 90-day results guarantee."
+      tiers={servicePricing.reputation.tiers}
+    />
+  ),
   seoExtension: <ReputationSeo />,
 };
 

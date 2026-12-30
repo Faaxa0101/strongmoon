@@ -198,10 +198,6 @@ function TestimonialsCarousel() {
 
   return (
     <section className="faaxa-body decision reviews decision-dark relative z-10 bg-zinc-950 py-20 sm:py-28 overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-blue-600/8 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[300px] bg-primary-500/6 rounded-full blur-[100px]" />
-      </div>
       <div className="relative max-w-7xl mx-auto px-4 sm:px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
           <div>
@@ -244,7 +240,7 @@ function TestimonialsCarousel() {
                   ))}
                 </div>
                 <div>
-                  <p className={`text-3xl font-black leading-none mb-1 ${i === 1 ? 'text-zinc-900' : 'text-white'}`}>{t.stat}</p>
+                  <p className={`text-3xl font-bold leading-none mb-1 ${i === 1 ? 'text-zinc-900' : 'text-white'}`}>{t.stat}</p>
                   <p className={`text-xs font-semibold uppercase tracking-wider ${i === 1 ? 'text-zinc-700' : 'text-white/40'}`}>{t.statLabel}</p>
                 </div>
                 <p className={`text-sm leading-relaxed flex-1 ${i === 1 ? 'text-zinc-800' : 'text-white/60'}`}>"{t.quote}"</p>
@@ -306,13 +302,13 @@ function PlansSection() {
               key={i}
               className={`relative flex flex-col rounded-3xl p-6 sm:p-8 ${
                 plan.highlight
-                  ? 'bg-white ring-2 ring-primary-500 shadow-2xl shadow-primary-500/10'
+                  ? 'bg-white ring-2 ring-primary-500'
                   : 'bg-white ring-1 ring-black/[0.06]'
               }`}
             >
               {plan.badge && (
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-                  <span className={`text-xs font-black uppercase tracking-[0.15em] px-5 py-1.5 rounded-full whitespace-nowrap ${plan.badgeStyle}`}>
+                  <span className={`text-xs font-bold uppercase tracking-[0.15em] px-5 py-1.5 rounded-full whitespace-nowrap ${plan.badgeStyle}`}>
                     {plan.badge}
                   </span>
                 </div>
@@ -321,7 +317,7 @@ function PlansSection() {
               {/* Plan name + price */}
               <div className="mb-5 mt-2">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400 mb-2">{plan.name}</p>
-                <p className="text-3xl font-black text-zinc-950 leading-tight">{plan.price}</p>
+                <p className="text-3xl font-bold text-zinc-950 leading-tight">{plan.price}</p>
                 <p className="text-zinc-500 text-sm mt-1">{plan.unit}</p>
               </div>
 
@@ -332,7 +328,7 @@ function PlansSection() {
               {/* Value stack */}
               <div className="mb-5 rounded-xl overflow-hidden border border-zinc-100 flex-1">
                 <div className="bg-zinc-50 px-4 py-2.5 flex items-center justify-between border-b border-zinc-100">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400">What you get</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-600">What you get</span>
                 </div>
                 <ul className="divide-y divide-zinc-100">
                   {plan.valueStack.map((item, j) => {
@@ -340,8 +336,8 @@ function PlansSection() {
                     return (
                       <li key={j} className={`flex items-center gap-3 px-4 py-2.5 ${isInherit ? 'bg-blue-50' : ''}`}>
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0 ${isInherit ? 'bg-blue-200' : 'bg-primary-500'}`}>
-                            <Check className={`w-2 h-2 ${isInherit ? 'text-blue-700' : 'text-zinc-900'}`} strokeWidth={3.5} />
+                          <div className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 ${isInherit ? 'bg-blue-200' : 'bg-primary-500'}`}>
+                            <Check className={`w-3 h-3 ${isInherit ? 'text-blue-700' : 'text-zinc-900'}`} strokeWidth={3.5} />
                           </div>
                           <span className={`text-xs leading-tight ${isInherit ? 'font-semibold text-blue-700' : 'text-zinc-700'}`}>{item.label}</span>
                         </div>
@@ -350,7 +346,7 @@ function PlansSection() {
                   })}
                 </ul>
                 <div className={`px-4 py-3 flex items-center justify-center ${plan.highlight ? 'bg-primary-500' : 'bg-zinc-900'}`}>
-                  <span className={`text-xs font-black uppercase tracking-wide ${plan.highlight ? 'text-zinc-900' : 'text-white'}`}>Contact us for pricing</span>
+                  <span className={`text-xs font-bold uppercase tracking-wide ${plan.highlight ? 'text-zinc-900' : 'text-white'}`}>Contact us for pricing</span>
                 </div>
               </div>
 
@@ -377,12 +373,12 @@ function PlansSection() {
           <div className="bg-zinc-950 rounded-3xl p-8 sm:p-10 flex flex-col sm:flex-row items-center gap-8">
             <div className="flex-shrink-0 text-center">
               <div className="w-24 h-24 rounded-full bg-primary-500 flex items-center justify-center mx-auto mb-3">
-                <span className="text-3xl font-black text-zinc-900">90</span>
+                <span className="text-3xl font-bold text-zinc-900">90</span>
               </div>
-              <p className="text-xs font-black uppercase tracking-widest text-primary-500">Day Guarantee</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-primary-500">Day Guarantee</p>
             </div>
             <div className="flex-1 text-center sm:text-left">
-              <h3 className="text-xl sm:text-2xl font-black text-white mb-2">If you don't see more leads in 90 days, we keep working for free.</h3>
+              <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">If you don't see more leads in 90 days, we keep working for free.</h3>
               <p className="text-sm text-zinc-400 leading-relaxed mb-5">That's a quarter of free work. We track every metric through a live dashboard so there's never any ambiguity about what's working. The 90-day window is the same as our guarantee, because that's how long real results take to prove themselves. After that, you stay because the numbers make sense.</p>
               <div className="flex flex-wrap gap-3">
                 {[
@@ -416,7 +412,7 @@ function PlansSection() {
                 { label: 'Dominance', sub: 'Contact us', highlight: false },
               ].map((h, i) => (
                 <div key={i} className={`px-6 py-5 text-center flex flex-col items-center justify-center ${h.highlight ? 'bg-primary-500' : 'bg-zinc-900'}`}>
-                  <p className={`text-sm font-black uppercase tracking-wider ${h.highlight ? 'text-zinc-900' : 'text-white'}`}>{h.label}</p>
+                  <p className={`text-sm font-bold uppercase tracking-wider ${h.highlight ? 'text-zinc-900' : 'text-white'}`}>{h.label}</p>
                   <p className={`text-xs mt-1 font-medium ${h.highlight ? 'text-zinc-800' : 'text-zinc-400'}`}>{h.sub}</p>
                 </div>
               ))}
@@ -468,7 +464,7 @@ function IndividualServices() {
               key={i}
               className="growth-service group"
             >
-              <span className="inline-block text-[9px] font-black uppercase tracking-[0.15em] px-2.5 py-1 rounded-lg bg-primary-500/15 text-primary-700 mb-4">{s.tag}</span>
+              <span className="inline-block text-[9px] font-bold uppercase tracking-[0.15em] px-2.5 py-1 rounded-lg bg-primary-500/15 text-primary-700 mb-4">{s.tag}</span>
               <h3 className="text-base font-bold text-zinc-950 mb-2 leading-snug">{s.name}</h3>
               <p className="text-sm font-bold text-zinc-700 mb-4">{s.price}</p>
               <Link
@@ -484,7 +480,7 @@ function IndividualServices() {
         {/* Pro tip */}
         <div className="max-w-3xl mx-auto bg-blue-50 border border-blue-200/60 rounded-2xl p-5 flex gap-4 items-start">
           <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
-            <span className="text-white text-xs font-black">!</span>
+            <span className="text-white text-xs font-bold">!</span>
           </div>
           <div>
             <p className="text-sm font-bold text-blue-900 mb-1">Pro Tip</p>
@@ -535,14 +531,14 @@ function CaseStudiesCarousel() {
             >
               {/* Logo placeholder */}
               <div className="w-full h-14 rounded-xl bg-zinc-100 flex items-center justify-center mb-5">
-                <span className="text-xs font-black text-zinc-400 tracking-wide uppercase">{cs.company.split(' ')[0]}</span>
+                <span className="text-xs font-bold text-zinc-400 tracking-wide uppercase">{cs.company.split(' ')[0]}</span>
               </div>
               <div className="space-y-3 mb-5">
                 <div className="bg-zinc-50 rounded-xl px-4 py-3">
-                  <p className="text-base font-black text-zinc-950">{cs.metric1}</p>
+                  <p className="text-base font-bold text-zinc-950">{cs.metric1}</p>
                 </div>
                 <div className="bg-zinc-50 rounded-xl px-4 py-3">
-                  <p className="text-base font-black text-zinc-950">{cs.metric2}</p>
+                  <p className="text-base font-bold text-zinc-950">{cs.metric2}</p>
                 </div>
               </div>
               <p className="text-sm font-semibold text-zinc-500">{cs.company}</p>
@@ -694,8 +690,8 @@ function ContactFormSection() {
                 className="w-full h-full object-cover opacity-80"
               />
             </div>
-            <div className="absolute -bottom-6 -right-6 bg-primary-500 rounded-2xl p-5 shadow-xl">
-              <p className="text-2xl font-black text-zinc-900 leading-none">100+</p>
+            <div className="absolute bottom-5 right-5 bg-white rounded-xl p-5">
+              <p className="text-2xl font-bold text-zinc-900 leading-none">100+</p>
               <p className="text-xs font-semibold text-zinc-700 mt-1">Contractors Served</p>
             </div>
           </div>
@@ -1001,7 +997,7 @@ export default function GrowthPlansPage() {
                   ))}
                 </div>
                 <div>
-                  <p className="text-4xl font-black text-primary-500 leading-none mb-1">{t.stat}</p>
+                  <p className="text-4xl font-bold text-primary-500 leading-none mb-1">{t.stat}</p>
                   <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">{t.statLabel}</p>
                 </div>
                 <p className="text-sm text-zinc-300 leading-relaxed flex-1">"{t.quote}"</p>
@@ -1045,10 +1041,6 @@ export default function GrowthPlansPage() {
 
       {/* ── Footer CTA Banner ── */}
       <section className="faaxa-body decision decision-close decision-dark relative z-10 bg-zinc-950 py-20 sm:py-24 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/3 w-[600px] h-[400px] bg-primary-500/8 rounded-full blur-[120px]" />
-          <div className="absolute bottom-0 right-1/3 w-[400px] h-[300px] bg-blue-600/8 rounded-full blur-[100px]" />
-        </div>
         <div className="relative max-w-4xl mx-auto px-4 sm:px-4 sm:px-6 lg:px-8 text-center">
           <div
           >

@@ -1,104 +1,8 @@
 import ServiceTemplate, { ServiceData } from './ServiceTemplate';
 import WebDesignSeo from './seo/WebDesignContent';
 import contractorsHero from '../../faaxa_contractors.svg';
-import { Link } from 'react-router-dom';
+import ServicePlans from './ServicePlans';
 import { servicePricing } from '../../data/pricing';
-
-function WebDesignPricing() {
-  const check = (
-    <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 16 16" fill="none">
-      <circle cx="8" cy="8" r="8" fill="#2563EB" fillOpacity="0.12" />
-      <path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#2563EB" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-
-  const icons = [
-    <svg key="l" className="w-5 h-5 text-blue-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M10 2l1.5 4.5H16l-3.5 2.5 1.5 4.5L10 11l-4 2.5 1.5-4.5L4 6.5h4.5z" strokeLinejoin="round"/></svg>,
-    <svg key="s" className="w-5 h-5 text-blue-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="3" width="16" height="12" rx="1.5"/><path d="M8 19h4M10 15v4" strokeLinecap="round"/></svg>,
-    <svg key="a" className="w-5 h-5 text-blue-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="3" width="16" height="12" rx="1.5"/><path d="M6 7h8M6 10h5M8 19h4M10 15v4" strokeLinecap="round"/></svg>,
-    <svg key="c" className="w-5 h-5 text-blue-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="3" width="16" height="12" rx="1.5"/><path d="M6 7h8M6 10h8M6 13h5M8 19h4M10 15v4" strokeLinecap="round"/></svg>,
-  ];
-
-  const tiers = servicePricing.webDesign.tiers;
-
-  return (
-    <section className="relative z-10 bg-zinc-50 py-14 sm:py-20 border-t border-zinc-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-10">
-          <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400 mb-4">Pricing</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight leading-[1.1]">One-time project price. You own it forever.</h2>
-          <p className="text-zinc-500 mt-3 text-base max-w-xl">No monthly retainers. No setup fees. The project price is all-in. You own 100% of everything we build.</p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start">
-          {tiers.map((tier, i) => {
-            const featured = !!tier.badge;
-            return (
-              <div
-                key={i}
-                className={`relative rounded-2xl p-7 flex flex-col ${featured ? 'bg-zinc-950 text-white shadow-2xl' : 'bg-white border border-zinc-200'}`}
-              >
-                {tier.badge && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                    <span className="inline-flex items-center gap-1.5 bg-primary-500 text-zinc-900 text-[10px] font-black uppercase tracking-[0.15em] px-3.5 py-1.5 rounded-full shadow-lg">
-                      <svg className="w-3 h-3" viewBox="0 0 12 12" fill="currentColor"><path d="M6 1l1.2 3.6H11L8.4 6.8l.9 3.6L6 8.6l-3.3 1.8.9-3.6L1 4.6h3.8z"/></svg>
-                      {tier.badge}
-                    </span>
-                  </div>
-                )}
-
-                <div className="flex items-start justify-between mb-5">
-                  <div>
-                    <h3 className={`text-xl font-bold tracking-tight ${featured ? 'text-white' : 'text-zinc-950'}`}>{tier.name}</h3>
-                    <p className={`text-sm mt-1.5 leading-snug ${featured ? 'text-zinc-400' : 'text-zinc-500'}`}>{tier.bestFor}</p>
-                  </div>
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ml-4 ${featured ? 'bg-blue-500/20' : 'bg-blue-50'}`}>
-                    {icons[i]}
-                  </div>
-                </div>
-
-                <div className="mb-6">
-                  <span className={`text-3xl font-black tracking-tight ${featured ? 'text-white' : 'text-zinc-950'}`}>{tier.priceLabel}</span>
-                  <p className={`text-xs mt-1 ${featured ? 'text-zinc-500' : 'text-zinc-400'}`}>All-in project price, no hidden fees</p>
-                </div>
-
-                {i > 0 && (
-                  <p className={`text-xs font-semibold mb-4 flex items-center gap-1.5 ${featured ? 'text-blue-400' : 'text-blue-600'}`}>
-                    <svg className="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" strokeWidth="1.5"/><path d="M5 7l2 2 2-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                    Everything in {tiers[i - 1].name}, plus:
-                  </p>
-                )}
-                {i === 0 && (
-                  <p className={`text-[10px] font-bold uppercase tracking-wider mb-4 ${featured ? 'text-zinc-500' : 'text-zinc-400'}`}>Package Details</p>
-                )}
-
-                <ul className="space-y-2.5 flex-1 mb-7">
-                  {tier.features.map((f, j) => (
-                    <li key={j} className="flex items-start gap-2">
-                      {check}
-                      <span className={`text-sm ${featured ? 'text-zinc-300' : 'text-zinc-700'}`}>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  to="/contact#contact-form"
-                  className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all duration-200 ${
-                    featured
-                      ? 'bg-primary-500 text-zinc-900 hover:bg-primary-400'
-                      : 'bg-zinc-950 text-white hover:bg-zinc-800'
-                  }`}
-                >
-                  {tier.price === null ? 'Get a custom quote' : 'Get started'}
-                </Link>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 const data: ServiceData = {
   slug: 'web-design',
@@ -170,7 +74,14 @@ const data: ServiceData = {
     areaServed: { '@type': 'Country', name: 'United States' },
     serviceType: 'Web Design and Development',
   },
-  pricingSection: <WebDesignPricing />,
+  pricingSection: (
+    <ServicePlans
+      title="One-time project price. You own it forever."
+      subtitle="No monthly retainers. No setup fees. The project price is all-in. You own 100% of everything we build."
+      tiers={servicePricing.webDesign.tiers}
+      project
+    />
+  ),
   seoExtension: <WebDesignSeo />,
 };
 
