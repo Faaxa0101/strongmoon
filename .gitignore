@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-backup-*/
+dist [0-9]*/
+.vite/
+*.tsbuildinfo
+*.log
+
+.env
+.env.*
+!.env.example
+*.local
+.claude/settings.local.json
+.DS_Store
+__MACOSX/

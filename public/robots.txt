@@ -1,0 +1,96 @@
+# FAAXA Digital Marketing — robots.txt
+# Allow all search engines and AI crawlers full access
+
+# Google — full access
+User-agent: Googlebot
+Allow: /
+
+# Google AI (Gemini training + AI Overviews)
+User-agent: Google-Extended
+Allow: /
+
+# Google Image
+User-agent: Googlebot-Image
+Allow: /
+
+# Bing
+User-agent: bingbot
+Allow: /
+Crawl-delay: 2
+
+# Bing Image
+User-agent: msnbot-media
+Allow: /
+
+# Yahoo
+User-agent: Slurp
+Allow: /
+
+# DuckDuckGo
+User-agent: DuckDuckBot
+Allow: /
+
+# OpenAI / ChatGPT
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# Anthropic / Claude
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+# Meta AI
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+# Apple
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Common Crawl (used to train many AI models)
+User-agent: CCBot
+Allow: /
+
+# Cohere AI
+User-agent: cohere-ai
+Allow: /
+
+# You.com
+User-agent: YouBot
+Allow: /
+
+# All bots
+User-agent: *
+Allow: /
+# /api/ is not a public surface.
+Disallow: /api/
+# /en/ is deliberately NOT disallowed. It 301-redirects to the canonical URL
+# in .htaccess, and a Disallow would stop crawlers from ever seeing that
+# redirect — which is exactly why the /en/ URL is still the one URL this site
+# ranks with. The same logic applies to the retired duplicate trees (410) and
+# the deindexed city pages (X-Robots-Tag): both only work if crawlers are
+# allowed to fetch the URL and read the response.
+
+# Sitemap carries the pages that should rank
+Sitemap: https://faaxa.com/sitemap.xml

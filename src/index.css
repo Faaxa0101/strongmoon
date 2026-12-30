@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap&font-display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+html, body { overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+html { scroll-behavior: smooth; font-size: 78%; }
+body { font-weight: 700; }
+p, li, span, a, label, input, textarea, button { font-weight: inherit; }
+p, li { font-weight: 800; font-size: 1.0625em; }
+h1, h2, h3, h4, h5, h6 { font-weight: 900; letter-spacing: -0.01em; }
+strong, b { font-weight: 800; }
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; box-sizing: border-box; }
+
+/* Remove tap highlight on mobile */
+@media (max-width: 768px) {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+h1, h2, h3, h4 { text-wrap: balance; }
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --color-primary-50: #fffce8;
+  --color-primary-100: #fff8c2;
+  --color-primary-200: #ffef8a;
+  --color-primary-300: #ffe24d;
+  --color-primary-400: #fce895;
+  --color-primary-500: #fddd6c;
+  --color-primary-600: #e5c04c;
+  --color-primary-700: #ccaa3b;
+  --color-primary-800: #b2912b;
+  --color-primary-900: #997a20;
+}

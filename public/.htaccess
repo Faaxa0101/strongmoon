@@ -1,0 +1,162 @@
+Options -MultiViews
+
+RewriteEngine On
+RewriteBase /
+
+# ── Canonical host: www -> apex (301) ────────────────────────────────────────
+# www.faaxa.com was serving 200 with byte-identical HTML and the same canonical
+# tag, so Google indexed some pages on the www host anyway: GSC (3 months to
+# 2026-11-17) shows https://www.faaxa.com/services/reputation holding 2,370
+# impressions — 34% of the entire site — at position 37.9, while the apex
+# version of that page carried almost none. Two hosts serving one site splits
+# every signal. 301 to the apex that the sitemap, canonicals and OG URLs declare.
+RewriteCond %{HTTP_HOST} ^www\.faaxa\.com$ [NC]
+RewriteRule ^(.*)$ https://faaxa.com/$1 [R=301,L]
+
+# ── Strip Hostinger /en/ language prefix — 301 to canonical ──────────────────
+RewriteRule ^en/?$ / [R=301,L]
+RewriteRule ^en/(.*)$ /$1 [R=301,L]
+
+# ── Removed pages: 410 Gone tells Google to deindex ──────────────────────────
+# /results was removed pending real case studies. Must come BEFORE the SPA
+# fallback so Apache returns 410 instead of letting React render a soft-404.
+RewriteRule ^results/?$ - [G,L]
+
+# ── Junk language-prefix URLs: 410 Gone ──────────────────────────────────────
+# The app ships no i18n — no language switcher, no hreflang, no /de/ /es/ /fr/
+# routes. Those URLs only ever reached the SPA fallback, so Apache answered 200
+# while React rendered its own 404 page: a soft 404 that Google logs as such and
+# still indexed (/de/ is in the index today). 410 removes them for good.
+# /en/ stays a 301 above because Hostinger injected that prefix historically.
+# No real page sits at a two-letter root path, so this cannot shadow one.
+RewriteRule ^[a-z]{2}(-[a-z]{2})?/?$ - [G,L]
+
+# ── Duplicate page trees: 410 Gone ───────────────────────────────────────────
+# /locations/locations/** is a stale second generation of the whole state/city
+# tree (301 pages), and /locations/{industries,services,blog,contact,company,
+# plans,growth-plans}/** are copies of pages that already exist at the site
+# root (40 pages). All 341 canonicalise to the real page, so none of them can
+# ever rank, and they reference a JS entry chunk that no longer exists in
+# /assets. They only burn crawl budget and dilute the site's quality signals.
+# Retired here rather than deleted: drop these two rules to bring them back.
+# Deliberately NOT matched: /locations/assets, favicon.ico, hero-poster.jpg,
+# og-image.png, robots.txt, sitemap.xml and index.html — the location pages
+# need those, and /locations itself is a real hub page.
+RewriteRule ^locations/locations(/|$) - [G,L]
+RewriteRule ^locations/(industries|services|blog|contact|company|plans|pilot|growth-plans|results)(/|$) - [G,L]
+
+# ── City and state pages: 410 Gone ───────────────────────────────────────────
+# 300 URLs (50 state hubs + 250 city pages) that are 96-98% identical to one
+# another and target "contractor marketing <city>", which has no measurable
+# search volume in any market tested. They were noindexed by header until
+# 2026-11-19; noindex stops them ranking but leaves 300 near-duplicate URLs in
+# the crawl path, which is the doorway-page footprint a site with this
+# impression profile gets assessed on.
+#
+# GSC evidence for retiring them: 712 queries / 5,174 impressions over three
+# months, 63.5% of impressions at position 30+, and zero clicks from any
+# location page. They were never a traffic source.
+#
+# /locations itself is deliberately NOT matched — the footer links to it on
+# every page, so 410-ing it would create a broken internal link sitewide.
+# /locations/assets is excluded for the same reason: the hub still needs them.
+# Reversible: drop this rule to bring the tree back as noindexed pages.
+RewriteRule ^locations/(?!assets)[a-z-]+(/|$) - [G,L]
+
+# ── No-trailing-slash URLs serve directly (prevents 301 redirect chain) ──────
+# Without this, Apache's mod_dir 301-redirects /industries/roofing to
+# /industries/roofing/ to add the trailing slash. The sitemap and canonicals
+# are no-slash, so Google sees a mismatch and reports "Redirect error" — and
+# refuses to index. Serving the index.html directly via internal rewrite keeps
+# both URLs returning 200 with no redirect, matching what canonicals declare.
+DirectorySlash Off
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.*[^/])$ $1/index.html [L]
+
+# ── SPA routing ──────────────────────────────────────────────────────────────
+# !-f = not a real file
+# !-d = not a real directory (prerendered pages ARE directories with index.html)
+# Without !-d, Apache rewrites /services/local-seo to root index.html instead
+# of serving dist/services/local-seo/index.html — killing all prerendered meta.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [QSA,L]
+
+# ── Compression ──────────────────────────────────────────────────────────────
+# Brotli (mod_brotli — available on some Hostinger plans)
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml font/woff font/woff2
+  BrotliCompressionQuality 6
+</IfModule>
+
+# Gzip fallback (mod_deflate — universally available)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml font/woff font/woff2
+</IfModule>
+
+# ── Cache-Control headers ─────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # HTML — no cache so users always get the latest SPA shell
+  ExpiresByType text/html                             "access plus 0 seconds"
+
+  # JS/CSS — revalidated, matching the Cache-Control below
+  ExpiresByType application/javascript                "access plus 0 seconds"
+  ExpiresByType text/css                              "access plus 0 seconds"
+
+  # Fonts
+  ExpiresByType font/woff                             "access plus 1 year"
+  ExpiresByType font/woff2                            "access plus 1 year"
+  ExpiresByType application/font-woff                 "access plus 1 year"
+  ExpiresByType application/font-woff2                "access plus 1 year"
+
+  # Images
+  ExpiresByType image/jpeg                            "access plus 1 year"
+  ExpiresByType image/png                             "access plus 1 year"
+  ExpiresByType image/webp                            "access plus 1 year"
+  ExpiresByType image/svg+xml                         "access plus 1 year"
+  ExpiresByType image/x-icon                          "access plus 1 year"
+
+  # Video
+  ExpiresByType video/webm                            "access plus 1 year"
+  ExpiresByType video/mp4                             "access plus 1 year"
+</IfModule>
+
+# Explicit Cache-Control for hashed assets (belt-and-suspenders alongside Expires)
+<IfModule mod_headers.c>
+  # JS and CSS must revalidate. They are content-patched between builds here, so
+  # an immutable one-year cache made every change invisible to returning visitors
+  # and to Googlebot — and renaming around that broke cached clients mid-session.
+  # Revalidation costs one conditional request per file and always serves current.
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # Genuinely static binaries never change under a given name — keep them immutable
+  <FilesMatch "\.(woff|woff2|webm|mp4|jpg|jpeg|png|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # HTML must revalidate every request
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # Vary: Accept-Encoding so CDN/proxy caches store compressed and plain separately
+  <FilesMatch "\.(js|css|html|svg|json|xml)$">
+    Header append Vary Accept-Encoding
+  </FilesMatch>
+
+  # Security headers (no-cost wins)
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+</IfModule>
+
+# ── Keep-Alive ────────────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header set Connection keep-alive
+</IfModule>

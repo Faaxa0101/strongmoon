@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Core Pages -->
+  <url><loc>https://faaxa.com/</loc><lastmod>2026-04-11</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://faaxa.com/contact</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://faaxa.com/results</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://faaxa.com/company</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- Pricing Pages -->
+  <url><loc>https://faaxa.com/growth-plans</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://faaxa.com/plans</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+
+  <!-- Service Pages -->
+  <url><loc>https://faaxa.com/services/local-seo</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://faaxa.com/services/ai-search</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://faaxa.com/services/paid-ads</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://faaxa.com/services/web-design</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://faaxa.com/services/reputation</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://faaxa.com/services/lead-reactivation</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- Industry Pages -->
+  <url><loc>https://faaxa.com/industries/roofing</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://faaxa.com/industries/hvac</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://faaxa.com/industries/plumbing</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://faaxa.com/industries/landscaping</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://faaxa.com/industries/remodeling</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://faaxa.com/industries/electrical</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://faaxa.com/industries/home-builders</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://faaxa.com/industries/general-contractors</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://faaxa.com/industries/flooring</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://faaxa.com/industries/windows-siding</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Blog -->
+  <url><loc>https://faaxa.com/blog</loc><lastmod>2026-04-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://faaxa.com/blog/google-business-profile-contractors</loc><lastmod>2026-03-15</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/ai-search-contractors-2026</loc><lastmod>2026-03-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/google-ads-home-services</loc><lastmod>2026-03-05</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/contractor-website-design-converts</loc><lastmod>2026-02-28</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/contractor-lead-generation-strategies</loc><lastmod>2026-02-20</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/hvac-marketing-complete-guide</loc><lastmod>2026-02-15</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/how-to-get-customers-roofing-business</loc><lastmod>2026-02-16</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/how-to-get-customers-flooring-tile-business</loc><lastmod>2026-02-20</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/how-to-get-customers-construction-business</loc><lastmod>2026-02-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/how-to-get-customers-plumbing-business</loc><lastmod>2026-03-02</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/how-to-get-customers-hvac-business</loc><lastmod>2026-03-06</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/how-to-get-customers-electrical-business</loc><lastmod>2026-03-11</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/how-to-get-customers-landscaping-business</loc><lastmod>2026-03-16</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/how-to-get-customers-remodeling-business</loc><lastmod>2026-03-19</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/how-to-get-customers-window-siding-business</loc><lastmod>2026-03-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/how-to-get-customers-general-contractor</loc><lastmod>2026-03-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/roofing-seo-guide-rank-google</loc><lastmod>2026-04-01</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/local-seo-contractors-complete-guide</loc><lastmod>2026-04-04</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://faaxa.com/blog/home-service-business-marketing-guide</loc><lastmod>2026-04-07</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+
+  <!-- Location Index only — state/city pages omitted until prerendered -->
+  <url><loc>https://faaxa.com/locations</loc><lastmod>2026-04-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Legal pages are noindex — excluded from sitemap to avoid mixed signals -->
+</urlset>
