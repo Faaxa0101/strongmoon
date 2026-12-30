@@ -3,6 +3,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, useScroll, useSpring, useReducedMotion } from 'motion/react';
 import { Helmet } from 'react-helmet-async';
 import HubSpotTracking from '../components/HubSpotTracking';
+import { useFormSubmission } from '../lib/useFormSubmission';
 
 // Cubic ease-out: snappy start, soft landing. Shorter than quintic = feels responsive on mobile.
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -39,8 +40,6 @@ function smoothScrollTo(targetY: number, duration = 650) {
   };
   activeScrollFrame = requestAnimationFrame(step);
 }
-
-const PILOT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwVhTK6EBTC0xbeTuyvpZfRZqDMA-_pHDDyaZEvCdFcWUrhgZCLVrsI_4vmI8L5d0d0fA/exec';
 
 const ServiceIcons = {
   map: <path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/>,
@@ -79,8 +78,7 @@ const labelClass = 'block text-xs font-bold text-zinc-700 uppercase tracking-wid
 
 export default function PilotPage() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', industry: '', state: '', revenue: '' });
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const { submitting, submitted, submitError, submit } = useFormSubmission('pilot');
   const [showStickyCta, setShowStickyCta] = useState(false);
   const successRef = useRef<HTMLDivElement>(null);
 
@@ -132,26 +130,15 @@ export default function PilotPage() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitting(true);
-    try {
-      const payload = { ...form, source: 'Dominance Pilot Application', trade: 'Pilot Program' };
-      fetch(PILOT_APPS_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify(payload),
-      }).catch(() => {});
-      setSubmitted(true);
-      setTimeout(() => {
-        if (successRef.current) {
-          const rect = successRef.current.getBoundingClientRect();
-          const targetY = rect.top + window.scrollY - (window.innerHeight - rect.height) / 2;
-          smoothScrollTo(targetY, 900);
-        }
-      }, 100);
-    } finally {
-      setSubmitting(false);
-    }
+    const payload = { ...form, source: 'Dominance Pilot Application', trade: 'Pilot Program' };
+    if (!await submit(payload)) return;
+    setTimeout(() => {
+      if (successRef.current) {
+        const rect = successRef.current.getBoundingClientRect();
+        const targetY = rect.top + window.scrollY - (window.innerHeight - rect.height) / 2;
+        smoothScrollTo(targetY, 900);
+      }
+    }, 100);
   };
 
   return (
@@ -608,7 +595,7 @@ export default function PilotPage() {
               </div>
 
               <form
-                onSubmit={handleSubmit} className="relative bg-white rounded-3xl p-6 sm:p-10 ring-1 ring-black/[0.06]">
+                onSubmit={handleSubmit} aria-busy={submitting} className="relative bg-white rounded-3xl p-6 sm:p-10 ring-1 ring-black/[0.06]">
                 {/* Top accent bar */}
                 <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-primary-500 via-primary-400 to-primary-500 rounded-t-3xl" />
 
@@ -758,6 +745,7 @@ export default function PilotPage() {
                     )}
                   </span>
                 </button>
+                {submitError && <p role="alert" className="mt-3 text-center text-sm text-red-700">{submitError}</p>}
 
                 {/* Trust chips */}
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-5 text-xs text-zinc-500">

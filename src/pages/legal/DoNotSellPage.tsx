@@ -1,22 +1,15 @@
 import { useState } from 'react';
 import LegalLayout from './LegalLayout';
 import HubSpotTracking from '../../components/HubSpotTracking';
-
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzr4zJaYT2rfpFWygJ_vo6TBDSN_HHFd7nWGHgaKIWeLsVJmNfDpLw6XXOqPMizg9rGMA/exec';
+import { useFormSubmission } from '../../lib/useFormSubmission';
 
 export default function DoNotSellPage() {
   const [form, setForm] = useState({ name: '', email: '', state: '', request: 'opt-out' });
-  const [submitted, setSubmitted] = useState(false);
+  const { submitting, submitted, submitError, submit } = useFormSubmission();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ ...form, source: 'CCPA Do Not Sell or Share Request' }),
-    }).catch(() => {});
-    setSubmitted(true);
+    await submit({ ...form, source: 'CCPA Do Not Sell or Share Request' });
   };
 
   return (
@@ -60,7 +53,7 @@ export default function DoNotSellPage() {
           </p>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="not-prose space-y-4 my-6 max-w-lg">
+        <form onSubmit={handleSubmit} aria-busy={submitting} className="not-prose space-y-4 my-6 max-w-lg">
           <div>
             <label htmlFor="privacy-name" className="block text-sm font-semibold text-zinc-700 mb-1">Full Name</label>
             <input id="privacy-name"
@@ -106,10 +99,12 @@ export default function DoNotSellPage() {
           </div>
           <button
             type="submit"
-            className="w-full bg-zinc-950 hover:bg-zinc-800 text-white font-bold py-4 rounded-lg transition-colors"
+            disabled={submitting}
+            className="w-full bg-zinc-950 hover:bg-zinc-800 disabled:opacity-60 text-white font-bold py-4 rounded-lg transition-colors"
           >
             Submit Request
           </button>
+          {submitError && <p role="alert" className="mt-3 text-center text-sm text-red-700">{submitError}</p>}
           <p className="text-xs text-zinc-500">
             We will verify your identity before processing your request. Authorized agents may submit on your behalf
             with written authorization.

@@ -1,6 +1,7 @@
 import '../../styles/reading.css';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import { useFormSubmission } from '../../lib/useFormSubmission';
 import HubSpotTracking from '../../components/HubSpotTracking';
 import { motion } from 'motion/react';
 import { ArrowRight, Clock, ChevronRight } from 'lucide-react';
@@ -176,6 +177,18 @@ export default function BlogIndex() {
   const [active, setActive] = useState('All');
   const filtered = active === 'All' ? posts : posts.filter(p => p.category === active);
 
+  const { submitting, submitted, submitError, submit } = useFormSubmission();
+
+  async function subscribe(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    await submit({
+      email: String(fields.get('email') ?? '').trim(),
+      source: 'Blog newsletter',
+      message: 'Weekly newsletter subscription request',
+    });
+  }
+
   const blogSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
@@ -274,10 +287,19 @@ export default function BlogIndex() {
           <div className="faaxa-shell">
             <h2>Get contractor marketing insights delivered weekly</h2>
             <p>Get practical contractor marketing insights every week. No spam, unsubscribe anytime.</p>
-            <form onSubmit={e => e.preventDefault()}>
-              <input required type="email" aria-label="Email" placeholder="your@email.com" />
-              <button type="submit">Subscribe</button>
-            </form>
+            <div className="journal-signup">
+              {submitted ? (
+                <p role="status">Request received.</p>
+              ) : (
+                <form onSubmit={subscribe} aria-busy={submitting}>
+                  <input required name="email" type="email" aria-label="Email" placeholder="your@email.com" />
+                  <button type="submit" disabled={submitting} className="disabled:opacity-60">
+                    {submitting ? 'Sending...' : 'Subscribe'}
+                  </button>
+                </form>
+              )}
+              {submitError && <p role="alert" className="mt-3">{submitError}</p>}
+            </div>
           </div>
         </section>
 

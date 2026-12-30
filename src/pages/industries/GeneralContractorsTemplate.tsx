@@ -4,9 +4,29 @@ import { ArrowRight, ChevronRight } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import type { IndustryData } from './IndustryTemplate';
+import { useFormSubmission } from '../../lib/useFormSubmission';
 import HubSpotTracking from '../../components/HubSpotTracking';
 
 export default function GeneralContractorsTemplate({ data }: { data: IndustryData }) {
+  const { submitting, submitted, submitError, submit } = useFormSubmission();
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const value = (key: string) => String(fields.get(key) ?? '').trim();
+    await submit({
+      name: [value('firstName'), value('lastName')].join(' '),
+      email: value('email'),
+      phone: value('phone'),
+      company: value('company'),
+      trade: data.trade,
+      services: [],
+      budget: '',
+      message: value('goal'),
+      source: 'General Contractors',
+    });
+  }
+
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -120,44 +140,50 @@ export default function GeneralContractorsTemplate({ data }: { data: IndustryDat
 
               <div className="offer-form">
                 <div className="p-8">
-                  <form className="space-y-4" onSubmit={e => e.preventDefault()}>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <label htmlFor="industry-first-name" className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">First name</label>
-                        <input id="industry-first-name" required className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary-500/50 transition-all" placeholder="Your first name" />
+                  {submitted ? (
+                    <p role="status" className="text-center"
+                      ref={node => node?.scrollIntoView({ block: 'nearest' })}>Request received.</p>
+                  ) : (
+                    <form className="space-y-4" onSubmit={handleSubmit} aria-busy={submitting}>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <label htmlFor="industry-first-name" className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">First name</label>
+                          <input id="industry-first-name" name="firstName" required className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary-500/50 transition-all" placeholder="Your first name" />
+                        </div>
+                        <div>
+                          <label htmlFor="industry-last-name" className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">Last name</label>
+                          <input id="industry-last-name" name="lastName" required className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary-500/50 transition-all" placeholder="Your last name" />
+                        </div>
                       </div>
                       <div>
-                        <label htmlFor="industry-last-name" className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">Last name</label>
-                        <input id="industry-last-name" required className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary-500/50 transition-all" placeholder="Your last name" />
+                        <label htmlFor="industry-email" className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">Email</label>
+                        <input id="industry-email" name="email" required type="email" className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary-500/50 transition-all" placeholder="you@company.com" />
                       </div>
-                    </div>
-                    <div>
-                      <label htmlFor="industry-email" className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">Email</label>
-                      <input id="industry-email" required type="email" className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary-500/50 transition-all" placeholder="you@company.com" />
-                    </div>
-                    <div>
-                      <label htmlFor="industry-phone" className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">Phone</label>
-                      <input id="industry-phone" required type="tel" className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary-500/50 transition-all" placeholder="+1 (555) 000-0000" />
-                    </div>
-                    <div>
-                      <label htmlFor="industry-company-name" className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">Company name</label>
-                      <input id="industry-company-name" required className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary-500/50 transition-all" placeholder="Your business name" />
-                    </div>
-                    <div>
-                      <label htmlFor="industry-primary-goal" className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">Primary goal</label>
-                      <select id="industry-primary-goal" required className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-zinc-300 focus:outline-none focus:border-primary-500/50 transition-all">
-                        <option>More commercial bid opportunities</option>
-                        <option>Reduce reliance on referrals</option>
-                        <option>Enter a new vertical or market</option>
-                        <option>Build online credibility for larger bids</option>
-                        <option>Expand subcontractor network</option>
-                      </select>
-                    </div>
-                    <button type="submit" className="w-full bg-primary-500 hover:bg-primary-400 text-zinc-900 px-6 py-3.5 rounded-xl font-bold text-sm transition-all active:scale-[0.98] mt-2">
-                      Request my free strategy session →
-                    </button>
-                    <p className="text-[10px] text-zinc-600 text-center">No commitment. Response within 1 business day.</p>
-                  </form>
+                      <div>
+                        <label htmlFor="industry-phone" className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">Phone</label>
+                        <input id="industry-phone" name="phone" required type="tel" className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary-500/50 transition-all" placeholder="+1 (555) 000-0000" />
+                      </div>
+                      <div>
+                        <label htmlFor="industry-company-name" className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">Company name</label>
+                        <input id="industry-company-name" name="company" required className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary-500/50 transition-all" placeholder="Your business name" />
+                      </div>
+                      <div>
+                        <label htmlFor="industry-primary-goal" className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">Primary goal</label>
+                        <select id="industry-primary-goal" name="goal" required className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-zinc-300 focus:outline-none focus:border-primary-500/50 transition-all">
+                          <option>More commercial bid opportunities</option>
+                          <option>Reduce reliance on referrals</option>
+                          <option>Enter a new vertical or market</option>
+                          <option>Build online credibility for larger bids</option>
+                          <option>Expand subcontractor network</option>
+                        </select>
+                      </div>
+                      <button type="submit" disabled={submitting} className="w-full disabled:opacity-60 bg-primary-500 hover:bg-primary-400 text-zinc-900 px-6 py-3.5 rounded-xl font-bold text-sm transition-all active:scale-[0.98] mt-2">
+                        {submitting ? 'Sending...' : 'Request my free strategy session →'}
+                      </button>
+                      {submitError && <p role="alert" className="text-center text-red-500">{submitError}</p>}
+                      <p className="text-[10px] text-zinc-600 text-center">No commitment. Response within 1 business day.</p>
+                    </form>
+                  )}
                 </div>
               </div>
             </div>

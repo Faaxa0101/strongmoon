@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle, ChevronRight } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import HubSpotTracking from '../../components/HubSpotTracking';
+import { useFormSubmission } from '../../lib/useFormSubmission';
 
 const trades = [
   'Roofing', 'HVAC', 'Plumbing', 'Landscaping', 'Remodeling', 'Electrical',
@@ -28,37 +29,19 @@ const budgetRanges = [
   'Not sure yet',
 ];
 
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzr4zJaYT2rfpFWygJ_vo6TBDSN_HHFd7nWGHgaKIWeLsVJmNfDpLw6XXOqPMizg9rGMA/exec';
-
 function IndustryContactForm() {
   const [form, setForm] = useState({
     name: '', email: '', phone: '', company: '', trade: '',
     services: [] as string[], message: '', budget: '',
   });
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState('');
+  const { submitting, submitted, submitError, submit } = useFormSubmission();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    setSubmitError('');
-    try {
-      fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify(form),
-      }).catch(() => {});
-      setSubmitted(true);
-      setTimeout(() => {
-        document.getElementById('contact-success')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 100);
-    } catch {
-      setSubmitError('Something went wrong. Please email us directly at hello@faaxa.com');
-    } finally {
-      setSubmitting(false);
-    }
+    if (!await submit(form)) return;
+    setTimeout(() => {
+      document.getElementById('contact-success')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 100);
   };
 
   const toggleService = (service: string) => {
@@ -98,7 +81,7 @@ function IndustryContactForm() {
   }
 
   return (
-    <form className="space-y-5" onSubmit={handleSubmit}>
+    <form className="space-y-5" onSubmit={handleSubmit} aria-busy={submitting}>
       <div>
         <label htmlFor="industry-full-name" className="text-sm font-bold text-zinc-700 block mb-1.5">Full name</label>
         <input id="industry-full-name"
@@ -225,7 +208,7 @@ function IndustryContactForm() {
           <ArrowRight className="w-4 h-4" />
         </span>
       </button>
-      {submitError && <p className="text-xs text-red-500 text-center mt-2">{submitError}</p>}
+      {submitError && <p role="alert" className="text-xs text-red-500 text-center mt-2">{submitError}</p>}
       <p className="text-[10px] text-zinc-400 text-center mt-2">
         We never share your information. You will hear from us within 1 business day.
       </p>

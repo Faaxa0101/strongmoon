@@ -132,11 +132,8 @@
 }
 .journal-subscribe h2 { color: white; }
 .journal-subscribe p { color: #ceced1; }
-.journal-subscribe form {
-  display: flex;
-  gap: 8px;
-  grid-area: 1 / 2 / span 2;
-}
+.journal-signup { grid-area: 1 / 2 / span 2; min-width: 0; }
+.journal-subscribe form { display: flex; gap: 8px; }
 .journal-subscribe input, .legal-layout :is(input, select) {
   background: white;
   color: var(--ink);
@@ -522,7 +519,7 @@
   .journal-entry:first-child .journal-meta { justify-content: flex-start; }
   .journal-layout, .legal-layout { grid-template-columns: minmax(0, 740px); justify-content: center; }
   .journal-subscribe > div { grid-template-columns: 1fr; }
-  .journal-subscribe form { grid-area: auto; max-width: 540px; }
+  .journal-signup { grid-area: auto; max-width: 540px; }
   .legal-layout nav { position: static; display: flex; flex-wrap: wrap; gap: 6px; }
   .legal-layout nav a { border: 0; border-radius: 4px; padding: 11px 12px; font-size: 14px; }
   .area-pair, .area-insights > div, .journal-related .faaxa-shell > div,

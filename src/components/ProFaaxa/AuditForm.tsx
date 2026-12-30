@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { trackFormSubmission } from '../../lib/hubspot';
+import { useFormSubmission } from '../../lib/useFormSubmission';
 
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzr4zJaYT2rfpFWygJ_vo6TBDSN_HHFd7nWGHgaKIWeLsVJmNfDpLw6XXOqPMizg9rGMA/exec';
 const SLOTS_LEFT_TODAY = 2;
 const NAVY = '#162244';
 const NAVY_CARD = '#0F1B3D';
@@ -29,23 +29,14 @@ const US_PHONE_PATTERN = '^\\(\\d{3}\\) \\d{3}-\\d{4}( x\\d{1,6})?$';
 
 export default function AuditForm() {
   const [form, setForm] = useState({ name: '', phone: '', email: '' });
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const { submitting, submitted, submitError, submit } = useFormSubmission();
 
   const showEmail = form.phone.length > 0;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ ...form, source: 'FAAXA PRO landing' }),
-    }).catch(() => {});
-    setSubmitted(true);
-    trackFormSubmission('pro_faaxa_audit', { ...form, source: 'FAAXA PRO landing' });
-    setSubmitting(false);
+    const payload = { ...form, source: 'FAAXA PRO landing' };
+    if (await submit(payload)) trackFormSubmission('pro_faaxa_audit', payload);
   };
 
   return (
@@ -76,7 +67,7 @@ export default function AuditForm() {
               See how you look<br />on Google and ChatGPT now
             </h3>
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} aria-busy={submitting}>
               <input
                 required
                 value={form.name}
@@ -129,6 +120,7 @@ export default function AuditForm() {
                 <span>{submitting ? 'Sending...' : 'I Want More Clients'}</span>
                 <span className="text-xs font-bold tracking-[0.18em] opacity-80 mt-1">Free and fast</span>
               </button>
+              {submitError && <p role="alert" className="mt-3 text-center text-sm text-red-200">{submitError}</p>}
 
               {/* TCPA + privacy consent — required directly under submit */}
               <p className="mt-4 text-[11px] leading-snug text-white/50 text-left">

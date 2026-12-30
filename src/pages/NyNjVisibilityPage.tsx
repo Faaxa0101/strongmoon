@@ -3,8 +3,7 @@ import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'motion/react';
 import HubSpotTracking from '../components/HubSpotTracking';
-
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzr4zJaYT2rfpFWygJ_vo6TBDSN_HHFd7nWGHgaKIWeLsVJmNfDpLw6XXOqPMizg9rGMA/exec';
+import { useFormSubmission } from '../lib/useFormSubmission';
 
 const SPOTS_TAKEN = 6;
 const SPOTS_TOTAL = 10;
@@ -90,8 +89,7 @@ function FAQItem({ q, a, isOpen, onClick }: { q: string; a: string; isOpen: bool
 
 export default function NyNjVisibilityPage() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', company: '' });
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const { submitting, submitted, submitError, submit, reset } = useFormSubmission();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [showModal, setShowModal] = useState(false);
   const bookingRef = useRef<HTMLDialogElement>(null);
@@ -103,23 +101,13 @@ export default function NyNjVisibilityPage() {
     return () => dialog.close();
   }, [showModal]);
 
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ ...form, source: 'AI Visibility Audit landing' }),
-    }).catch(() => {});
-    setSubmitted(true);
-    setSubmitting(false);
+    await submit({ ...form, source: 'AI Visibility Audit landing' });
   };
 
   const openBooking = () => {
     setShowModal(true);
-    setSubmitted(false);
   };
 
   return (
@@ -605,7 +593,10 @@ export default function NyNjVisibilityPage() {
             ref={bookingRef}
             className="audit-dialog"
             aria-labelledby="audit-heading"
-            onClose={() => setShowModal(false)}
+            onClose={() => {
+              setShowModal(false);
+              if (submitted) reset();
+            }}
             onClick={() => bookingRef.current?.close()}
           >
             <motion.div
@@ -645,7 +636,7 @@ export default function NyNjVisibilityPage() {
                   <h3 id="audit-heading" className="text-2xl font-semibold text-zinc-950 leading-tight mb-2">Reserve your free audit.</h3>
                   <p className="text-sm text-zinc-500 mb-6">Four fields. We do the rest.</p>
 
-                  <form onSubmit={handleSubmit} className="space-y-3">
+                  <form onSubmit={handleSubmit} aria-busy={submitting} className="space-y-3">
                     <input
                       required
                       value={form.name}
@@ -691,6 +682,7 @@ export default function NyNjVisibilityPage() {
                     >
                       {submitting ? 'Reserving...' : 'Reserve My Spot'}
                     </button>
+                    {submitError && <p role="alert" className="mt-3 text-center text-sm text-red-700">{submitError}</p>}
                     <p className="text-[11px] text-zinc-400 text-center pt-1">
                       Free. No credit card. No follow-up sales sequence.
                     </p>

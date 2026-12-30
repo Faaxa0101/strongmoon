@@ -3,7 +3,7 @@
  *
  * Why this exists:
  * - HubSpot's auto-form-capture listens for native DOM submit events
- * - In a React SPA, fetch-based submissions with no-cors to Google Apps Script
+ * - In a React SPA, fetch-based submissions to Google Apps Script
  *   are unreliable — HubSpot often misses them
  * - This pushes the submission directly into HubSpot's queue
  *
