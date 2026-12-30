@@ -33,3 +33,48 @@ h1, h2, h3, h4 { text-wrap: balance; }
   --color-primary-800: #b2912b;
   --color-primary-900: #997a20;
 }
+
+/* Page content opts in below the hero. Keep shared sizes independent of
+   the 78% root size used by the navigation and above-the-fold layouts. */
+:root {
+  --faaxa-ink: #151619;
+  --faaxa-paper: #f6f6f2;
+  --faaxa-gold: #fddd6c;
+  --faaxa-rule: #dcded9;
+  --faaxa-gutter: clamp(20px, 5vw, 72px);
+  --faaxa-space: clamp(56px, 7.6vw, 100px);
+}
+:where(.faaxa-body) {
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 500;
+  overflow-wrap: break-word;
+}
+:where(.faaxa-body) :is(p, li) {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.65;
+}
+:where(.faaxa-body) h2 {
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.042em;
+}
+:where(.faaxa-body) h3 {
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -.028em;
+}
+:where(.faaxa-body) :is(input, select, textarea) { font-size: max(16px, 1em); }
+:where(.faaxa-body, .site-footer) :focus-visible {
+  outline: 3px solid #2877df;
+  outline-offset: 4px;
+}
+:where(.faaxa-body) :is(section, h2, h3, form, [id]) { scroll-margin-top: 92px; }
+.faaxa-shell {
+  width: min(1152px, calc(100% - 2 * var(--faaxa-gutter)));
+  margin-inline: auto;
+}
+.faaxa-section { padding-block: var(--faaxa-space); }

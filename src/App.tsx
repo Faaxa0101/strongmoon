@@ -10,6 +10,7 @@ import { EditPanel } from './components/admin/EditPanel';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
+import './styles/home.css';
 import PilotStrip from './components/PilotStrip';
 import Enemy from './components/Enemy';
 import Mechanism from './components/Mechanism';
@@ -145,13 +146,15 @@ function HomePage() {
       </Helmet>
       <main>
         <Hero />
-        <PilotStrip />
-        <Enemy />
-        <Mechanism />
-        <IndustriesStrip />
-        <Testimonials />
-        <RiskReversal />
-        <FinalAsk />
+        <div className="faaxa-body faaxa-home">
+          <PilotStrip />
+          <Enemy />
+          <Mechanism />
+          <IndustriesStrip />
+          <Testimonials />
+          <RiskReversal />
+          <FinalAsk />
+        </div>
       </main>
     </>
   );

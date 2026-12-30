@@ -1,3 +1,4 @@
+import IndustrySections from './IndustrySections';
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, CheckCircle, ChevronRight } from 'lucide-react';
@@ -99,8 +100,8 @@ function IndustryContactForm() {
   return (
     <form className="space-y-5" onSubmit={handleSubmit}>
       <div>
-        <label className="text-sm font-bold text-zinc-700 block mb-1.5">Full name</label>
-        <input
+        <label htmlFor="industry-full-name" className="text-sm font-bold text-zinc-700 block mb-1.5">Full name</label>
+        <input id="industry-full-name"
           required
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -110,8 +111,8 @@ function IndustryContactForm() {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="text-sm font-bold text-zinc-700 block mb-1.5">Email address</label>
-          <input
+          <label htmlFor="industry-email-address" className="text-sm font-bold text-zinc-700 block mb-1.5">Email address</label>
+          <input id="industry-email-address"
             required
             type="email"
             value={form.email}
@@ -121,8 +122,8 @@ function IndustryContactForm() {
           />
         </div>
         <div>
-          <label className="text-sm font-bold text-zinc-700 block mb-1.5">Phone number</label>
-          <input
+          <label htmlFor="industry-phone-number" className="text-sm font-bold text-zinc-700 block mb-1.5">Phone number</label>
+          <input id="industry-phone-number"
             required
             type="tel"
             value={form.phone}
@@ -133,8 +134,8 @@ function IndustryContactForm() {
         </div>
       </div>
       <div>
-        <label className="text-sm font-bold text-zinc-700 block mb-1.5">Company name</label>
-        <input
+        <label htmlFor="industry-company-name" className="text-sm font-bold text-zinc-700 block mb-1.5">Company name</label>
+        <input id="industry-company-name"
           required
           value={form.company}
           onChange={(e) => setForm({ ...form, company: e.target.value })}
@@ -143,8 +144,8 @@ function IndustryContactForm() {
         />
       </div>
       <div>
-        <label className="text-sm font-bold text-zinc-700 block mb-1.5">Your trade</label>
-        <select
+        <label htmlFor="industry-your-trade" className="text-sm font-bold text-zinc-700 block mb-1.5">Your trade</label>
+        <select id="industry-your-trade"
           required
           value={form.trade}
           onChange={(e) => setForm({ ...form, trade: e.target.value })}
@@ -191,8 +192,8 @@ function IndustryContactForm() {
         </div>
       </div>
       <div>
-        <label className="text-sm font-bold text-zinc-700 block mb-1.5">Monthly marketing budget</label>
-        <select
+        <label htmlFor="industry-monthly-marketing-budget" className="text-sm font-bold text-zinc-700 block mb-1.5">Monthly marketing budget</label>
+        <select id="industry-monthly-marketing-budget"
           required
           value={form.budget}
           onChange={(e) => setForm({ ...form, budget: e.target.value })}
@@ -205,8 +206,8 @@ function IndustryContactForm() {
         </select>
       </div>
       <div>
-        <label className="text-sm font-bold text-zinc-700 block mb-1.5">Tell us about your goals</label>
-        <textarea
+        <label htmlFor="industry-tell-us-about-your-goals" className="text-sm font-bold text-zinc-700 block mb-1.5">Tell us about your goals</label>
+        <textarea id="industry-tell-us-about-your-goals"
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
           rows={4}
@@ -343,231 +344,92 @@ export default function IndustryPage({ data }: { data: IndustryData }) {
         <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-primary-500/10 rounded-full blur-[120px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
       </section>
 
-      {/* Problem + Outcomes */}
-      <section className="relative z-10 bg-white py-12 sm:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
-            <div>
-              <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-5">The challenge</p>
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1] mb-5 sm:mb-6">{data.problemHeadline}</h2>
-              <p className="text-base text-zinc-500 leading-relaxed">{data.problemBody}</p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {data.outcomes.map((o, i) => (
-                <motion.div key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }}
-                  className="ring-1 ring-black/[0.06] rounded-2xl p-5 hover:ring-primary-400/30 transition-all group">
-                  <div className="w-8 h-8 rounded-xl bg-green-500/10 flex items-center justify-center mb-3 group-hover:bg-green-500/20 transition-colors">
-                    <CheckCircle className="w-4 h-4 text-green-600" />
-                  </div>
-                  <h3 className="text-sm font-bold text-zinc-950 mb-1.5">{o.title}</h3>
-                  <p className="text-xs text-zinc-500 leading-relaxed">{o.desc}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="faaxa-body offerings">
+        <IndustrySections data={data} />
 
-      {/* Services */}
-      <section id="services" className="relative z-10 bg-zinc-50 py-12 sm:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-14">
-            <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-5">Our services for {data.tradePlural}</p>
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1] max-w-2xl">
-                A complete digital growth system built for your trade.
-              </h2>
-              <a href="#contact" className="inline-flex items-center gap-2 text-sm font-bold text-zinc-900 hover:text-primary-600 transition-colors group whitespace-nowrap self-start">
-                Talk to a specialist <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-            </div>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {data.services.map((s, i) => {
-              const palettes = [
-                { border: 'border-blue-400', numBg: 'bg-blue-50', numText: 'text-blue-500', cardBg: 'bg-blue-50/40' },
-                { border: 'border-yellow-400', numBg: 'bg-yellow-50', numText: 'text-yellow-600', cardBg: 'bg-yellow-50/40' },
-                { border: 'border-emerald-400', numBg: 'bg-emerald-50', numText: 'text-emerald-600', cardBg: 'bg-emerald-50/40' },
-                { border: 'border-violet-400', numBg: 'bg-violet-50', numText: 'text-violet-600', cardBg: 'bg-violet-50/40' },
-                { border: 'border-orange-400', numBg: 'bg-orange-50', numText: 'text-orange-500', cardBg: 'bg-orange-50/40' },
-                { border: 'border-cyan-400', numBg: 'bg-cyan-50', numText: 'text-cyan-600', cardBg: 'bg-cyan-50/40' },
-              ];
-              const p = palettes[i % palettes.length];
-              return (
-                <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.06 }}
-                  className="rounded-2xl overflow-hidden border border-zinc-100 shadow-sm hover:shadow-md transition-all duration-300 group">
-                  <div className={`h-1 w-full ${p.border} border-t-4`} />
-                  <div className={`${p.cardBg} p-6 h-full`}>
-                    <span className={`inline-flex items-center justify-center w-8 h-8 rounded-full ${p.numBg} ${p.numText} text-xs font-bold font-mono mb-4`}>{String(i + 1).padStart(2, '0')}</span>
-                    <h3 className="text-base font-bold text-zinc-950 mb-2 group-hover:text-primary-600 transition-colors">{s.title}</h3>
-                    <p className="text-sm text-zinc-600 leading-relaxed">{s.desc}</p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+        {/* Long-form body content (per-industry). See IndustryData.seoExtension. */}
+        {data.seoExtension}
 
-      {/* Results */}
-      <section className="relative z-10 bg-white py-12 sm:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-14">
-            <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-5">Real results</p>
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1] max-w-2xl">
-              What FAAXA delivers for {data.tradePlural}.
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-2 gap-4">
-            {data.results.map((r, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="ring-1 ring-black/[0.06] rounded-[2rem] p-2 hover:ring-primary-400/30 transition-all duration-300 group">
-                <div className="rounded-[calc(2rem-0.5rem)] bg-zinc-50 group-hover:bg-white p-8 h-full transition-colors duration-300">
-                  <span className="text-xs font-bold text-zinc-400 uppercase tracking-widest block mb-3">{r.client}</span>
-                  <h3 className="text-2xl font-bold text-zinc-950 mb-5 leading-tight">{r.headline}</h3>
-                  <ul className="space-y-2">
-                    {r.metrics.map((m, j) => (
-                      <li key={j} className="flex items-center gap-2.5 text-sm text-zinc-600">
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary-500 flex-shrink-0" />{m}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="relative z-10 bg-zinc-50 py-12 sm:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-14">
-            <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-5">{data.trade} owners speak</p>
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1] max-w-2xl">
-              Straight from the field.
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-4">
-            {data.testimonials.map((t, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="ring-1 ring-black/[0.06] rounded-[2rem] p-2 hover:ring-primary-400/30 transition-all duration-300 group">
-                <div className="rounded-[calc(2rem-0.5rem)] bg-white p-7 h-full flex flex-col">
-                  <div className="flex gap-0.5 mb-5">{[...Array(5)].map((_, j) => <span key={j} className="text-primary-500 text-sm">★</span>)}</div>
-                  <p className="text-sm text-zinc-600 leading-relaxed flex-1">"{t.quote}"</p>
-                  <div className="mt-6 pt-4 border-t border-zinc-100">
-                    <p className="text-sm font-bold text-zinc-950">{t.name}</p>
-                    <p className="text-xs text-zinc-400">{t.role}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="relative z-10 bg-white py-12 sm:py-32">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-14">
-            <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-5">FAQ</p>
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1]">
-              Common questions from {data.tradePlural}.
-            </h2>
-          </div>
-          <div className="divide-y divide-zinc-100">
-            {data.faqs.map((faq, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.06 }} className="py-5 sm:py-8">
-                <h3 className="text-lg font-bold text-zinc-950 mb-3">{faq.q}</h3>
-                <p className="text-base text-zinc-500 leading-relaxed">{faq.a}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Long-form body content (per-industry). See IndustryData.seoExtension. */}
-      {data.seoExtension}
-
-      {/* Internal Links */}
-      <section className="relative z-10 bg-zinc-50 py-10 border-t border-zinc-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-zinc-950 tracking-tight mb-8">Explore more from FAAXA</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Our Services</h3>
-              <ul className="space-y-1 text-sm">
-                <li><Link to="/services/local-seo" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Local SEO</Link></li>
-                <li><Link to="/services/ai-search" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">AI Search Visibility</Link></li>
-                <li><Link to="/services/paid-ads" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Paid Advertising</Link></li>
-                <li><Link to="/services/web-design" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Web Design</Link></li>
-                <li><Link to="/services/reputation" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Reputation Management</Link></li>
-                <li><Link to="/services/lead-reactivation" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Lead Reactivation</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Other Industries</h3>
-              <ul className="space-y-1 text-sm">
-                {[
-                  { name: 'Roofing', href: '/industries/roofing' },
-                  { name: 'HVAC', href: '/industries/hvac' },
-                  { name: 'Plumbing', href: '/industries/plumbing' },
-                  { name: 'Electrical', href: '/industries/electrical' },
-                  { name: 'Landscaping', href: '/industries/landscaping' },
-                  { name: 'Remodeling', href: '/industries/remodeling' },
-                ].filter(ind => ind.href !== `/industries/${data.slug}`).map(ind => (
-                  <li key={ind.href}><Link to={ind.href} className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">{ind.name}</Link></li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Resources</h3>
-              <ul className="space-y-1 text-sm">
-                <li><Link to="/blog" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Blog</Link></li>
-                <li><Link to="/plans" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Plans</Link></li>
-                <li><Link to="/company" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">About FAAXA</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">From the Blog</h3>
-              <ul className="space-y-1 text-sm">
-                <li><Link to="/blog/google-business-profile-contractors" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Google Business Profile Guide</Link></li>
-                <li><Link to="/blog/contractor-lead-generation-strategies" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">15 Lead Generation Strategies</Link></li>
-                <li><Link to="/blog/ai-search-contractors-2026" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">AI Search for Contractors</Link></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="relative z-10 bg-zinc-50 py-12 sm:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
-            <div>
-              <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-600 mb-5">Free strategy session</p>
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1] mb-5 sm:mb-6">
-                Ready to dominate {data.tradeLower || data.trade.toLowerCase()} marketing in your market?
-              </h2>
-              <p className="text-base text-zinc-500 leading-relaxed mb-10">
-                We'll audit your current visibility, map your top local competitors, and build a custom 90-day growth plan for your {data.tradeLower || data.trade.toLowerCase()} business, free, no commitment required.
-              </p>
-              <div className="space-y-3">
-                {['Audit your current marketing setup', 'Map your local competitors', 'Identify 3 quick wins for your trade', 'Build a custom 90-day growth plan', '30-minute strategy call to walk you through it'].map((s, i) => (
-                  <div key={i} className="flex items-center gap-3 text-sm text-zinc-600">
-                    <CheckCircle className="w-4 h-4 text-green-600 flex-shrink-0" />{s}
-                  </div>
-                ))}
+        {/* Internal Links */}
+        <section className="faaxa-section offer-links">
+          <div className="faaxa-shell">
+            <h2>Explore more from FAAXA</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Our Services</h3>
+                <ul className="space-y-1 text-sm">
+                  <li><Link to="/services/local-seo" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Local SEO</Link></li>
+                  <li><Link to="/services/ai-search" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">AI Search Visibility</Link></li>
+                  <li><Link to="/services/paid-ads" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Paid Advertising</Link></li>
+                  <li><Link to="/services/web-design" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Web Design</Link></li>
+                  <li><Link to="/services/reputation" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Reputation Management</Link></li>
+                  <li><Link to="/services/lead-reactivation" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Lead Reactivation</Link></li>
+                </ul>
               </div>
-            </div>
-            <div className="ring-1 ring-black/[0.06] rounded-[2rem] p-2">
-              <div className="rounded-[calc(2rem-0.5rem)] bg-white p-5 sm:p-8">
-                <IndustryContactForm />
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Other Industries</h3>
+                <ul className="space-y-1 text-sm">
+                  {[
+                    { name: 'Roofing', href: '/industries/roofing' },
+                    { name: 'HVAC', href: '/industries/hvac' },
+                    { name: 'Plumbing', href: '/industries/plumbing' },
+                    { name: 'Electrical', href: '/industries/electrical' },
+                    { name: 'Landscaping', href: '/industries/landscaping' },
+                    { name: 'Remodeling', href: '/industries/remodeling' },
+                  ].filter(ind => ind.href !== `/industries/${data.slug}`).map(ind => (
+                    <li key={ind.href}><Link to={ind.href} className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">{ind.name}</Link></li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Resources</h3>
+                <ul className="space-y-1 text-sm">
+                  <li><Link to="/blog" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Blog</Link></li>
+                  <li><Link to="/plans" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Plans</Link></li>
+                  <li><Link to="/company" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">About FAAXA</Link></li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">From the Blog</h3>
+                <ul className="space-y-1 text-sm">
+                  <li><Link to="/blog/google-business-profile-contractors" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">Google Business Profile Guide</Link></li>
+                  <li><Link to="/blog/contractor-lead-generation-strategies" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">15 Lead Generation Strategies</Link></li>
+                  <li><Link to="/blog/ai-search-contractors-2026" className="block py-1.5 text-zinc-600 hover:text-primary-600 transition-colors">AI Search for Contractors</Link></li>
+                </ul>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="faaxa-section offer-contact">
+          <div className="faaxa-shell">
+            <div className="offer-split">
+              <div>
+                <p className="offer-label">Free strategy session</p>
+                <h2>
+                  Ready to dominate {data.tradeLower || data.trade.toLowerCase()} marketing in your market?
+                </h2>
+                <p className="text-base text-zinc-500 leading-relaxed mb-10">
+                  We'll audit your current visibility, map your top local competitors, and build a custom 90-day growth plan for your {data.tradeLower || data.trade.toLowerCase()} business, free, no commitment required.
+                </p>
+                <div className="space-y-3">
+                  {['Audit your current marketing setup', 'Map your local competitors', 'Identify 3 quick wins for your trade', 'Build a custom 90-day growth plan', '30-minute strategy call to walk you through it'].map((s, i) => (
+                    <div key={i} className="flex items-center gap-3 text-sm text-zinc-600">
+                      <CheckCircle className="w-4 h-4 text-green-600 flex-shrink-0" />{s}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="offer-form">
+                <div className="rounded-[calc(2rem-0.5rem)] bg-white p-5 sm:p-8">
+                  <IndustryContactForm />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

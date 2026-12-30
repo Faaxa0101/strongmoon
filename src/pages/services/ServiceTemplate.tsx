@@ -1,8 +1,9 @@
 import { motion } from 'motion/react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle, ChevronRight, Plus, Minus } from 'lucide-react';
-import { useState, useEffect, useRef } from 'react';
+import { ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { Approach, Benefits, Questions, Results } from './OfferingSections';
 import { hl } from '../../utils/highlightSEO';
 import type { ReactNode } from 'react';
 import { useEdit } from '../../context/EditContext';
@@ -109,99 +110,6 @@ const industries = [
   { name: 'Flooring', href: '/industries/flooring' },
   { name: 'Windows & Siding', href: '/industries/windows-siding' },
 ];
-
-function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
-  const [open, setOpen] = useState(index === 0);
-  return (
-    <div className="border-b border-zinc-100 last:border-0">
-      <button
-        onClick={() => setOpen(o => !o)}
-        className="w-full flex items-start justify-between gap-4 py-6 text-left group"
-        aria-expanded={open}
-      >
-        <h3 className="text-base sm:text-lg font-semibold text-zinc-900 leading-snug group-hover:text-primary-600 transition-colors pr-4">{q}</h3>
-        <span className="w-6 h-6 rounded-full border border-zinc-200 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:border-primary-400 transition-colors">
-          {open ? <Minus className="w-3 h-3 text-zinc-500" /> : <Plus className="w-3 h-3 text-zinc-500" />}
-        </span>
-      </button>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          exit={{ opacity: 0, height: 0 }}
-          transition={{ duration: 0.25 }}
-          className="pb-6"
-        >
-          <p className="text-base text-zinc-500 leading-relaxed">{a}</p>
-        </motion.div>
-      )}
-    </div>
-  );
-}
-
-const benefitIcons = [
-  // Map pin / location
-  <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="1.5"><path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>,
-  // Globe
-  <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="1.5"><path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"/></svg>,
-  // Bolt / lightning
-  <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="1.5"><path strokeLinecap="round" strokeLinejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg>,
-  // Shield
-  <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="1.5"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>,
-];
-
-function BenefitsCarousel({ benefits }: { benefits: { title: string; desc: string }[] }) {
-  return (
-    <div className="sticky top-20 sm:top-28 grid grid-cols-2 divide-x divide-y divide-zinc-100 rounded-2xl overflow-hidden bg-zinc-50 border border-zinc-100">
-      {benefits.map((b, i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: i * 0.1 }}
-          className="group relative p-5 sm:p-8 hover:bg-white transition-colors duration-300 cursor-default"
-        >
-          <div className="w-12 h-12 rounded-2xl bg-primary-500/10 text-primary-600 flex items-center justify-center mb-6 group-hover:bg-primary-500 group-hover:text-white transition-all duration-300">
-            {benefitIcons[i % benefitIcons.length]}
-          </div>
-          <h3 className="text-base font-bold text-zinc-950 mb-3 leading-snug">{b.title}</h3>
-          <p className="text-sm text-zinc-500 leading-relaxed">{b.desc}</p>
-          <div className="absolute bottom-0 left-8 h-0.5 w-0 bg-primary-400 group-hover:w-12 transition-all duration-300" />
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
-function FAQItemMinimalist({ q, a, index }: { q: string; a: string; index: number }) {
-  const [open, setOpen] = useState(index === 0);
-  return (
-    <div className="border-b border-[#EAEAEA] last:border-0">
-      <button
-        onClick={() => setOpen(o => !o)}
-        className="w-full flex items-start justify-between gap-4 py-6 text-left group"
-        aria-expanded={open}
-      >
-        <h3 className="text-base sm:text-lg font-semibold text-[#111111] leading-snug group-hover:text-[#787774] transition-colors pr-4">{q}</h3>
-        <span className="w-6 h-6 border border-[#EAEAEA] rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5 text-[#787774] text-base leading-none font-light select-none">
-          {open ? '−' : '+'}
-        </span>
-      </button>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          exit={{ opacity: 0, height: 0 }}
-          transition={{ duration: 0.25 }}
-          className="pb-6"
-        >
-          <p className="text-base text-[#787774] leading-relaxed">{a}</p>
-        </motion.div>
-      )}
-    </div>
-  );
-}
 
 export default function ServiceTemplate({ data: rawData }: { data: ServiceData }) {
   const { overrides, registerPageData } = useEdit();
@@ -319,6 +227,7 @@ export default function ServiceTemplate({ data: rawData }: { data: ServiceData }
     ],
   };
 
+  const posts = blogPostsByService[data.slug.replace('/services/', '')];
   const activeServices = otherServices.filter(s => !s.href.endsWith(data.slug));
 
   return (
@@ -466,471 +375,111 @@ export default function ServiceTemplate({ data: rawData }: { data: ServiceData }
         )}
       </section>
 
-      {/* ── STATS ── */}
-      {data.variant === 'minimalist' ? (
-        <section className="relative z-10 bg-[#FBFBFA] border-b border-[#EAEAEA]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className={`grid grid-cols-1 md:grid-cols-${data.stats.length} divide-y md:divide-y-0 md:divide-x divide-[#EAEAEA]`}>
-              {data.stats.map((s, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                  className="px-10 py-12 flex flex-col"
-                >
-                  <span className="text-5xl font-bold text-[#111111] tracking-tight mb-2 leading-none">{s.value}</span>
-                  <span className="text-sm font-semibold text-[#2F3437] mb-1">{s.label}</span>
-                  <span className="text-xs text-[#787774] leading-relaxed">{s.sub}</span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : (
-        <section className="relative z-10 bg-zinc-950 overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className={`grid grid-cols-1 md:grid-cols-${data.stats.length}`}>
-              {data.stats.map((s, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.12 }}
-                  className="relative px-5 sm:px-8 py-6 sm:py-8 flex flex-col border-r border-white/[0.07] last:border-r-0 group overflow-hidden"
-                >
-                  <div className="absolute inset-0 bg-primary-500/0 group-hover:bg-primary-500/[0.04] transition-all duration-500" />
-                  <div className="absolute bottom-0 left-10 right-10 h-px bg-primary-500/0 group-hover:bg-primary-500/50 transition-all duration-500" />
-                  <span className="text-4xl sm:text-6xl font-black text-primary-400 tracking-tight mb-3 leading-none">{s.value}</span>
-                  <span className="text-sm font-bold text-white mb-1.5">{s.label}</span>
-                  <span className="text-xs text-zinc-500 leading-relaxed">{s.sub}</span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
-      {/* ── WHY IT MATTERS ── */}
-      {data.variant === 'minimalist' ? (
-        <section className="relative z-10 bg-white py-24 sm:py-32 border-t border-[#EAEAEA]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-16 xl:gap-24 items-start">
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <span className="inline-block text-[10px] font-bold uppercase tracking-[0.12em] text-[#787774] mb-6 border border-[#EAEAEA] px-2.5 py-1" style={{ borderRadius: '4px' }}>Why it matters</span>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111111] tracking-tight leading-[1.1] mb-8">{hl(data.whyHeadline)}</h2>
-                <div className="space-y-5 text-base text-[#787774] leading-[1.8]">
-                  {data.whyBody}
-                </div>
-              </motion.div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {data.benefits.map((b, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                    className="border border-[#EAEAEA] p-6 bg-[#FBFBFA] hover:bg-white hover:border-[#C0C0C0] transition-all duration-200"
-                    style={{ borderRadius: '10px', boxShadow: '0 0 0 rgba(0,0,0,0)' }}
-                  >
-                    <div className="w-6 h-5 border border-[#EAEAEA] flex items-center justify-center mb-4" style={{ borderRadius: '3px' }}>
-                      <span className="text-[9px] font-bold text-[#787774]">{String(i + 1).padStart(2, '0')}</span>
-                    </div>
-                    <h3 className="text-sm font-bold text-[#111111] mb-2">{b.title}</h3>
-                    <p className="text-xs text-[#787774] leading-relaxed">{b.desc}</p>
-                  </motion.div>
-                ))}
+      <div className="faaxa-body offerings">
+        <section className="offer-stats">
+          <div className="faaxa-shell">
+            {data.stats.map(stat => (
+              <div key={stat.label}>
+                <span>{stat.value}</span>
+                <strong>{stat.label}</strong>
+                <p>{stat.sub}</p>
               </div>
-            </div>
+            ))}
           </div>
         </section>
-      ) : (
-        <section className="relative z-10 bg-white py-14 sm:py-20 overflow-hidden">
-          <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-primary-50 rounded-full blur-[140px] opacity-50 pointer-events-none" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid lg:grid-cols-2 gap-12 xl:gap-16 items-start">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                <div className="inline-flex items-center gap-2 bg-primary-500/10 text-primary-700 text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1.5 rounded-full mb-4">
-                  Why it matters
-                </div>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1] mb-6">{hl(data.whyHeadline)}</h2>
-                <div className="space-y-5 text-base text-zinc-500 leading-[1.8]">
-                  {data.whyBody}
-                </div>
-              </motion.div>
-              <BenefitsCarousel benefits={data.benefits} />
-            </div>
-          </div>
-        </section>
-      )}
 
-      {/* ── HOW WE DO IT ── */}
-      {data.variant === 'minimalist' ? (
-        <section className="relative z-10 bg-[#FBFBFA] py-24 sm:py-32 border-t border-[#EAEAEA]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-14"
-            >
-              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.12em] text-[#787774] mb-6 border border-[#EAEAEA] px-2.5 py-1" style={{ borderRadius: '4px' }}>Our approach</span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111111] tracking-tight leading-[1.1] max-w-2xl">{hl(data.componentsHeadline)}</h2>
-            </motion.div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
-              {data.components.map((c, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                  className="border border-[#EAEAEA] p-7 bg-white hover:border-[#C0C0C0] transition-all duration-200"
-                  style={{ borderRadius: '10px' }}
-                >
-                  <span className="text-[10px] font-bold tracking-[0.2em] text-[#787774] font-mono block mb-5">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="text-sm font-bold text-[#111111] mb-3">{c.title}</h3>
-                  <p className="text-sm text-[#787774] leading-relaxed">{c.desc}</p>
-                </motion.div>
-              ))}
+        <section className="faaxa-section offer-why">
+          <div className="faaxa-shell">
+            <div className="offer-split">
+              <header>
+                <p className="offer-label">Why it matters</p>
+                <h2>{hl(data.whyHeadline)}</h2>
+              </header>
+              <div className="offer-copy">{data.whyBody}</div>
             </div>
+            <Benefits items={data.benefits} numbered={data.variant === 'minimalist'} />
           </div>
         </section>
-      ) : (
-        <section className="relative z-10 bg-zinc-950 py-14 sm:py-20 overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary-500/6 rounded-full blur-[100px]" />
-          </div>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="mb-10">
-              <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-primary-400 mb-4">Our approach</p>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.1] max-w-2xl">{hl(data.componentsHeadline)}</h2>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {data.components.map((c, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.07 }}
-                  className="relative group"
-                >
-                  <div className="absolute inset-0 rounded-[1.75rem] bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/[0.08] group-hover:border-primary-500/30 transition-all duration-300" />
-                  <div className="relative p-7">
-                    <span className="text-[10px] font-bold tracking-[0.2em] text-primary-500/60 font-mono block mb-5">{String(i + 1).padStart(2, '0')}</span>
-                    <h3 className="text-base font-bold text-white mb-3 group-hover:text-primary-300 transition-colors">{c.title}</h3>
-                    <p className="text-sm text-zinc-400 leading-relaxed">{c.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
-      {/* ── RESULTS ── */}
-      {data.results.length > 0 && data.variant === 'minimalist' && (
-        <section className="relative z-10 bg-white py-24 sm:py-32 border-t border-[#EAEAEA]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-14"
-            >
-              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.12em] text-[#787774] mb-6 border border-[#EAEAEA] px-2.5 py-1" style={{ borderRadius: '4px' }}>Proof it works</span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#111111] tracking-tight leading-[1.1]">Real results from real contractors.</h2>
-            </motion.div>
-            <div className="grid md:grid-cols-2 gap-4">
-              {data.results.map((r, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="border border-[#EAEAEA] p-8 bg-[#FBFBFA] hover:border-[#C0C0C0] transition-all duration-200"
-                  style={{ borderRadius: '10px' }}
-                >
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-[#787774] mb-4">{r.client}</p>
-                  <p className="text-xl sm:text-2xl font-bold text-[#111111] leading-snug mb-8">{r.headline}</p>
-                  <ul className="space-y-2.5">
-                    {r.metrics.map((m, j) => (
-                      <li key={j} className="flex items-start gap-3 text-sm text-[#787774]">
-                        <span className="mt-0.5 flex-shrink-0 text-[#C0C0C0]">•</span>
-                        {m}
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-      {data.results.length > 0 && data.variant !== 'minimalist' && (
-        <section className="relative z-10 bg-zinc-950 py-14 sm:py-20 overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[400px] bg-primary-500/8 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="mb-10"
-            >
-              <div className="inline-flex items-center gap-2 bg-primary-500/10 border border-primary-500/20 text-primary-400 text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1.5 rounded-full mb-5">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary-400 animate-pulse" />
-                Proof it works
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.1]">Real results from real contractors.</h2>
-            </motion.div>
-            <div className="grid md:grid-cols-2 gap-5">
-              {data.results.map((r, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: i % 2 === 0 ? -24 : 24 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: i * 0.12 }}
-                  className="relative group"
-                >
-                  <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-white/[0.07] to-white/[0.02] border border-white/[0.08] group-hover:border-primary-500/30 transition-all duration-300" />
-                  <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-primary-500/[0.07] to-transparent" />
-                  <div className="relative p-8">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500 mb-4">{r.client}</p>
-                    <p className="text-xl sm:text-2xl font-bold text-white leading-snug mb-5">{r.headline}</p>
-                    <ul className="space-y-3">
-                      {r.metrics.map((m, j) => (
-                        <motion.li
-                          key={j}
-                          initial={{ opacity: 0, x: -8 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.4, delay: i * 0.12 + j * 0.08 + 0.2 }}
-                          className="flex items-center gap-3 text-sm text-zinc-300"
-                        >
-                          <span className="w-5 h-5 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center flex-shrink-0">
-                            <CheckCircle className="w-3 h-3 text-green-400" />
-                          </span>
-                          {m}
-                        </motion.li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+        <Approach items={data.components}>
+          <p className="offer-label">Our approach</p>
+          <h2>{hl(data.componentsHeadline)}</h2>
+        </Approach>
 
-      {/* ── TIMELINE ── */}
-      {data.timelineSection && data.timelineSection}
+        {data.results.length > 0 && (
+          <Results items={data.results}>
+            <p className="offer-label">Proof it works</p>
+            <h2>Real results from real contractors.</h2>
+          </Results>
+        )}
 
-      {/* ── FAQ ── */}
-      {data.variant === 'minimalist' ? (
-        <section className="relative z-10 bg-[#FBFBFA] py-24 sm:py-32 border-t border-[#EAEAEA]">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-12">
-              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.12em] text-[#787774] mb-6 border border-[#EAEAEA] px-2.5 py-1" style={{ borderRadius: '4px' }}>FAQ</span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#111111] tracking-tight leading-[1.1]">Common questions, straight answers.</h2>
-            </div>
-            <div>
-              {data.faqs.map((faq, i) => (
-                <FAQItemMinimalist key={i} q={faq.q} a={faq.a} index={i} />
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : (
-        <section className="relative z-10 bg-white py-14 sm:py-20">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-8">
-              <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400 mb-4">FAQ</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight leading-[1.1]">Common questions, straight answers.</h2>
-            </div>
-            <div>
-              {data.faqs.map((faq, i) => (
-                <FAQItem key={i} q={faq.q} a={faq.a} index={i} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+        {data.timelineSection && <div className="offer-timeline">{data.timelineSection}</div>}
 
-      {/* ── PRICING ── */}
-      {data.pricingSection && data.pricingSection}
+        <Questions items={data.faqs}>
+          <p className="offer-label">FAQ</p>
+          <h2>Common questions, straight answers.</h2>
+        </Questions>
 
-      {/* ── INDUSTRIES WE SERVE ── */}
-      {data.variant === 'minimalist' ? (
-        <section className="relative z-10 bg-white py-12 border-t border-[#EAEAEA]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#787774] mb-5">Industries we serve</p>
-            <div className="flex flex-wrap gap-2">
+        {data.pricingSection && <div className="offer-pricing">{data.pricingSection}</div>}
+
+        <div className="faaxa-shell faaxa-section offer-directory">
+          <section>
+            <p className="offer-label">Industries we serve</p>
+            <div className="offer-trades">
               {industries.map(ind => (
-                <Link
-                  key={ind.href}
-                  to={ind.href}
-                  className="text-xs font-semibold text-[#2F3437] border border-[#EAEAEA] hover:border-[#111111] hover:text-[#111111] px-3 py-1.5 transition-all duration-200"
-                  style={{ borderRadius: '4px' }}
-                >
-                  {ind.name}
+                <Link key={ind.href} to={ind.href}>
+                  {ind.name}<ArrowUpRight aria-hidden="true" size={16} />
                 </Link>
               ))}
             </div>
-          </div>
-        </section>
-      ) : (
-        <section className="relative z-10 bg-zinc-50 py-10 border-t border-zinc-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400 mb-6">Industries we serve</p>
-            <div className="flex flex-wrap gap-3">
-              {industries.map(ind => (
-                <Link
-                  key={ind.href}
-                  to={ind.href}
-                  className="text-sm font-semibold text-zinc-700 bg-white border border-zinc-200 hover:border-primary-400 hover:text-primary-700 px-4 py-2 rounded-full transition-all duration-200"
-                >
-                  {ind.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+          </section>
 
-      {/* ── OTHER SERVICES ── */}
-      {data.variant === 'minimalist' ? (
-        <section className="relative z-10 bg-white py-12 border-t border-[#EAEAEA]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#787774] mb-8">Other services</p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          <section>
+            <p className="offer-label">Other services</p>
+            <div className="offer-more">
               {activeServices.map(s => (
-                <Link
-                  key={s.href}
-                  to={s.href}
-                  className="group flex items-center justify-between gap-4 border border-[#EAEAEA] px-5 py-4 hover:border-[#111111] hover:bg-[#FBFBFA] transition-all duration-200"
-                  style={{ borderRadius: '8px' }}
-                >
-                  <div>
-                    <p className="text-sm font-bold text-[#111111]">{hl(s.name)}</p>
-                    <p className="text-xs text-[#787774] mt-0.5">{s.desc}</p>
-                  </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#C0C0C0] group-hover:text-[#111111] group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+                <Link key={s.href} to={s.href}>
+                  <div><strong>{hl(s.name)}</strong><p>{s.desc}</p></div>
+                  <ArrowRight aria-hidden="true" size={20} />
                 </Link>
               ))}
             </div>
-          </div>
-        </section>
-      ) : (
-        <section className="relative z-10 bg-white py-10 border-t border-zinc-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400 mb-8">Other services</p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {activeServices.map(s => (
-                <Link
-                  key={s.href}
-                  to={s.href}
-                  className="group flex items-center justify-between gap-4 ring-1 ring-black/[0.06] rounded-xl px-5 py-4 hover:ring-primary-400/40 hover:bg-zinc-50 transition-all duration-200"
-                >
-                  <div>
-                    <p className="text-sm font-bold text-zinc-900 group-hover:text-primary-700 transition-colors">{hl(s.name)}</p>
-                    <p className="text-xs text-zinc-400 mt-0.5">{s.desc}</p>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-zinc-300 group-hover:text-primary-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+          </section>
 
-      {/* ── FROM THE BLOG ── */}
-      {(() => {
-        const serviceKey = data.slug.replace('/services/', '');
-        const posts = blogPostsByService[serviceKey];
-        if (!posts) return null;
-        return (
-          <section className="relative z-10 bg-white py-10 border-t border-zinc-100">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400 mb-6">From the blog</p>
-              <div className="grid sm:grid-cols-3 gap-4">
-                {posts.map((post, i) => (
-                  <Link
-                    key={i}
-                    to={`/blog/${post.slug}`}
-                    className="group flex flex-col gap-3 rounded-xl ring-1 ring-black/[0.06] hover:ring-primary-400/40 hover:bg-zinc-50 p-5 transition-all duration-200"
-                  >
-                    <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-primary-600 bg-primary-500/10 px-2.5 py-1 rounded-lg self-start">{post.category}</span>
-                    <p className="text-sm font-bold text-zinc-900 group-hover:text-primary-600 transition-colors leading-snug">{post.title}</p>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-400 mt-auto group-hover:text-primary-500 transition-colors">
-                      Read article <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                    </span>
+          {posts && (
+            <section>
+              <p className="offer-label">From the blog</p>
+              <div className="offer-articles">
+                {posts.map(post => (
+                  <Link key={post.slug} to={`/blog/${post.slug}`}>
+                    <span>{post.category}</span>
+                    <p>{post.title}</p>
+                    <span>Read article <ArrowRight aria-hidden="true" size={18} /></span>
                   </Link>
                 ))}
               </div>
+            </section>
+          )}
+        </div>
+
+        <section id="contact" className="faaxa-section offer-cta">
+          <div className="faaxa-shell offer-split">
+            <header>
+              <p className="offer-label">Get started</p>
+              <h2>{data.ctaHeadline}</h2>
+            </header>
+            <div>
+              <p>{data.ctaBody}</p>
+              <Link to="/contact#contact-form" className="offer-button">
+                {data.ctaButtonText}<ArrowRight size={20} />
+              </Link>
             </div>
-          </section>
-        );
-      })()}
-
-      {/* ── CTA ── */}
-      {data.variant === 'minimalist' ? (
-        <section id="contact" className="relative z-10 bg-[#FBFBFA] py-24 sm:py-32 border-t border-[#EAEAEA]">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="inline-block text-[10px] font-bold uppercase tracking-[0.12em] text-[#787774] mb-6 border border-[#EAEAEA] px-2.5 py-1" style={{ borderRadius: '4px' }}>Get started</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111111] tracking-tight leading-[1.1] mb-6">{data.ctaHeadline}</h2>
-            <p className="text-base text-[#787774] leading-relaxed mb-10 max-w-xl mx-auto">{data.ctaBody}</p>
-            <Link
-              to="/contact#contact-form"
-              className="inline-flex items-center justify-center gap-3 bg-[#111111] hover:bg-[#333333] text-white px-7 py-3.5 font-bold text-sm transition-all duration-200 active:scale-[0.98]"
-              style={{ borderRadius: '6px' }}
-            >
-              {data.ctaButtonText}
-              <ArrowRight className="w-4 h-4" />
-            </Link>
           </div>
         </section>
-      ) : (
-        <section id="contact" className="relative z-10 bg-zinc-950 py-14 sm:py-20 overflow-hidden">
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary-500/8 rounded-full blur-[80px] pointer-events-none" />
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-primary-400 mb-5">Get started</p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.1] mb-6">{data.ctaHeadline}</h2>
-            <p className="text-base text-zinc-400 leading-relaxed mb-10 max-w-xl mx-auto">{data.ctaBody}</p>
-            <Link
-              to="/contact#contact-form"
-              className="inline-flex items-center justify-center gap-3 bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-6 pr-3 py-2.5 rounded-full font-bold text-base transition-all duration-300 active:scale-[0.98] group"
-            >
-              {data.ctaButtonText}
-              <span className="w-10 h-10 rounded-full bg-zinc-900/10 flex items-center justify-center group-hover:bg-zinc-900/20 transition-all">
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
-          </div>
-        </section>
-      )}
 
-      {data.seoExtension && data.seoExtension}
+        {data.seoExtension}
+      </div>
     </>
   );
 }

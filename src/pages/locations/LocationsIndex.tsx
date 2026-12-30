@@ -1,3 +1,4 @@
+import '../../styles/reading.css';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
@@ -126,151 +127,149 @@ export default function LocationsIndex() {
         </div>
       </section>
 
-      {/* What we do */}
-      <section className="bg-white py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-3">Our services</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight leading-[1.1] mb-3">
-              Full-service contractor marketing, coast to coast.
-            </h2>
-            <p className="text-base text-zinc-500 max-w-3xl leading-relaxed">
-              FAAXA handles every digital marketing channel that generates leads for contractors. We are not a generalist agency — every service we offer is built specifically for the trades, with trade-specific keyword strategies, competitor benchmarks, and seasonal demand models for US contractor markets.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {services.map((s, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.06 }}>
-                <Link to={s.href} className="group flex flex-col gap-3 bg-zinc-50 rounded-2xl p-6 ring-1 ring-black/[0.04] hover:ring-primary-400/30 hover:bg-primary-500/4 transition-all h-full">
-                  <p className="text-sm font-black text-zinc-900 group-hover:text-primary-600 transition-colors">{s.name}</p>
-                  <p className="text-sm text-zinc-500 leading-relaxed flex-1">{s.desc}</p>
-                  <div className="flex items-center gap-1 text-xs font-bold text-primary-500 group-hover:gap-2 transition-all">
-                    Learn more <ArrowRight className="w-3 h-3" />
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why contractor-exclusive */}
-      <section className="bg-zinc-950 py-14 sm:py-20 overflow-hidden">
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="absolute top-0 right-0 w-[500px] h-[400px] bg-primary-500/8 rounded-full blur-[120px] pointer-events-none" />
-          <div className="relative grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-500 mb-4">Why contractor-only matters</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.1] mb-6">
-                We do not work with restaurants, dentists, or e-commerce. Only contractors.
+      <div className="faaxa-body areas">
+        {/* What we do */}
+        <section className="faaxa-section area-services">
+          <div className="faaxa-shell">
+            <div className="area-intro">
+              <p className="journal-label">Our services</p>
+              <h2>
+                Full-service contractor marketing, coast to coast.
               </h2>
-              <div className="space-y-4 text-base text-zinc-400 leading-relaxed">
-                <p>
-                  Every marketing agency claims to serve contractors. Very few actually specialize. The difference shows up immediately: in the keyword lists they use, the ad copy they write, the review platforms they prioritize, and the local signals they understand.
-                </p>
-                <p>
-                  FAAXA built its entire playbook on contractor marketing — 100+ businesses across roofing, HVAC, plumbing, electrical, landscaping, remodeling, and general contracting. We know the search intent behind "emergency HVAC repair near me" versus "new roof estimate." We know which months drive storm-chasing roofing demand and which months are slow for landscapers. We know what homeowners look for before calling a plumber at 11pm.
-                </p>
-                <p>
-                  That knowledge — specific, tested, trade-level — is what separates FAAXA results from what a generalist agency can deliver for your contracting business, in any city, in any state.
-                </p>
-              </div>
+              <p>
+                FAAXA handles every digital marketing channel that generates leads for contractors. We are not a generalist agency — every service we offer is built specifically for the trades, with trade-specific keyword strategies, competitor benchmarks, and seasonal demand models for US contractor markets.
+              </p>
             </div>
-            <div className="space-y-3">
-              {[
-                { title: 'Trade-specific keyword libraries', body: 'Thousands of intent-specific keywords for each trade, mapped to search volume, competition, and conversion rate in US markets.' },
-                { title: 'Seasonal demand modeling', body: 'Campaign budgets shift with demand. HVAC peaks in summer. Roofing peaks post-storm. Your budget goes where homeowners are actively searching.' },
-                { title: 'Neighborhood-level SEO targeting', body: 'We build service area pages and geo-targeted content for every city, neighborhood, and zip code in your service area.' },
-                { title: 'Contractor-specific trust signals', body: 'License numbers, insurance verification, certifications, and guarantee badges — the exact elements homeowners look for before calling a contractor.' },
-                { title: 'Review platform expertise', body: 'Google, Yelp, Houzz, Angi, HomeAdvisor. We know which platforms matter for each trade and how to build review volume on each.' },
-              ].map((item, i) => (
-                <motion.div key={i} initial={{ opacity: 0, x: 10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.05 }}
-                  className="flex items-start gap-3 p-4 rounded-xl" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}>
-                  <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-sm font-bold text-white mb-0.5">{item.title}</p>
-                    <p className="text-xs text-zinc-400 leading-relaxed">{item.body}</p>
-                  </div>
-                </motion.div>
+            <div>
+              {services.map((s, i) => (
+                <div key={i}>
+                  <Link to={s.href}>
+                    <span aria-hidden="true" className="area-index" />
+                    <p>{s.name}</p>
+                    <p>{s.desc}</p>
+                    <div>
+                      Learn more <ArrowRight />
+                    </div>
+                  </Link>
+                </div>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* States grid */}
-      <section className="bg-white py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-3">All 50 states</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight leading-[1.1] mb-3">
-              Select your state. Find your city.
-            </h2>
-            <p className="text-base text-zinc-500 max-w-2xl">
-              FAAXA serves contractors and home service businesses in every US state. Select your state to see the cities we cover and get a market-specific contractor marketing plan.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-            {states.map((state, i) => (
-              <motion.div key={state.slug} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3, delay: (i % 10) * 0.02 }}>
-                <Link
-                  to={`/locations/${state.slug}`}
-                  className="group flex flex-col gap-1 p-4 rounded-xl ring-1 ring-black/[0.06] hover:ring-primary-400/40 hover:bg-primary-500/4 transition-all"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-lg font-black text-zinc-900 group-hover:text-primary-600 transition-colors">{state.abbr}</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-zinc-300 group-hover:text-primary-500 transition-colors" />
+        {/* Why contractor-exclusive */}
+        <section className="faaxa-section area-dark area-market">
+          <div className="faaxa-shell">
+            <div className="area-pair">
+              <div className="area-lead">
+                <p className="journal-label">Why contractor-only matters</p>
+                <h2>
+                  We do not work with restaurants, dentists, or e-commerce. Only contractors.
+                </h2>
+                <div>
+                  <p>
+                    Every marketing agency claims to serve contractors. Very few actually specialize. The difference shows up immediately: in the keyword lists they use, the ad copy they write, the review platforms they prioritize, and the local signals they understand.
+                  </p>
+                  <p>
+                    FAAXA built its entire playbook on contractor marketing — 100+ businesses across roofing, HVAC, plumbing, electrical, landscaping, remodeling, and general contracting. We know the search intent behind "emergency HVAC repair near me" versus "new roof estimate." We know which months drive storm-chasing roofing demand and which months are slow for landscapers. We know what homeowners look for before calling a plumber at 11pm.
+                  </p>
+                  <p>
+                    That knowledge — specific, tested, trade-level — is what separates FAAXA results from what a generalist agency can deliver for your contracting business, in any city, in any state.
+                  </p>
+                </div>
+              </div>
+              <div className="area-benefits">
+                {[
+                  { title: 'Trade-specific keyword libraries', body: 'Thousands of intent-specific keywords for each trade, mapped to search volume, competition, and conversion rate in US markets.' },
+                  { title: 'Seasonal demand modeling', body: 'Campaign budgets shift with demand. HVAC peaks in summer. Roofing peaks post-storm. Your budget goes where homeowners are actively searching.' },
+                  { title: 'Neighborhood-level SEO targeting', body: 'We build service area pages and geo-targeted content for every city, neighborhood, and zip code in your service area.' },
+                  { title: 'Contractor-specific trust signals', body: 'License numbers, insurance verification, certifications, and guarantee badges — the exact elements homeowners look for before calling a contractor.' },
+                  { title: 'Review platform expertise', body: 'Google, Yelp, Houzz, Angi, HomeAdvisor. We know which platforms matter for each trade and how to build review volume on each.' },
+                ].map((item, i) => (
+                  <div key={i}>
+                    <CheckCircle />
+                    <div>
+                      <p>{item.title}</p>
+                      <p>{item.body}</p>
+                    </div>
                   </div>
-                  <span className="text-xs text-zinc-500">{state.name}</span>
-                  <span className="text-[10px] text-zinc-400">{state.cities.length} cities</span>
-                </Link>
-              </motion.div>
-            ))}
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Trades */}
-      <section className="bg-zinc-50 py-14 sm:py-20 border-t border-zinc-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-3">Contractor trades</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight leading-[1.1] mb-3">
-              Marketing for every contractor trade across the United States.
+        {/* States grid */}
+        <section className="faaxa-section area-states">
+          <div className="faaxa-shell">
+            <div className="area-intro">
+              <p className="journal-label">All 50 states</p>
+              <h2>
+                Select your state. Find your city.
+              </h2>
+              <p>
+                FAAXA serves contractors and home service businesses in every US state. Select your state to see the cities we cover and get a market-specific contractor marketing plan.
+              </p>
+            </div>
+            <div>
+              {states.map((state, i) => (
+                <div key={state.slug}>
+                  <Link to={`/locations/${state.slug}`}>
+                    <div>
+                      <span>{state.abbr}</span>
+                      <ChevronRight />
+                    </div>
+                    <span>{state.name}</span>
+                    <span>{state.cities.length} cities</span>
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Trades */}
+        <section className="faaxa-section area-paper area-trades">
+          <div className="faaxa-shell">
+            <div className="area-intro">
+              <p className="journal-label">Contractor trades</p>
+              <h2>
+                Marketing for every contractor trade across the United States.
+              </h2>
+              <p>
+                Whether you are a roofer in Texas, an HVAC company in Florida, a plumber in California, or an electrician in Ohio — FAAXA has a trade-specific marketing playbook built for your business and your local market.
+              </p>
+            </div>
+            <div>
+              {trades.map((t, i) => (
+                <div key={i}>
+                  <Link to={t.href}>
+                    <span>{t.name}</span>
+                    <ChevronRight />
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="faaxa-section reading-call">
+          <div className="faaxa-shell">
+            <p className="journal-label">Free audit, no commitment</p>
+            <h2>
+              Ready to become the most visible contractor in your market?
             </h2>
-            <p className="text-base text-zinc-500 max-w-3xl">
-              Whether you are a roofer in Texas, an HVAC company in Florida, a plumber in California, or an electrician in Ohio — FAAXA has a trade-specific marketing playbook built for your business and your local market.
+            <p>
+              Book a free strategy call. We will audit your local search visibility, map your top competitors, identify your biggest keyword gaps, and build a 90-day plan for your trade and service area. No cost, no obligation.
             </p>
+            <Link to="/contact#contact-form">
+              Book a free strategy call
+              <span><ArrowRight /></span>
+            </Link>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            {trades.map((t, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.35, delay: i * 0.04 }}>
-                <Link to={t.href} className="group flex items-center justify-between px-4 py-3.5 rounded-xl ring-1 ring-black/[0.06] bg-white hover:ring-primary-400/40 hover:bg-primary-500/4 transition-all">
-                  <span className="text-sm font-medium text-zinc-800 group-hover:text-primary-600 transition-colors">{t.name}</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-zinc-300 group-hover:text-primary-500 transition-colors" />
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="bg-zinc-950 py-16 sm:py-24">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-500 mb-5">Free audit, no commitment</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.1] mb-5">
-            Ready to become the most visible contractor in your market?
-          </h2>
-          <p className="text-base text-zinc-400 mb-8 max-w-xl mx-auto">
-            Book a free strategy call. We will audit your local search visibility, map your top competitors, identify your biggest keyword gaps, and build a 90-day plan for your trade and service area. No cost, no obligation.
-          </p>
-          <Link to="/contact#contact-form" className="inline-flex items-center gap-3 bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-6 pr-3 py-2.5 rounded-full font-bold text-base transition-all group">
-            Book a free strategy call
-            <span className="w-10 h-10 rounded-full bg-zinc-900/10 flex items-center justify-center group-hover:bg-zinc-900/20 transition-all"><ArrowRight className="w-4 h-4" /></span>
-          </Link>
-        </div>
-      </section>
+        </section>
+      </div>
     </>
   );
 }

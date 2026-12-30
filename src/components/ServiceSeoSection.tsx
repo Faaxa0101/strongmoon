@@ -15,57 +15,33 @@ export default function ServiceSeoSection({
   relatedKeywords,
 }: ServiceSeoSectionProps) {
   return (
-    <section className="bg-zinc-50 py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-zinc-900 mb-8">{heading}</h2>
-
-        <div className="space-y-4 mb-10">
-          {intro.map((paragraph, i) => (
-            <p key={i} className="text-zinc-600 text-base leading-relaxed">
-              {paragraph}
-            </p>
-          ))}
+    <section className="faaxa-section offer-guide">
+      <div className="faaxa-shell">
+        <h2>{heading}</h2>
+        <div className="offer-copy">
+          {intro.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
         </div>
 
-        {subsections.map((section, i) => (
-          <div key={i}>
-            <h3 className="text-xl font-semibold text-zinc-900 mt-10 mb-4">{section.h3}</h3>
-            <div className="space-y-4">
-              {section.paragraphs.map((paragraph, j) => (
-                <p key={j} className="text-zinc-600 text-base leading-relaxed">
-                  {paragraph}
-                </p>
-              ))}
+        {subsections.map(({ h3, paragraphs }) => (
+          <div className="offer-chapter" key={h3}>
+            <h3>{h3}</h3>
+            <div className="offer-copy">
+              {paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
             </div>
           </div>
         ))}
 
-        <div>
-          <h3 className="text-xl font-semibold text-zinc-900 mt-10 mb-4">Service Areas</h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-            {cities.map((city, i) => (
-              <span
-                key={i}
-                className="text-xs bg-white border border-zinc-200 rounded-lg px-3 py-1.5 text-zinc-600"
-              >
-                {city}
-              </span>
-            ))}
-          </div>
+        <div className="offer-chapter">
+          <h3>Service Areas</h3>
+          <ul className="offer-areas">
+            {cities.map(city => <li key={city}>{city}</li>)}
+          </ul>
         </div>
-
-        <div className="mt-10">
-          <h3 className="text-xl font-semibold text-zinc-900 mb-4">Related Services</h3>
-          <div className="flex flex-wrap gap-2">
-            {relatedKeywords.map((keyword, i) => (
-              <span
-                key={i}
-                className="text-xs bg-zinc-200 rounded-full px-3 py-1 text-zinc-700"
-              >
-                {keyword}
-              </span>
-            ))}
-          </div>
+        <div className="offer-chapter">
+          <h3>Related Services</h3>
+          <ul className="offer-related">
+            {relatedKeywords.map(keyword => <li key={keyword}>{keyword}</li>)}
+          </ul>
         </div>
       </div>
     </section>

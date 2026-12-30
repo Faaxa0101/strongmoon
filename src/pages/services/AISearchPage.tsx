@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Eye, Zap, Users } from 'lucide-react';
 import ServiceTemplate, { ServiceData } from './ServiceTemplate';
@@ -36,49 +35,29 @@ const geoSteps = [
 
 function GeoStepsSection() {
   return (
-    <section className="relative z-10 bg-white py-20 sm:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12">
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] mb-5">
-            <span className="text-blue-600">Want to See How GEO Actually Works?</span>{' '}
-            <span className="text-zinc-950">Here's the Process.</span>
-          </h2>
-          <p className="text-base text-zinc-500 leading-relaxed mb-8">
+    <section className="faaxa-section offer-steps">
+      <div className="faaxa-shell offer-split">
+        <header>
+          <h2>Want to See How GEO Actually Works? Here's the Process.</h2>
+          <p>
             Most contractors are invisible to AI search right now. We fix that with a four-step system built specifically for home service businesses.
           </p>
-          <Link
-            to="/contact#contact-form"
-            className="inline-flex items-center gap-3 bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-6 pr-2 py-2.5 rounded-xl font-bold text-sm transition-all group"
-          >
-            Get My AI Audit
-            <span className="w-8 h-8 rounded-lg bg-zinc-900/10 flex items-center justify-center group-hover:bg-zinc-900/15 transition-all">
-              <ArrowRight className="w-3.5 h-3.5" />
-            </span>
+          <Link to="/contact#contact-form" className="offer-button">
+            Get My AI Audit <ArrowRight size={19} />
           </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {geoSteps.map((s, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: i * 0.08 }}
-              className="rounded-2xl p-6 flex flex-col gap-4"
-              style={{ background: 'linear-gradient(145deg, #eef2ff 0%, #e0e7ff 100%)' }}
-            >
-              <div className="w-9 h-9 rounded-xl bg-blue-500/15 flex items-center justify-center">
-                <s.icon className="w-4 h-4 text-blue-600" />
-              </div>
+        </header>
+        <ol>
+          {geoSteps.map(s => (
+            <li key={s.step}>
+              <s.icon size={26} aria-hidden="true" />
               <div>
-                <p className="text-xs font-bold text-blue-500 uppercase tracking-wider mb-2">{s.step}</p>
-                <h3 className="text-sm font-bold text-zinc-950 leading-snug mb-2">{s.title}</h3>
-                <p className="text-xs text-zinc-600 leading-relaxed">{s.desc}</p>
+                <p>{s.step}</p>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
               </div>
-            </motion.div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
@@ -113,12 +92,8 @@ function AISearchPricing() {
           {tiers.map((tier, i) => {
             const featured = !!tier.badge;
             return (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className={`relative rounded-2xl p-7 flex flex-col ${featured ? 'bg-zinc-950 text-white shadow-2xl' : 'bg-white border border-zinc-200'}`}
               >
                 {tier.badge && (
@@ -176,7 +151,7 @@ function AISearchPricing() {
                 >
                   Get started
                 </Link>
-              </motion.div>
+              </div>
             );
           })}
         </div>

@@ -1,3 +1,4 @@
+import '../../styles/reading.css';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import HubSpotTracking from '../../components/HubSpotTracking';
@@ -232,119 +233,131 @@ export default function BlogIndex() {
         </div>
       </section>
 
-      {/* Category Filters */}
-      <section className="relative z-10 bg-white border-b border-zinc-100 sticky top-16 sm:top-20 lg:top-[88px]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex gap-1 overflow-x-auto py-4 scrollbar-hide">
+      <div className="faaxa-body journal">
+        <section className="journal-filters" aria-label="Article categories">
+          <div className="faaxa-shell">
             {categories.map(cat => (
               <button
                 key={cat}
+                type="button"
+                aria-pressed={active === cat}
                 onClick={() => setActive(cat)}
-                className={`px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all ${
-                  active === cat
-                    ? 'bg-zinc-950 text-white'
-                    : 'text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100'
-                }`}
               >
                 {cat}
               </button>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Posts Grid */}
-      <section className="relative z-10 bg-white py-16 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filtered.map((post, i) => (
-              <motion.div
-                key={post.slug}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: i * 0.06 }}
-              >
-                <Link to={`/blog/${post.slug}`} className="ring-1 ring-black/[0.06] rounded-[2rem] p-2 hover:ring-primary-400/30 transition-all duration-300 group block h-full">
-                  <div className="rounded-[calc(2rem-0.5rem)] bg-zinc-50 group-hover:bg-white p-7 h-full flex flex-col transition-colors">
-                    <div className="flex items-center justify-between mb-5">
-                      <span className="inline-block text-[10px] font-bold uppercase tracking-[0.15em] text-primary-600 bg-primary-500/10 px-3 py-1 rounded-lg">{post.category}</span>
-                      <span className="flex items-center gap-1 text-xs text-zinc-400"><Clock className="w-3 h-3" />{post.readTime}</span>
-                    </div>
-                    <h2 className="text-lg font-bold text-zinc-950 leading-snug mb-3 group-hover:text-primary-600 transition-colors">{post.title}</h2>
-                    <p className="text-sm text-zinc-500 leading-relaxed mb-5 flex-1">{post.excerpt}</p>
-                    <div className="flex items-center justify-between pt-4 border-t border-zinc-200">
-                      <span className="text-xs text-zinc-400">{new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
-                      <span className="flex items-center gap-1 text-xs font-bold text-zinc-900 group-hover:text-primary-600 transition-colors">
-                        Read article <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+        <section aria-label="Articles" className="faaxa-shell journal-list">
+          {filtered.map((post, i) => (
+            <Link key={post.slug} to={`/blog/${post.slug}`} className="journal-entry">
+              <div className="journal-meta">
+                <span className="journal-label">{post.category}</span>
+                <span><Clock size={15} />{post.readTime}</span>
+              </div>
+              <div className="journal-summary">
+                <h2>{post.title}</h2>
+                <p>{post.excerpt}</p>
+              </div>
+              <div className="journal-more">
+                <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</time>
+                <span>Read article <ArrowRight size={17} /></span>
+              </div>
+              {i === 0 && <FeatureArt />}
+            </Link>
+          ))}
+        </section>
+
+        {/* Newsletter CTA */}
+        <section className="faaxa-section journal-subscribe">
+          <div className="faaxa-shell">
+            <h2>Get contractor marketing insights delivered weekly</h2>
+            <p>Get practical contractor marketing insights every week. No spam, unsubscribe anytime.</p>
+            <form onSubmit={e => e.preventDefault()}>
+              <input required type="email" aria-label="Email" placeholder="your@email.com" />
+              <button type="submit">Subscribe</button>
+            </form>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Newsletter CTA */}
-      <section className="relative z-10 bg-zinc-950 py-16 sm:py-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">Get contractor marketing insights delivered weekly</h2>
-          <p className="text-zinc-400 mb-8">Get practical contractor marketing insights every week. No spam, unsubscribe anytime.</p>
-          <form onSubmit={e => e.preventDefault()} className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
-            <input required type="email" placeholder="your@email.com" className="flex-1 px-5 py-3.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-zinc-500 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/40" />
-            <button type="submit" className="bg-primary-500 hover:bg-primary-400 text-zinc-900 px-6 py-3.5 rounded-xl font-bold text-sm transition-all whitespace-nowrap">Subscribe</button>
-          </form>
-        </div>
-      </section>
-
-      {/* Internal Links */}
-      <section className="relative z-10 bg-zinc-50 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-zinc-950 tracking-tight mb-8">Explore FAAXA</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Services</h3>
-              <ul className="space-y-2 text-sm">
-                <li><Link to="/services/local-seo" className="text-zinc-600 hover:text-primary-600 transition-colors">Local SEO</Link></li>
-                <li><Link to="/services/ai-search" className="text-zinc-600 hover:text-primary-600 transition-colors">AI Search Visibility</Link></li>
-                <li><Link to="/services/paid-ads" className="text-zinc-600 hover:text-primary-600 transition-colors">Paid Advertising</Link></li>
-                <li><Link to="/services/web-design" className="text-zinc-600 hover:text-primary-600 transition-colors">Web Design</Link></li>
-                <li><Link to="/services/reputation" className="text-zinc-600 hover:text-primary-600 transition-colors">Reputation Management</Link></li>
-                <li><Link to="/services/lead-reactivation" className="text-zinc-600 hover:text-primary-600 transition-colors">Lead Reactivation</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Industries</h3>
-              <ul className="space-y-2 text-sm">
-                <li><Link to="/industries/roofing" className="text-zinc-600 hover:text-primary-600 transition-colors">Roofing</Link></li>
-                <li><Link to="/industries/hvac" className="text-zinc-600 hover:text-primary-600 transition-colors">HVAC</Link></li>
-                <li><Link to="/industries/plumbing" className="text-zinc-600 hover:text-primary-600 transition-colors">Plumbing</Link></li>
-                <li><Link to="/industries/electrical" className="text-zinc-600 hover:text-primary-600 transition-colors">Electrical</Link></li>
-                <li><Link to="/industries/landscaping" className="text-zinc-600 hover:text-primary-600 transition-colors">Landscaping</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Company</h3>
-              <ul className="space-y-2 text-sm">
-                <li><Link to="/company" className="text-zinc-600 hover:text-primary-600 transition-colors">About FAAXA</Link></li>
-                <li><Link to="/plans" className="text-zinc-600 hover:text-primary-600 transition-colors">Plans & Pricing</Link></li>
-                <li><Link to="/contact#contact-form" className="text-zinc-600 hover:text-primary-600 transition-colors">Contact Us</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">More Industries</h3>
-              <ul className="space-y-2 text-sm">
-                <li><Link to="/industries/remodeling" className="text-zinc-600 hover:text-primary-600 transition-colors">Remodeling</Link></li>
-                <li><Link to="/industries/home-builders" className="text-zinc-600 hover:text-primary-600 transition-colors">Home Builders</Link></li>
-                <li><Link to="/industries/general-contractors" className="text-zinc-600 hover:text-primary-600 transition-colors">General Contractors</Link></li>
-                <li><Link to="/industries/flooring" className="text-zinc-600 hover:text-primary-600 transition-colors">Flooring</Link></li>
-                <li><Link to="/industries/windows-siding" className="text-zinc-600 hover:text-primary-600 transition-colors">Windows & Siding</Link></li>
-              </ul>
+        {/* Internal Links */}
+        <section className="faaxa-section journal-explore">
+          <div className="faaxa-shell">
+            <h2>Explore FAAXA</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div>
+                <h3>Services</h3>
+                <ul>
+                  <li><Link to="/services/local-seo">Local SEO</Link></li>
+                  <li><Link to="/services/ai-search">AI Search Visibility</Link></li>
+                  <li><Link to="/services/paid-ads">Paid Advertising</Link></li>
+                  <li><Link to="/services/web-design">Web Design</Link></li>
+                  <li><Link to="/services/reputation">Reputation Management</Link></li>
+                  <li><Link to="/services/lead-reactivation">Lead Reactivation</Link></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Industries</h3>
+                <ul>
+                  <li><Link to="/industries/roofing">Roofing</Link></li>
+                  <li><Link to="/industries/hvac">HVAC</Link></li>
+                  <li><Link to="/industries/plumbing">Plumbing</Link></li>
+                  <li><Link to="/industries/electrical">Electrical</Link></li>
+                  <li><Link to="/industries/landscaping">Landscaping</Link></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Company</h3>
+                <ul>
+                  <li><Link to="/company">About FAAXA</Link></li>
+                  <li><Link to="/plans">Plans & Pricing</Link></li>
+                  <li><Link to="/contact#contact-form">Contact Us</Link></li>
+                </ul>
+              </div>
+              <div>
+                <h3>More Industries</h3>
+                <ul>
+                  <li><Link to="/industries/remodeling">Remodeling</Link></li>
+                  <li><Link to="/industries/home-builders">Home Builders</Link></li>
+                  <li><Link to="/industries/general-contractors">General Contractors</Link></li>
+                  <li><Link to="/industries/flooring">Flooring</Link></li>
+                  <li><Link to="/industries/windows-siding">Windows & Siding</Link></li>
+                </ul>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </>
+  );
+}
+
+// Editorial illustration for the lead article in each category.
+function FeatureArt() {
+  return (
+    <svg aria-hidden="true" className="journal-art" viewBox="0 0 400 320" fill="none">
+      <defs>
+        <pattern id="journal-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="#151619" />
+        </pattern>
+      </defs>
+      <circle cx="220" cy="150" r="143" fill="#fddd6c" />
+      <circle cx="195" cy="167" r="144" stroke="#151619" strokeDasharray="3 5" />
+      <path d="M37 213h72v-43h72v-43h72V84h72v191H37z" fill="#151619" />
+      <g fill="#fff" stroke="#151619" strokeWidth="2" strokeLinejoin="round">
+        {[0, 1, 2, 3].map(i => (
+          <g key={i} transform={`translate(${i * 72} ${-i * 43})`}>
+            <path d="M37 213l38-20h72l-38 20z" />
+            <path d="M109 213l38-20v42l-38 22z" fill="#151619" />
+          </g>
+        ))}
+        <path d="M325 84l38-20v190l-38 21z" />
+        <path d="M325 84l38-20v190l-38 21z" fill="url(#journal-dots)" />
+      </g>
+      <path d="M37 275h344" stroke="#151619" strokeWidth="2" />
+      <path d="M75 150L126 92l47 10 69-63m-42-2 45-1-5 45" stroke="#151619" strokeWidth="10" />
+      <path d="M37 67v32M21 83h32M342 22v20M332 32h20" stroke="#151619" strokeWidth="3" />
+    </svg>
   );
 }

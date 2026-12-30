@@ -4,7 +4,7 @@ export default function FAQItem({ q, a, isOpen, onClick }: { q: string; a: strin
   return (
     <div className="rounded-[2rem] overflow-hidden border-2 border-white/5" style={{ backgroundColor: NAVY_CARD }}>
       <button
-        onClick={onClick}
+        onClick={onClick} aria-expanded={isOpen}
         className="w-full flex items-center justify-between gap-4 px-8 sm:px-10 py-6 text-left"
       >
         <span className="text-base sm:text-lg font-black uppercase tracking-wide text-white">{q}</span>

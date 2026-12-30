@@ -1,3 +1,4 @@
+import '../styles/conversion.css';
 import { motion } from 'motion/react';
 import { CheckCircle, ArrowRight, ChevronRight, X } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
@@ -105,7 +106,7 @@ export default function PlansPage() {
       </section>
 
       {/* How Plans Work */}
-      <section className="relative z-10 bg-white py-20 sm:py-24">
+      <section className="faaxa-body decision plans-intro relative z-10 bg-white py-20 sm:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight mb-6">How our plans work</h2>
           <p className="text-base text-zinc-600 leading-relaxed max-w-2xl mx-auto">
@@ -115,16 +116,12 @@ export default function PlansPage() {
       </section>
 
       {/* Plan Cards */}
-      <section className="relative z-10 bg-zinc-50 py-20 sm:py-28">
+      <section className="faaxa-body decision plans-offers decision-paper relative z-10 bg-zinc-50 py-20 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="plan-options">
             {bundledPlans.map((plan, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
                 className={`bg-white rounded-3xl p-8 lg:p-10 border-2 relative flex flex-col ${plan.popular ? 'border-primary-500 shadow-xl shadow-primary-500/10' : 'border-zinc-200'}`}
               >
                 {plan.popular && (
@@ -145,20 +142,20 @@ export default function PlansPage() {
                 <Link to="/contact#contact-form" className={`w-full py-4 rounded-xl font-bold text-center transition-all block ${plan.popular ? 'bg-primary-500 text-zinc-900 hover:bg-primary-400' : 'bg-zinc-950 text-white hover:bg-zinc-800'}`}>
                   Get a Custom Quote
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Feature Comparison */}
-      <section className="relative z-10 bg-white py-20 sm:py-28">
+      <section className="faaxa-body decision plan-compare relative z-10 bg-white py-20 sm:py-28">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight mb-4">Compare plans side by side</h2>
             <p className="text-base text-zinc-500">See exactly what is included in each plan.</p>
           </div>
-          <div className="overflow-x-auto">
+          <div className="compare-scroll" role="region" aria-label="Plan comparison" tabIndex={0}>
             <p className="text-xs text-zinc-400 text-right mb-2 sm:hidden">← Scroll to compare →</p>
             <table className="w-full text-sm">
               <thead>
@@ -172,7 +169,7 @@ export default function PlansPage() {
               <tbody>
                 {comparisonTable.map((row, i) => (
                   <tr key={i} className="border-b border-zinc-100">
-                    <td className="py-3.5 pr-4 text-zinc-700">{row.label}</td>
+                    <th scope="row" className="text-left">{row.label}</th>
                     <td className="py-3.5 px-4 text-center">{renderCell(row.foundation)}</td>
                     <td className="py-3.5 px-4 text-center">{renderCell(row.growth)}</td>
                     <td className="py-3.5 px-4 text-center">{renderCell(row.dominance)}</td>
@@ -185,7 +182,7 @@ export default function PlansPage() {
       </section>
 
       {/* Included in Every Plan */}
-      <section className="relative z-10 bg-zinc-50 py-20 sm:py-28">
+      <section className="faaxa-body decision plan-includes decision-paper relative z-10 bg-zinc-50 py-20 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight mb-4">Included in every plan</h2>
@@ -193,18 +190,18 @@ export default function PlansPage() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {included.map((item, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.05 }}
+              <div key={i}
                 className="flex items-start gap-3 bg-white p-5 rounded-xl ring-1 ring-black/[0.04]">
                 <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
                 <span className="text-sm font-medium text-zinc-800">{item}</span>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* 90-Day Guarantee */}
-      <section className="relative z-10 bg-zinc-950 py-20 sm:py-24 overflow-hidden">
+      <section className="faaxa-body decision plan-promise decision-dark relative z-10 bg-zinc-950 py-20 sm:py-24 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/3 w-[500px] h-[400px] bg-primary-500/10 rounded-full blur-[120px]" />
         </div>
@@ -221,7 +218,7 @@ export default function PlansPage() {
       </section>
 
       {/* US Pilot Program — closed */}
-      <section className="relative z-10 bg-primary-500 py-16 sm:py-20 overflow-hidden">
+      <section className="faaxa-body decision plan-status relative z-10 bg-primary-500 py-16 sm:py-20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-zinc-900/20 rounded-full blur-[100px]" />
         </div>
@@ -256,7 +253,7 @@ export default function PlansPage() {
       </section>
 
       {/* FAQ */}
-      <section className="relative z-10 bg-white py-24 sm:py-32">
+      <section className="faaxa-body decision decision-faq relative z-10 bg-white py-24 sm:py-32">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-5">FAQ</p>
@@ -264,17 +261,17 @@ export default function PlansPage() {
           </div>
           <div className="divide-y divide-zinc-100">
             {faqs.map((faq, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.06 }} className="py-8">
+              <div key={i} className="py-8">
                 <h3 className="text-lg font-bold text-zinc-950 mb-3">{faq.q}</h3>
                 <p className="text-base text-zinc-500 leading-relaxed">{faq.a}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Bottom CTA */}
-      <section className="relative z-10 bg-zinc-50 py-20 sm:py-24">
+      <section className="faaxa-body decision decision-close decision-paper relative z-10 bg-zinc-50 py-20 sm:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight mb-4">Not sure which plan is right?</h2>
           <p className="text-base text-zinc-500 mb-8 max-w-xl mx-auto">Book a free strategy call. We will audit your current marketing, understand your goals, and recommend the plan that fits your business.</p>

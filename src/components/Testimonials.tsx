@@ -1,7 +1,10 @@
-import { motion } from 'motion/react';
-import { Star } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
 
 export default function Testimonials() {
+  const track = useRef<HTMLDivElement>(null);
+  const [start, setStart] = useState(true);
+  const [end, setEnd] = useState(false);
   const reviews = [
     {
       quote: "We went from scrambling for jobs in January to turning work away by March. The system FAAXA built didn't just get us leads. It got us the right kind of leads. Our average ticket is up 40% because we're not chasing small jobs anymore.",
@@ -29,45 +32,53 @@ export default function Testimonials() {
     },
   ];
 
+  function advance(direction: number) {
+    const row = track.current!;
+    const step = row.children[1].getBoundingClientRect().left - row.children[0].getBoundingClientRect().left;
+    row.scrollBy({ left: direction * step });
+  }
+
   return (
-    <section className="relative z-10 bg-white py-16 sm:py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 sm:mb-16">
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-primary-500 text-primary-500" />)}
-            <span className="text-sm font-semibold text-zinc-700 ml-1">4.9 average rating from verified clients</span>
+    <section aria-label="Client testimonials" className="faaxa-section home-reviews">
+      <div className="faaxa-shell">
+        <div className="review-score">
+          <div aria-hidden="true">
+            {[0, 1, 2, 3, 4].map(i => <Star key={i} size={19} fill="currentColor" />)}
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1] max-w-2xl">
-            Contractors who stopped guessing and started growing.
-          </h2>
+          <span>4.9 average rating from verified clients</span>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {reviews.map((r, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="ring-1 ring-black/[0.06] rounded-[2rem] p-2 hover:ring-primary-400/30 transition-all duration-500 group"
-            >
-              <div className="rounded-[calc(2rem-0.5rem)] bg-zinc-50 group-hover:bg-white p-6 sm:p-8 h-full transition-colors duration-300">
-                <div className="flex gap-0.5 mb-6">
-                  {[...Array(5)].map((_, j) => <Star key={j} className="w-3.5 h-3.5 fill-primary-500 text-primary-500" />)}
+        <h2>Contractors who stopped guessing and started growing.</h2>
+        <div
+          className="quotes"
+          tabIndex={0}
+          role="group"
+          aria-label="Client reviews"
+          ref={track}
+          onScroll={({ currentTarget: row }) => {
+            setStart(row.scrollLeft <= 1);
+            setEnd(row.scrollLeft + row.clientWidth >= row.scrollWidth - 1);
+          }}
+        >
+          {reviews.map(review => (
+            <figure key={review.name}>
+              <blockquote>"{review.quote}"</blockquote>
+              <figcaption>
+                <span aria-hidden="true">{review.name.split(' ').map(n => n[0]).join('')}</span>
+                <div>
+                  <strong>{review.name}</strong>
+                  <p>{review.role} · {review.location}</p>
                 </div>
-                <p className="text-zinc-700 leading-relaxed text-sm mb-8">"{r.quote}"</p>
-                <div className="flex items-center gap-3 mt-auto">
-                  <div className="w-9 h-9 rounded-full bg-zinc-200 flex items-center justify-center flex-shrink-0 text-xs font-bold text-zinc-600">
-                    {r.name.split(' ').map(n => n[0]).join('')}
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-zinc-950">{r.name}</p>
-                    <p className="text-xs text-zinc-400">{r.role} · {r.location}</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+              </figcaption>
+            </figure>
           ))}
+        </div>
+        <div className="review-controls">
+          <button type="button" onClick={() => advance(-1)} disabled={start} aria-label="Previous review">
+            <ArrowLeft size={22} />
+          </button>
+          <button type="button" onClick={() => advance(1)} disabled={end} aria-label="Next review">
+            <ArrowRight size={22} />
+          </button>
         </div>
       </div>
     </section>

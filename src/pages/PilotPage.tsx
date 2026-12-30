@@ -1,3 +1,4 @@
+import '../styles/conversion.css';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, useScroll, useSpring, useReducedMotion } from 'motion/react';
 import { Helmet } from 'react-helmet-async';
@@ -225,10 +226,10 @@ export default function PilotPage() {
       </section>
 
       {/* Value card */}
-      <section className="bg-zinc-50 py-14 sm:py-20 border-t border-zinc-100">
+      <section className="faaxa-body decision pilot-deal decision-paper bg-zinc-50 py-14 sm:py-20 border-t border-zinc-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
+          <div
             className="bg-zinc-950 rounded-3xl p-8 sm:p-14 text-center mb-12 relative overflow-hidden ring-1 ring-white/5">
             {/* Grid pattern */}
             <div className="absolute inset-0 opacity-[0.06] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
@@ -262,7 +263,7 @@ export default function PilotPage() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Deal — Hormozi emphasis hierarchy: FREE + GUARANTEE are hero, the other two are supporting */}
           <div className="rounded-3xl overflow-hidden ring-1 ring-white/5">
@@ -276,7 +277,7 @@ export default function PilotPage() {
                 </div>
 
                 {/* HERO ROW 1: You pay — FREE dominates */}
-                <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
+                <div
                   className="relative mb-4 rounded-3xl bg-gradient-to-br from-primary-500 to-primary-400 p-6 sm:p-10 overflow-hidden">
                   <div className="absolute -top-10 -right-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
                   <div className="relative grid sm:grid-cols-[1fr_auto] gap-6 items-center">
@@ -295,7 +296,7 @@ export default function PilotPage() {
                       <p className="text-2xl sm:text-3xl font-black text-zinc-950/60 tracking-tight">90 days</p>
                     </div>
                   </div>
-                </motion.div>
+                </div>
 
                 {/* SUPPORTING ROW: You get + We get — compact two-up */}
                 <div className="grid sm:grid-cols-2 gap-3 mb-4">
@@ -303,7 +304,7 @@ export default function PilotPage() {
                     { svg: <><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" fill="none"/><path d="M8 12l3 3 5-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/></>, bold: 'You get', rest: 'Full Dominance: Local SEO, AI Search, Web Design, Reputation Management, Lead Reactivation, and Content.' },
                     { svg: <><rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" strokeWidth="1.5" fill="none"/><path d="M9 2h6v4H9z" stroke="currentColor" strokeWidth="1.5" fill="none"/><path d="M9 12h6M9 16h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></>, bold: 'We get', rest: 'Permission to document every result and publish the case study publicly.' },
                   ].map((line, i) => (
-                    <motion.div key={i} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.15 + i * 0.06 }}
+                    <div key={i}
                       className="flex items-start gap-4 bg-white/[0.03] border border-white/8 rounded-2xl p-5">
                       <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-white/5 text-white/70 flex items-center justify-center">
                         <svg className="w-4 h-4" viewBox="0 0 24 24">{line.svg}</svg>
@@ -312,16 +313,16 @@ export default function PilotPage() {
                         <p className="text-xs font-black uppercase tracking-[0.15em] text-primary-500 mb-1.5">{line.bold}</p>
                         <p className="text-sm text-zinc-300 leading-relaxed">{line.rest}</p>
                       </div>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
 
                 {/* HERO ROW 2: The guarantee — signed promise */}
-                <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.3 }}
+                <div
                   className="relative rounded-3xl bg-zinc-900 border-2 border-primary-500/30 p-6 sm:p-10 overflow-hidden">
                   <div className="absolute inset-0 opacity-[0.04] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 20% 0%, #F5C518 0%, transparent 40%)' }} />
                   {/* Corner stamp */}
-                  <div className="absolute top-6 right-6 sm:top-8 sm:right-8 hidden sm:flex items-center justify-center w-20 h-20 rounded-full border-2 border-primary-500/40 text-primary-500 rotate-[8deg]">
+                  <div className="promise-mark absolute top-6 right-6 sm:top-8 sm:right-8 hidden sm:flex items-center justify-center w-20 h-20 rounded-full border-2 border-primary-500/40 text-primary-500 rotate-[8deg]">
                     <div className="text-center">
                       <p className="text-[8px] font-black uppercase tracking-[0.18em] leading-tight">Signed</p>
                       <p className="text-[10px] font-black uppercase tracking-[0.15em] leading-tight">90-day</p>
@@ -359,13 +360,13 @@ export default function PilotPage() {
                       ))}
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </div>
             </div>
 
             <div className="bg-gradient-to-r from-zinc-900 via-zinc-900/80 to-zinc-900 flex items-center gap-4 px-6 sm:px-10 py-4 border-y border-white/5">
               <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-              <span className="text-[11px] font-black tracking-[0.22em] uppercase text-primary-500 whitespace-nowrap">What this looks like in practice</span>
+              <span className="text-[11px] font-black tracking-[0.22em] uppercase text-primary-500 text-center text-balance">What this looks like in practice</span>
               <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
             </div>
 
@@ -432,7 +433,7 @@ export default function PilotPage() {
       </section>
 
       {/* Who qualifies */}
-      <section className="bg-zinc-950 py-16 sm:py-24 overflow-hidden">
+      <section className="faaxa-body decision pilot-fit decision-dark bg-zinc-950 py-16 sm:py-24 overflow-hidden">
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="absolute top-0 right-0 w-[500px] h-[350px] bg-primary-500/8 rounded-full blur-[120px] pointer-events-none" />
 
@@ -455,7 +456,7 @@ export default function PilotPage() {
             {/* Qualification list */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
               {qualifications.map((item, i) => (
-                <motion.div key={i} initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.06 }}
+                <div key={i}
                   className="group relative overflow-hidden flex items-start gap-5 p-6 sm:p-7 bg-gradient-to-br from-zinc-900/80 to-zinc-900/30 border border-white/8 rounded-3xl hover:border-primary-500/30 hover:from-zinc-900 transition-all">
                   <div className="absolute -top-16 -left-16 w-40 h-40 bg-primary-500/8 rounded-full blur-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
 
@@ -471,24 +472,24 @@ export default function PilotPage() {
 
                   {/* Check */}
                   <svg className="relative w-5 h-5 text-primary-500/60 flex-shrink-0 mt-3 group-hover:text-primary-500 transition-colors" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="currentColor" strokeWidth="1.5"/><path d="M6 10l3 3 5-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                </motion.div>
+                </div>
               ))}
             </div>
 
             {/* Honest disqualification reminder */}
-            <motion.div initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.4 }}
+            <div
               className="mt-8 flex items-start gap-4 p-6 bg-white/[0.03] border border-white/8 rounded-2xl">
               <svg className="w-6 h-6 text-primary-500 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.8"/><path d="M12 8v5M12 16v.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
               <p className="text-base text-white/70 leading-relaxed">
                 <span className="font-black text-white">All six lines must be true.</span> Not five out of six. We are picking 3 contractors out of every applicant pool. Honest self-selection saves both of us time.
               </p>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* What is included — Hormozi value stack: asymmetric bento, INCLUDED stamps, dark continuity */}
-      <section className="relative bg-zinc-950 py-14 sm:py-20 overflow-hidden">
+      <section className="faaxa-body decision pilot-includes decision-dark relative bg-zinc-950 py-14 sm:py-20 overflow-hidden">
         <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-primary-500/8 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-[400px] h-[250px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none" />
 
@@ -521,7 +522,7 @@ export default function PilotPage() {
           {/* Uniform 2-col grid — generous padding, bigger type, stamp in its own row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
             {included.map((item, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.05 }}
+              <div key={i}
                 className="group relative overflow-hidden rounded-3xl border border-white/8 bg-gradient-to-br from-zinc-900/80 to-zinc-900/30 hover:border-primary-500/30 hover:from-zinc-900 transition-all p-7 sm:p-8">
                 <div className="absolute -top-20 -right-20 w-56 h-56 bg-primary-500/8 rounded-full blur-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
 
@@ -543,12 +544,12 @@ export default function PilotPage() {
                   {/* Description — readable body size */}
                   <p className="text-base text-zinc-400 leading-relaxed">{item.desc}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* Knockout value anchor */}
-          <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.3 }}
+          <div
             className="mt-6 relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-500 via-primary-500 to-primary-400 p-8 sm:p-10">
             <div className="absolute -top-20 -right-20 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
             <div className="absolute -bottom-20 -left-10 w-64 h-64 bg-zinc-900/10 rounded-full blur-2xl pointer-events-none" />
@@ -570,16 +571,16 @@ export default function PilotPage() {
                 <p className="text-xs font-bold text-zinc-950/60 mt-2">For 90 days. Nothing owed.</p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Application form */}
-      <section id="apply" className="relative bg-zinc-50 py-14 sm:py-24 overflow-hidden">
+      <section id="apply" className="faaxa-body decision pilot-apply decision-paper relative bg-zinc-50 py-14 sm:py-24 overflow-hidden">
         <div className="absolute inset-0 opacity-[0.4] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 20% 0%, rgba(245,197,24,0.06), transparent 50%), radial-gradient(circle at 80% 100%, rgba(59,130,246,0.04), transparent 50%)' }} />
         <div className="relative max-w-xl mx-auto px-4 sm:px-6">
           {PILOT_CLOSED ? (
-            <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
+            <div
               className="text-center py-16 px-8 bg-zinc-950 rounded-3xl ring-1 ring-white/5">
               <div className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded-full px-3 py-1 mb-6">
                 <span className="w-2 h-2 rounded-full bg-red-400" />
@@ -597,7 +598,7 @@ export default function PilotPage() {
                   <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </span>
               </a>
-            </motion.div>
+            </div>
           ) : submitted ? (
             <motion.div ref={successRef} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }}
               className="text-center py-16 px-8 bg-zinc-950 rounded-3xl">
@@ -619,7 +620,7 @@ export default function PilotPage() {
                 <p className="text-sm text-zinc-500 max-w-md mx-auto">We read every application. If you are a fit, we will reach out within 3 business days. Not every applicant is selected.</p>
               </div>
 
-              <motion.form initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
+              <form
                 onSubmit={handleSubmit} className="relative bg-white rounded-3xl p-6 sm:p-10 ring-1 ring-black/[0.06] shadow-xl shadow-zinc-900/[0.04]">
                 {/* Top accent bar */}
                 <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-primary-500 via-primary-400 to-primary-500 rounded-t-3xl" />
@@ -784,7 +785,7 @@ export default function PilotPage() {
                     </div>
                   ))}
                 </div>
-              </motion.form>
+              </form>
             </>
           )}
         </div>

@@ -1,3 +1,4 @@
+import '../styles/conversion.css';
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import contactBg from '../faaxa_contact.svg';
@@ -280,14 +281,10 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Info Strip */}
-      <section className="relative z-10 bg-white py-16 border-b border-zinc-100">
+      <section className="faaxa-body decision contact-strip relative z-10 bg-white py-16 border-b border-zinc-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0 }}
+            <div
               className="flex items-start gap-4"
             >
               <div className="w-12 h-12 rounded-2xl bg-primary-500/10 flex items-center justify-center flex-shrink-0">
@@ -300,13 +297,9 @@ export default function ContactPage() {
                 </a>
                 <p className="text-xs text-zinc-400 mt-1">We respond within one business day</p>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.08 }}
+            <div
               className="flex items-start gap-4"
             >
               <div className="w-12 h-12 rounded-2xl bg-primary-500/10 flex items-center justify-center flex-shrink-0">
@@ -317,13 +310,9 @@ export default function ContactPage() {
                 <a href="tel:+16266574512" className="text-sm text-zinc-600 hover:text-primary-600 transition-colors font-semibold">+1 (626) 657-4512</a>
                 <p className="text-xs text-zinc-400 mt-1">Mon to Fri, 9am to 6pm EST</p>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.16 }}
+            <div
               className="flex items-start gap-4"
             >
               <div className="w-12 h-12 rounded-2xl bg-primary-500/10 flex items-center justify-center flex-shrink-0">
@@ -333,21 +322,17 @@ export default function ContactPage() {
                 <h3 className="text-sm font-bold text-zinc-950 mb-1">Based In</h3>
                 <p className="text-sm text-zinc-500">Europe-based, serving all 50 states</p>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Contact Form Section */}
-      <section id="contact-form" className="relative z-10 bg-zinc-50 py-16 sm:py-32">
+      <section id="contact-form" className="faaxa-body decision strategy decision-paper relative z-10 bg-zinc-50 py-16 sm:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-20 items-start">
             {/* Left: Copy */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+            <div
             >
               <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-600 mb-5">Free strategy session</p>
               <h2 className="text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1] mb-6">
@@ -395,16 +380,12 @@ export default function ContactPage() {
                 <p className="text-sm font-bold text-zinc-900 mb-1">All 3 pilot spots are claimed</p>
                 <p className="text-sm text-zinc-500 leading-relaxed">Our free 90-day pilot is fully booked with US anchor clients. Mention "waitlist" in your message and we will add you to the list for the next round. Paid plans are open and backed by our 90-day results guarantee.</p>
               </div>
-            </motion.div>
+            </div>
 
             {/* Right: Form */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.15 }}
+            <div
             >
-              <div className="ring-1 ring-black/[0.06] rounded-[2rem] p-2">
+              <div className="strategy-form">
                 <div className="rounded-[calc(2rem-0.5rem)] bg-white p-8">
                   {submitted ? (
                     <div id="contact-success" className="flex flex-col items-center justify-center py-12 text-center gap-6">
@@ -433,9 +414,10 @@ export default function ContactPage() {
                   <form className="space-y-5" onSubmit={handleSubmit}>
                     {/* Name */}
                     <div>
-                      <label className="text-sm font-bold text-zinc-700 block mb-1.5">Full name</label>
+                      <label htmlFor="contact-name" className="text-sm font-bold text-zinc-700 block mb-1.5">Full name</label>
                       <input
                         required
+                        id="contact-name" autoComplete="name"
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 transition-all"
@@ -446,10 +428,11 @@ export default function ContactPage() {
                     {/* Email + Phone */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-sm font-bold text-zinc-700 block mb-1.5">Email address</label>
+                        <label htmlFor="contact-email" className="text-sm font-bold text-zinc-700 block mb-1.5">Email address</label>
                         <input
                           required
                           type="email"
+                          id="contact-email" autoComplete="email"
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
                           className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 transition-all"
@@ -457,10 +440,11 @@ export default function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label className="text-sm font-bold text-zinc-700 block mb-1.5">Phone number</label>
+                        <label htmlFor="contact-phone" className="text-sm font-bold text-zinc-700 block mb-1.5">Phone number</label>
                         <input
                           required
                           type="tel"
+                          id="contact-phone" autoComplete="tel"
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
                           className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 transition-all"
@@ -471,9 +455,10 @@ export default function ContactPage() {
 
                     {/* Company */}
                     <div>
-                      <label className="text-sm font-bold text-zinc-700 block mb-1.5">Company name</label>
+                      <label htmlFor="contact-company" className="text-sm font-bold text-zinc-700 block mb-1.5">Company name</label>
                       <input
                         required
+                        id="contact-company" autoComplete="organization"
                         value={form.company}
                         onChange={(e) => setForm({ ...form, company: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 transition-all"
@@ -483,9 +468,10 @@ export default function ContactPage() {
 
                     {/* Trade dropdown */}
                     <div>
-                      <label className="text-sm font-bold text-zinc-700 block mb-1.5">Your trade</label>
+                      <label htmlFor="contact-trade" className="text-sm font-bold text-zinc-700 block mb-1.5">Your trade</label>
                       <select
                         required
+                        id="contact-trade"
                         value={form.trade}
                         onChange={(e) => setForm({ ...form, trade: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 transition-all"
@@ -501,8 +487,8 @@ export default function ContactPage() {
 
                     {/* Service interest checkboxes */}
                     <div>
-                      <label className="text-sm font-bold text-zinc-700 block mb-3">Services you are interested in</label>
-                      <div className="grid grid-cols-2 gap-2">
+                      <span id="service-interest" className="text-sm font-bold text-zinc-700 block mb-3">Services you are interested in</span>
+                      <div role="group" aria-labelledby="service-interest" className="grid grid-cols-2 gap-2">
                         {serviceOptions.map((service) => (
                           <label
                             key={service}
@@ -537,9 +523,10 @@ export default function ContactPage() {
 
                     {/* Budget range */}
                     <div>
-                      <label className="text-sm font-bold text-zinc-700 block mb-1.5">Monthly marketing budget</label>
+                      <label htmlFor="contact-budget" className="text-sm font-bold text-zinc-700 block mb-1.5">Monthly marketing budget</label>
                       <select
                         required
+                        id="contact-budget"
                         value={form.budget}
                         onChange={(e) => setForm({ ...form, budget: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 transition-all"
@@ -555,8 +542,9 @@ export default function ContactPage() {
 
                     {/* Message */}
                     <div>
-                      <label className="text-sm font-bold text-zinc-700 block mb-1.5">Tell us about your goals</label>
+                      <label htmlFor="contact-message" className="text-sm font-bold text-zinc-700 block mb-1.5">Tell us about your goals</label>
                       <textarea
+                        id="contact-message"
                         value={form.message}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
                         rows={4}
@@ -583,38 +571,30 @@ export default function ContactPage() {
                   )}
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* What to Expect */}
-      <section className="relative z-10 bg-white py-16 sm:py-32">
+      <section className="faaxa-body decision contact-path relative z-10 bg-white py-16 sm:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <div
             className="mb-14"
           >
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-5">Your journey starts here</p>
             <h2 className="text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1] max-w-2xl">
               What to Expect After You Reach Out
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {timeline.map((item, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="ring-1 ring-black/[0.06] rounded-[2rem] p-2 hover:ring-primary-400/30 transition-all duration-300 group"
+                className="contact-point"
               >
-                <div className="rounded-[calc(2rem-0.5rem)] bg-zinc-50 group-hover:bg-white p-7 h-full transition-colors duration-300">
+                <div className="contact-step">
                   <div className="flex items-center justify-between mb-5">
                     <div className="w-11 h-11 rounded-xl bg-primary-500/10 flex items-center justify-center group-hover:bg-primary-500/20 transition-colors">
                       <item.icon className="w-5 h-5 text-primary-600" />
@@ -626,15 +606,11 @@ export default function ContactPage() {
                   </h3>
                   <p className="text-sm text-zinc-500 leading-relaxed">{item.desc}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.35 }}
+          <div
             className="mt-8 bg-zinc-950 rounded-2xl px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5"
           >
             <div>
@@ -652,25 +628,21 @@ export default function ContactPage() {
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </a>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Why Contractors Choose FAAXA */}
-      <section className="relative z-10 bg-zinc-50 py-16 sm:py-32">
+      <section className="faaxa-body decision contact-benefits decision-paper relative z-10 bg-zinc-50 py-16 sm:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <div
             className="mb-14"
           >
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-5">Why FAAXA</p>
             <h2 className="text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1] max-w-2xl">
               Why Contractors Across the USA Choose FAAXA
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
@@ -699,75 +671,59 @@ export default function ContactPage() {
                 desc: 'From New York to Los Angeles, Seattle to Miami, and every market in between. We have delivered results in over 200 cities across all 50 states. Your local market is not too small or too competitive for our system.',
               },
             ].map((item, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.06 }}
-                className="ring-1 ring-black/[0.06] rounded-[2rem] p-2 hover:ring-primary-400/30 transition-all duration-300 group"
+                className="contact-point"
               >
-                <div className="rounded-[calc(2rem-0.5rem)] bg-white p-7 h-full">
+                <div className="contact-benefit">
                   <h3 className="text-base font-bold text-zinc-950 mb-2 group-hover:text-primary-600 transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-sm text-zinc-500 leading-relaxed">{item.desc}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="relative z-10 bg-white py-16 sm:py-32">
+      <section className="faaxa-body decision decision-faq relative z-10 bg-white py-16 sm:py-32">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <div
             className="mb-14"
           >
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-5">FAQ</p>
             <h2 className="text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1]">
               Frequently Asked Questions
             </h2>
-          </motion.div>
+          </div>
 
           <div className="divide-y divide-zinc-100">
             {faqs.map((faq, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
                 className="py-8"
               >
                 <h3 className="text-lg font-bold text-zinc-950 mb-3">{faq.q}</h3>
                 <p className="text-base text-zinc-500 leading-relaxed">{faq.a}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Internal Links: Services + Industries */}
-      <section className="relative z-10 bg-zinc-950 py-16 sm:py-32 overflow-hidden">
+      <section className="faaxa-body decision contact-directory decision-dark relative z-10 bg-zinc-950 py-16 sm:py-32 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <div
             className="mb-14"
           >
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-500 mb-5">Explore FAAXA</p>
             <h2 className="text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.1] max-w-2xl">
               Learn More About Our Services and Industries
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-12">
             {/* Services */}
@@ -782,12 +738,8 @@ export default function ContactPage() {
                   { name: 'Reputation Management', href: '/services/reputation' },
                   { name: 'Lead Reactivation', href: '/services/lead-reactivation' },
                 ].map((item, i) => (
-                  <motion.div
+                  <div
                     key={i}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: i * 0.05 }}
                   >
                     <Link
                       to={item.href}
@@ -798,7 +750,7 @@ export default function ContactPage() {
                       </span>
                       <ArrowRight className="w-4 h-4 text-white/20 group-hover:text-primary-400 group-hover:translate-x-1 transition-all" />
                     </Link>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -819,12 +771,8 @@ export default function ContactPage() {
                   { name: 'Flooring Installers', href: '/industries/flooring' },
                   { name: 'Windows & Siding', href: '/industries/windows-siding' },
                 ].map((item, i) => (
-                  <motion.div
+                  <div
                     key={i}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: i * 0.05 }}
                   >
                     <Link
                       to={item.href}
@@ -835,7 +783,7 @@ export default function ContactPage() {
                       </span>
                       <ArrowRight className="w-4 h-4 text-white/20 group-hover:text-primary-400 group-hover:translate-x-1 transition-all" />
                     </Link>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -846,13 +794,9 @@ export default function ContactPage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="relative z-10 bg-white py-24">
+      <section className="faaxa-body decision decision-close relative z-10 bg-white py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <div
           >
             <h2 className="text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1] mb-6">
               Ready to Grow Your Contracting Business?
@@ -878,7 +822,7 @@ export default function ContactPage() {
                 View pricing plans
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
     </>

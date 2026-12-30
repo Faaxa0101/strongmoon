@@ -1,0 +1,70 @@
+.site-footer {
+  position: relative;
+  z-index: 10;
+  background: #101113;
+  color: #c9cacb;
+  padding: clamp(44px, 6vw, 82px) 0 34px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+.footer-groups {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: 1.65fr 1fr 1.2fr .85fr auto;
+  padding-bottom: 48px;
+}
+.footer-brand p { margin: 18px 0 22px; max-width: 32ch; }
+.site-footer :is(p, li) { font-size: inherit; font-weight: inherit; }
+.site-footer h4 {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: white;
+  margin: 12px 0 18px;
+}
+.site-footer li a { display: inline-block; padding-block: 5px; }
+.site-footer a:hover { color: var(--faaxa-gold); }
+.site-footer .text-blue-700 { color: inherit; }
+.footer-social { display: flex; gap: 8px; }
+.footer-social a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #ffffff38;
+}
+.site-footer .footer-social a:hover { background: var(--faaxa-gold); color: var(--faaxa-ink); }
+.footer-trust { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; }
+.footer-fineprint {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 26px;
+  border-top: 1px solid #ffffff38;
+  gap: 24px;
+  font-size: 12px;
+  color: #b0b2b7;
+}
+.footer-fineprint > p { max-width: 37ch; }
+.footer-fineprint a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-fineprint > div > div { justify-content: flex-end; }
+@media (max-width: 1100px) {
+  .footer-groups { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-brand p { max-width: 48ch; }
+  .footer-fineprint { flex-direction: column; }
+  .footer-fineprint > div { align-items: flex-start; }
+  .footer-fineprint > div > div { justify-content: flex-start; }
+}
+@media (max-width: 740px) {
+  .footer-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .site-footer li { font-size: 13px; overflow-wrap: anywhere; }
+  .site-footer li a { padding-block: 8px; }
+  .site-footer h4 { margin: 8px 0; }
+  .site-footer li svg { display: none; }
+  .footer-social a { width: 44px; height: 44px; }
+}

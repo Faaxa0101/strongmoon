@@ -1,7 +1,6 @@
 import ServiceTemplate, { ServiceData } from './ServiceTemplate';
 import LeadReactivationSeo from './seo/LeadReactivationContent';
 import LeadGrowthChart from '../../components/LeadGrowthChart';
-import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { servicePricing } from '../../data/pricing';
 
@@ -35,12 +34,8 @@ function LeadReactivationPricing() {
           {tiers.map((tier, i) => {
             const featured = !!tier.badge;
             return (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className={`relative rounded-2xl p-7 flex flex-col ${featured ? 'bg-zinc-950 text-white shadow-2xl' : 'bg-white border border-zinc-200'}`}
               >
                 {tier.badge && (
@@ -104,7 +99,7 @@ function LeadReactivationPricing() {
                 >
                   Get started
                 </Link>
-              </motion.div>
+              </div>
             );
           })}
         </div>

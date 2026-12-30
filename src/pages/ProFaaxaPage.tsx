@@ -1,3 +1,4 @@
+import '../styles/conversion.css';
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'motion/react';
@@ -136,17 +137,13 @@ export default function ProFaaxaPage() {
             </section>
 
             {/* ─── 2. PROBLEM ─── */}
-            <section className="max-w-4xl mx-auto px-6 text-center space-y-8 py-10">
-              <motion.h2
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
+            <section className="faaxa-body decision pro-problem decision-dark max-w-4xl mx-auto px-6 text-center space-y-8 py-10">
+              <h2
                 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase italic tracking-[-0.02em] leading-[0.95]"
               >
                 WHY DOES NOBODY <br />
                 <span className="text-red-500">FIND YOU ONLINE?</span>
-              </motion.h2>
+              </h2>
               <p className="text-xl sm:text-2xl text-white/65 leading-relaxed font-medium">
                 Old websites are invisible. Google pushes them down, and ChatGPT does not even know they exist. <br />
                 People search: <span className="text-white font-black italic">"Bathroom contractor near me"</span>. <br />
@@ -156,7 +153,7 @@ export default function ProFaaxaPage() {
 
             {/* ─── 3. TWO IN ONE ─── */}
             <section
-              className="w-full py-24 border-y border-white/5"
+              className="faaxa-body decision pro-solution decision-dark w-full py-24 border-y border-white/5"
               style={{ backgroundColor: `${SECTION_TINT}4D` }}
             >
               <div className="max-w-6xl mx-auto px-6">
@@ -166,12 +163,8 @@ export default function ProFaaxaPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <motion.div
-                    initial={{ opacity: 0, x: -16 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                    className="p-10 rounded-[3rem] border-4 border-white/5 space-y-4"
+                  <div
+                    className="pro-channel space-y-4"
                     style={{ backgroundColor: `${NAVY}80` }}
                   >
                     <div className="text-5xl">🔎</div>
@@ -179,33 +172,25 @@ export default function ProFaaxaPage() {
                     <p className="text-white/75 font-bold text-lg leading-relaxed">
                       When a homeowner in your town searches "contractor near me", your name is the first one they see. Above the ads. Above the competition.
                     </p>
-                  </motion.div>
+                  </div>
 
-                  <motion.div
-                    initial={{ opacity: 0, x: 16 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                    className="bg-amber-500 p-10 rounded-[3rem] space-y-4 text-zinc-900 shadow-[0_20px_50px_rgba(245,158,11,0.25)]"
+                  <div
+                    className="pro-channel bg-primary-500 space-y-4 text-zinc-900"
                   >
                     <div className="text-5xl">🤖</div>
                     <h3 className="text-2xl sm:text-3xl font-black uppercase">RECOMMENDED BY AI</h3>
                     <p className="font-bold text-lg leading-relaxed">
                       When someone asks ChatGPT or Gemini "who should I hire?", the AI says your name. Not your competitor's. Yours.
                     </p>
-                  </motion.div>
+                  </div>
                 </div>
               </div>
             </section>
 
             {/* ─── 4. TESTIMONIAL ─── */}
-            <section className="max-w-4xl mx-auto px-6 w-full">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="rounded-[3rem] p-10 sm:p-16 text-center border-4 border-white/5"
+            <section className="faaxa-body decision pro-quote decision-dark max-w-4xl mx-auto px-6 w-full">
+              <div
+                className="pro-quote-body"
                 style={{ backgroundColor: NAVY_CARD }}
               >
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-500/20 mb-10">
@@ -238,19 +223,15 @@ export default function ProFaaxaPage() {
                     Live AI result is proof our system works
                   </p>
                 </div>
-              </motion.div>
+              </div>
             </section>
 
             {/* ─── 5. SIMPLE STEPS ─── */}
-            <section className="max-w-5xl mx-auto px-6 py-10">
+            <section className="faaxa-body decision pro-steps decision-dark max-w-5xl mx-auto px-6 py-10">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                 {steps.map((s, i) => (
-                  <motion.div
+                  <div
                     key={s.title}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: i * 0.1 }}
                     className="text-center space-y-4"
                   >
                     <div className="text-6xl mb-4">{s.emoji}</div>
@@ -258,7 +239,7 @@ export default function ProFaaxaPage() {
                       {s.title}
                     </h3>
                     <p className="text-white/65 font-medium text-lg leading-relaxed">{s.desc}</p>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
               <p className="text-center text-[11px] text-white/40 mt-10 max-w-2xl mx-auto leading-relaxed">
@@ -267,7 +248,7 @@ export default function ProFaaxaPage() {
             </section>
 
             {/* ─── 6. CALL TO ACTION ─── */}
-            <section className="px-6 text-center">
+            <section className="faaxa-body decision pro-audit decision-dark px-6 text-center">
               <a
                 href="#audit-form"
                 className="inline-block bg-amber-500 text-zinc-900 px-12 py-8 rounded-[2rem] font-black text-xl sm:text-2xl uppercase hover:scale-105 active:scale-95 transition-all shadow-2xl shadow-amber-500/25"
@@ -277,7 +258,7 @@ export default function ProFaaxaPage() {
             </section>
 
             {/* ─── 7. FAQ ─── */}
-            <section className="max-w-3xl mx-auto px-5 sm:px-8 w-full">
+            <section className="faaxa-body decision pro-faq decision-dark max-w-3xl mx-auto px-5 sm:px-8 w-full">
               <h2 className="text-5xl sm:text-7xl lg:text-8xl font-black italic text-white text-center tracking-[-0.02em] leading-none mb-16">
                 FAQ
               </h2>
@@ -296,7 +277,7 @@ export default function ProFaaxaPage() {
             </section>
 
             {/* ─── 8. PHONE CTA ─── */}
-            <section className="px-6 text-center">
+            <section className="faaxa-body decision pro-phone decision-dark px-6 text-center">
               <p className="text-sm font-black tracking-[0.22em] uppercase text-white/50 mb-4">Prefer to talk?</p>
               <a
                 href={PHONE_TEL}
@@ -313,7 +294,7 @@ export default function ProFaaxaPage() {
         </main>
 
         {/* ─── FOOTER ─── */}
-        <footer className="border-t border-white/5 mt-12">
+        <footer className="faaxa-body decision pro-footer decision-dark border-t border-white/5 mt-12">
           <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10">
 
             {/* Top row: brand + contact + legal links */}

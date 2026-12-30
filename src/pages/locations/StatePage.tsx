@@ -1,3 +1,4 @@
+import '../../styles/reading.css';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion } from 'motion/react';
@@ -117,156 +118,152 @@ export default function StatePage() {
         </div>
       </section>
 
-      {/* Cities */}
-      <section className="bg-white py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-3">Cities we serve in {name}</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight leading-[1.1] mb-3">
-              Find your city. See what we can do for your {abbr} contracting business.
-            </h2>
-            <p className="text-base text-zinc-500 max-w-2xl">
-              We serve contractors in every major {name} market. Select your city for local competitor data, keyword insights, and a tailored marketing plan for your trade.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-            {cities.map((c, i) => (
-              <motion.div key={c.slug} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.07 }}>
-                <Link
-                  to={`/locations/${slug}/${c.slug}`}
-                  className="group flex flex-col gap-3 p-6 rounded-2xl ring-1 ring-black/[0.06] hover:ring-primary-400/40 hover:bg-primary-500/4 transition-all h-full"
-                >
-                  <p className="text-base font-bold text-zinc-900 group-hover:text-primary-600 transition-colors leading-tight">{c.name}</p>
-                  <p className="text-xs text-zinc-400">{name} · {abbr}</p>
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-primary-500 opacity-0 group-hover:opacity-100 transition-opacity mt-auto">
-                    See local marketing plan <ArrowRight className="w-3 h-3" />
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* About the market */}
-      <section className="bg-zinc-50 py-14 sm:py-20 border-t border-zinc-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-            <div>
-              <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-4">Contractor marketing in {name}</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight leading-[1.1] mb-6">
-                Why {name} contractors need a specialized digital marketing partner.
+      <div className="faaxa-body areas">
+        {/* Cities */}
+        <section className="faaxa-section area-cities">
+          <div className="faaxa-shell">
+            <div className="area-intro">
+              <p className="journal-label">Cities we serve in {name}</p>
+              <h2>
+                Find your city. See what we can do for your {abbr} contracting business.
               </h2>
-              <div className="space-y-4 text-base text-zinc-600 leading-relaxed">
-                <p>
-                  The home services market in {name} is one of the most competitive in the country. Homeowners are searching Google, using AI assistants, and reading reviews before they contact any contractor. The businesses winning the most jobs are not necessarily the best at the work — they are the most visible online.
-                </p>
-                <p>
-                  General marketing agencies do not understand the contractor market in {name}. They do not know the seasonal demand curves, the trade-specific keyword intent, the review platforms that matter most, or the local signals that move the Google Map Pack in {abbr} markets. FAAXA does — because we work exclusively with contractors and home service businesses. Nothing else.
-                </p>
-                <p>
-                  We built our playbook helping 100+ contractors generate consistent leads. Every strategy we bring to {name} contractors is tested, measured, and optimized around what actually works in competitive local markets. Not theory — results.
-                </p>
-              </div>
-            </div>
-            <div className="space-y-3">
-              {[
-                { title: 'You own every asset we build', body: 'Your website, ad accounts, content, and data belong to you from day one. If you leave, everything comes with you.' },
-                { title: 'Annual partnership', body: 'Paid plans are an annual partnership backed by the 90-day results guarantee. SEO, ads, and reputation compound over months, so 12 months gives us the runway to do real work and prove it.' },
-                { title: '90-day results guarantee', body: 'Measurable improvement in your lead flow within 90 days or we refund your investment. We define success together before we start.' },
-                { title: 'Flat monthly fee', body: 'You pay a flat rate, never a percentage of your ad spend. No incentive to inflate your budget. Your growth is our only goal.' },
-                { title: 'Live in 14 days', body: 'Full onboarding, strategy approval, and go-live within 14 days of signing. No 6-week ramp-up periods.' },
-                { title: 'Trades-only focus', body: `No restaurants, no dentists, no e-commerce. Every benchmark and keyword list we use in ${name} is built for contractors.` },
-              ].map((item, i) => (
-                <motion.div key={i} initial={{ opacity: 0, x: 10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.05 }}
-                  className="flex items-start gap-3 bg-white p-4 rounded-xl ring-1 ring-black/[0.05]">
-                  <CheckCircle className="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-sm font-bold text-zinc-900 mb-0.5">{item.title}</p>
-                    <p className="text-xs text-zinc-500 leading-relaxed">{item.body}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="bg-white py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-3">Services for {abbr} contractors</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight leading-[1.1] mb-3">
-              Every digital marketing service your {name} contracting business needs.
-            </h2>
-            <p className="text-base text-zinc-500 max-w-3xl">
-              FAAXA covers every channel that generates leads for contractors in {name}: organic search, paid advertising, AI visibility, website conversion, review generation, and lead nurturing. One team, every channel.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {serviceList.map((s, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.06 }}>
-                <Link to={s.href} className="group flex flex-col gap-3 bg-zinc-50 rounded-2xl p-6 ring-1 ring-black/[0.04] hover:ring-primary-400/40 hover:bg-primary-500/4 transition-all h-full">
-                  <p className="text-sm font-black text-zinc-900 group-hover:text-primary-600 transition-colors">{s.name}</p>
-                  <p className="text-sm text-zinc-500 leading-relaxed flex-1">{s.desc}</p>
-                  <div className="flex items-center gap-1 text-xs font-bold text-primary-500 group-hover:gap-2 transition-all">
-                    Learn more <ArrowRight className="w-3 h-3" />
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Trades */}
-      <section className="bg-zinc-950 py-14 sm:py-20 overflow-hidden">
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="absolute top-0 right-0 w-[500px] h-[300px] bg-primary-500/8 rounded-full blur-[100px] pointer-events-none" />
-          <div className="relative grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-500 mb-4">Contractor trades in {name}</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.1] mb-6">
-                We work with every type of contractor and home service business in {abbr}.
-              </h2>
-              <p className="text-base text-zinc-400 leading-relaxed">
-                FAAXA does not have a general marketing playbook. We have ten trade-specific playbooks — one for each contractor category — built from real data across competitive markets. Whether you are a roofing company in {cities[0]?.name} or an HVAC contractor in {cities[1]?.name}, we bring a strategy built specifically for your trade and your city.
+              <p>
+                We serve contractors in every major {name} market. Select your city for local competitor data, keyword insights, and a tailored marketing plan for your trade.
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              {tradeList.map((trade, i) => (
-                <Link key={i} to={trade.href} className="group flex items-center gap-2.5 p-3 rounded-xl hover:bg-white/10 transition-colors" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.07)' }}>
-                  <div className="w-1.5 h-1.5 rounded-full bg-primary-500 flex-shrink-0" />
-                  <span className="text-sm text-zinc-300 group-hover:text-white transition-colors">{trade.name}</span>
-                </Link>
+            <div>
+              {cities.map((c, i) => (
+                <div key={c.slug}>
+                  <Link to={`/locations/${slug}/${c.slug}`}>
+                    <p>{c.name}</p>
+                    <p>{name} · {abbr}</p>
+                    <div>
+                      See local marketing plan <ArrowRight />
+                    </div>
+                  </Link>
+                </div>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA */}
-      <section className="bg-white py-14 sm:py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-zinc-950 rounded-3xl p-10 sm:p-14 text-center">
-            <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-500 mb-5">{name} · Free audit</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.1] mb-5">
-              Ready to grow your contracting business across {name}?
-            </h2>
-            <p className="text-base text-zinc-400 mb-8 max-w-2xl mx-auto">
-              Book a free strategy call. We will audit your current visibility in your {abbr} market, map your top competitors, identify your biggest ranking gaps, and build a custom 90-day plan for your trade and service area.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to="/contact#contact-form" className="inline-flex items-center gap-3 bg-primary-500 hover:bg-primary-400 text-zinc-900 pl-6 pr-3 py-2.5 rounded-full font-bold text-base transition-all group">
-                Book a free strategy call
-                <span className="w-10 h-10 rounded-full bg-zinc-900/10 flex items-center justify-center group-hover:bg-zinc-900/20 transition-all"><ArrowRight className="w-4 h-4" /></span>
-              </Link>
-              <Link to="/locations" className="text-sm text-zinc-400 hover:text-white transition-colors">View all states</Link>
+        {/* About the market */}
+        <section className="faaxa-section area-paper area-market">
+          <div className="faaxa-shell">
+            <div className="area-pair">
+              <div className="area-lead">
+                <p className="journal-label">Contractor marketing in {name}</p>
+                <h2>
+                  Why {name} contractors need a specialized digital marketing partner.
+                </h2>
+                <div>
+                  <p>
+                    The home services market in {name} is one of the most competitive in the country. Homeowners are searching Google, using AI assistants, and reading reviews before they contact any contractor. The businesses winning the most jobs are not necessarily the best at the work — they are the most visible online.
+                  </p>
+                  <p>
+                    General marketing agencies do not understand the contractor market in {name}. They do not know the seasonal demand curves, the trade-specific keyword intent, the review platforms that matter most, or the local signals that move the Google Map Pack in {abbr} markets. FAAXA does — because we work exclusively with contractors and home service businesses. Nothing else.
+                  </p>
+                  <p>
+                    We built our playbook helping 100+ contractors generate consistent leads. Every strategy we bring to {name} contractors is tested, measured, and optimized around what actually works in competitive local markets. Not theory — results.
+                  </p>
+                </div>
+              </div>
+              <div className="area-benefits">
+                {[
+                  { title: 'You own every asset we build', body: 'Your website, ad accounts, content, and data belong to you from day one. If you leave, everything comes with you.' },
+                  { title: 'Annual partnership', body: 'Paid plans are an annual partnership backed by the 90-day results guarantee. SEO, ads, and reputation compound over months, so 12 months gives us the runway to do real work and prove it.' },
+                  { title: '90-day results guarantee', body: 'Measurable improvement in your lead flow within 90 days or we refund your investment. We define success together before we start.' },
+                  { title: 'Flat monthly fee', body: 'You pay a flat rate, never a percentage of your ad spend. No incentive to inflate your budget. Your growth is our only goal.' },
+                  { title: 'Live in 14 days', body: 'Full onboarding, strategy approval, and go-live within 14 days of signing. No 6-week ramp-up periods.' },
+                  { title: 'Trades-only focus', body: `No restaurants, no dentists, no e-commerce. Every benchmark and keyword list we use in ${name} is built for contractors.` },
+                ].map((item, i) => (
+                  <div key={i}>
+                    <CheckCircle />
+                    <div>
+                      <p>{item.title}</p>
+                      <p>{item.body}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* Services */}
+        <section className="faaxa-section area-services">
+          <div className="faaxa-shell">
+            <div className="area-intro">
+              <p className="journal-label">Services for {abbr} contractors</p>
+              <h2>
+                Every digital marketing service your {name} contracting business needs.
+              </h2>
+              <p>
+                FAAXA covers every channel that generates leads for contractors in {name}: organic search, paid advertising, AI visibility, website conversion, review generation, and lead nurturing. One team, every channel.
+              </p>
+            </div>
+            <div>
+              {serviceList.map((s, i) => (
+                <div key={i}>
+                  <Link to={s.href}>
+                    <span aria-hidden="true" className="area-index" />
+                    <p>{s.name}</p>
+                    <p>{s.desc}</p>
+                    <div>
+                      Learn more <ArrowRight />
+                    </div>
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Trades */}
+        <section className="faaxa-section area-dark area-trades">
+          <div className="faaxa-shell">
+            <div className="area-pair">
+              <div className="area-lead">
+                <p className="journal-label">Contractor trades in {name}</p>
+                <h2>
+                  We work with every type of contractor and home service business in {abbr}.
+                </h2>
+                <p>
+                  FAAXA does not have a general marketing playbook. We have ten trade-specific playbooks — one for each contractor category — built from real data across competitive markets. Whether you are a roofing company in {cities[0]?.name} or an HVAC contractor in {cities[1]?.name}, we bring a strategy built specifically for your trade and your city.
+                </p>
+              </div>
+              <div>
+                {tradeList.map((trade, i) => (
+                  <Link key={i} to={trade.href}>
+                    <ChevronRight />
+                    <span>{trade.name}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="faaxa-section reading-call">
+          <div className="faaxa-shell">
+            <p className="journal-label">{name} · Free audit</p>
+            <h2>
+              Ready to grow your contracting business across {name}?
+            </h2>
+            <p>
+              Book a free strategy call. We will audit your current visibility in your {abbr} market, map your top competitors, identify your biggest ranking gaps, and build a custom 90-day plan for your trade and service area.
+            </p>
+            <div>
+              <Link to="/contact#contact-form">
+                Book a free strategy call
+                <span><ArrowRight /></span>
+              </Link>
+              <Link to="/locations">View all states</Link>
+            </div>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

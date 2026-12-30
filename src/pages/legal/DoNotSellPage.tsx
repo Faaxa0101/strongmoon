@@ -62,8 +62,8 @@ export default function DoNotSellPage() {
       ) : (
         <form onSubmit={handleSubmit} className="not-prose space-y-4 my-6 max-w-lg">
           <div>
-            <label className="block text-sm font-semibold text-zinc-700 mb-1">Full Name</label>
-            <input
+            <label htmlFor="privacy-name" className="block text-sm font-semibold text-zinc-700 mb-1">Full Name</label>
+            <input id="privacy-name"
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -71,8 +71,8 @@ export default function DoNotSellPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-zinc-700 mb-1">Email</label>
-            <input
+            <label htmlFor="privacy-email" className="block text-sm font-semibold text-zinc-700 mb-1">Email</label>
+            <input id="privacy-email"
               required
               type="email"
               value={form.email}
@@ -81,8 +81,8 @@ export default function DoNotSellPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-zinc-700 mb-1">State of Residence</label>
-            <input
+            <label htmlFor="privacy-state" className="block text-sm font-semibold text-zinc-700 mb-1">State of Residence</label>
+            <input id="privacy-state"
               required
               value={form.state}
               onChange={(e) => setForm({ ...form, state: e.target.value })}
@@ -91,8 +91,8 @@ export default function DoNotSellPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-zinc-700 mb-1">Request Type</label>
-            <select
+            <label htmlFor="privacy-request" className="block text-sm font-semibold text-zinc-700 mb-1">Request Type</label>
+            <select id="privacy-request"
               value={form.request}
               onChange={(e) => setForm({ ...form, request: e.target.value })}
               className="w-full px-4 py-3 rounded-lg border border-zinc-300 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"

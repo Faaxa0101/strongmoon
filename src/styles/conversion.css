@@ -1,0 +1,346 @@
+/* Standalone pages. Each content band opts in after its own hero. */
+.decision {
+  --line: var(--faaxa-rule);
+  --muted: #55595f;
+  --label: #30343a;
+  scroll-margin-top: 80px;
+}
+section.decision {
+  padding-block: var(--faaxa-space);
+}
+.decision-paper { background: var(--faaxa-paper); }
+.decision-dark, .company-origin, .growth-stories .grid > div {
+  --line: #ffffff36;
+  --muted: #c1c4cb;
+  --label: var(--faaxa-gold);
+}
+.decision.bg-zinc-950 { background: var(--faaxa-ink); }
+.decision > :is(.max-w-7xl, .max-w-6xl, .max-w-5xl),
+.decision-faq > div,
+.audit-offer > div,
+.plans-intro > div {
+  width: min(1152px, calc(100% - 2 * var(--faaxa-gutter)));
+  max-width: none;
+  padding-inline: 0;
+  margin-inline: auto;
+}
+.decision h2 { text-wrap: balance; }
+.decision h3 { font-size: clamp(19px, 1.65vw, 23px); }
+.decision p:is(.text-xs, .text-\[10px\], .text-\[11px\]) { font-size: 13px; line-height: 1.5; }
+.decision p:is(.text-zinc-500,.text-zinc-400,.text-white\/50,.text-white\/40) { color: var(--muted); }
+.decision p:is(.font-bold,.font-black,.uppercase) { font-weight: 750; }
+.decision p.uppercase.text-xs:has(+ h2), .growth-stories > div > p.uppercase {
+  color: var(--label);
+  letter-spacing: .14em;
+  font-size: 12px;
+  font-weight: 800;
+}
+.decision p.uppercase.text-xs:has(+ h2)::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 3px;
+  background: var(--faaxa-gold);
+  vertical-align: middle;
+  margin-right: 12px;
+}
+.decision :is(a,button).inline-flex:not(.text-xs) { min-height: 48px; font-size: 15px; }
+.decision a:focus-visible { text-decoration: underline; }
+.decision-close p { max-width: 62ch; }
+.decision-close h2 { max-width: 24ch; margin-inline: auto; }
+
+/* Agency story, proof and process */
+.company-story h2 { max-width: 24ch; }
+.company-origin {
+  display: grid;
+  gap: 30px;
+  padding: clamp(26px,3vw,48px);
+  background: var(--faaxa-ink);
+  border-radius: 18px;
+  border-top: 6px solid var(--faaxa-gold);
+}
+.company-origin > p { font-size: clamp(24px,2.2vw,32px); line-height: 1.22; letter-spacing: -.03em; }
+.company-origin > div:last-child { display: grid; gap: 22px; }
+.company-origin .text-white.text-base:not(:first-child) { font-size: 21px; line-height: 1.2; }
+.company-origin p.text-zinc-400 { font-size: 14px; }
+.company-advantage .grid, .company-values .grid,
+.contact-benefits .grid, .growth-services .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 28px 48px;
+}
+.company-principle, .contact-point, .growth-service, .company-metric {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.company-principle > span, .company-step > span {
+  font: 700 16px/1.2 ui-monospace, monospace;
+  letter-spacing: -.02em;
+}
+.company-principle > div { background: transparent; border: 0; justify-content: start; }
+.company-principle svg, .contact-step svg, .contact-strip svg {
+  width: 24px; height: 24px; color: var(--label);
+}
+.company-mission { background: var(--faaxa-gold); }
+.company-mission h2 { font-size: clamp(38px, 4.5vw, 62px); }
+.company-mission p { color: var(--faaxa-ink); }
+.company-mission > div { max-width: 960px; }
+.company-metrics .grid { gap: 28px; }
+.company-metric > p:first-child, .growth-stories .text-4xl {
+  font-size: clamp(42px,5vw,68px);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  font-weight: 800;
+}
+.company-metric { border-top: 4px solid var(--faaxa-gold); }
+.company-process .grid { grid-template-columns: 1fr; gap: 0; }
+.company-step {
+  display: grid;
+  align-items: start;
+  gap: 8px 20px;
+  grid-template-columns: 36px 1fr;
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+.company-step > span { color: var(--faaxa-ink); border-bottom: 3px solid var(--faaxa-gold); padding-bottom: 4px; }
+.company-step p { grid-column: 2; }
+.company-process .text-center, .company-values .text-center, .company-advantage .text-center { text-align: left; }
+.company-process .text-center p, .company-advantage .text-center p { margin-inline: 0; }
+.company-commitment .grid > div:last-child { padding: clamp(18px,3vw,36px); background: white; border-radius: 16px; }
+.company-commitment .grid > div:last-child > div, .plan-includes .grid > div {
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+  background: none;
+  box-shadow: none;
+  margin: 0;
+}
+.company-commitment .grid span, .plan-includes .grid span,
+.company-next li a { font-size: 15px; }
+.company-next .grid h3 { color: var(--faaxa-ink); font-size: 14px; letter-spacing: .08em; }
+.company-next li a { display: inline-block; padding-block: 5px; }
+.company-next li a:hover, .contact-strip a:hover { color: #1645a1; text-decoration: underline; }
+
+/* A consistent reading column for static answers and openable FAQ lists. */
+.decision-faq > div > div:first-child { text-align: left; }
+.decision-faq > div > div:last-child > div,
+.audit-faq .space-y-3 > div, .pro-faq .space-y-4 > div {
+  margin: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  box-shadow: none;
+}
+.decision-faq .divide-y > div { padding-block: 26px; }
+.decision-faq .divide-y p { max-width: 65ch; }
+.decision button[aria-expanded] { padding: 22px 18px; }
+.decision button[aria-expanded] > span:first-child { font-size: 17px; line-height: 1.4; font-weight: 700; }
+.decision button[aria-expanded="true"] { box-shadow: inset 4px 0 var(--faaxa-gold); }
+.decision button[aria-expanded]:hover { background-color: #9da2aa14; }
+.audit-faq button[aria-expanded] + div { font-size: 16px; }
+.audit-faq > div { max-width: 880px; }
+
+/* Contact details, intake and service selection */
+section.contact-strip, section.audit-trust, section.awards { padding-block: 36px; }
+.contact-strip .grid > div > div:first-child, .contact-step .flex > div {
+  background: var(--faaxa-gold);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+.contact-strip a { font-size: 16px; color: #1645a1; text-underline-offset: 3px; }
+.contact-strip h3 { font-size: 18px; }
+.strategy-form {
+  background: white;
+  padding: clamp(18px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  border-top: 5px solid var(--faaxa-gold);
+}
+.strategy-form > div { padding: 0; }
+.strategy-form :is(label, #service-interest), .strategy .space-y-4 > div { font-size: 14px; }
+.strategy-form :is(input:not([type=checkbox]), select, textarea) {
+  font-size: 16px;
+  padding: 12px;
+  min-height: 48px;
+  border-radius: 8px;
+  border-color: #afb3bb;
+  font-weight: 500;
+}
+.strategy-form textarea { resize: vertical; }
+.strategy-form label:has(input:checked) { background: #fff7cd; border-color: #836900; }
+.strategy-form label:has(input:focus-visible) { outline: 3px solid #2877df; outline-offset: 2px; }
+.strategy-form label:has(input) { min-height: 46px; }
+.strategy-form label:has(input) svg { color: var(--faaxa-ink); }
+.strategy-form label:has(input) span { font-size: 14px; }
+.strategy-form button[type=submit] { min-height: 52px; border-radius: 10px; }
+.contact-path .grid { gap: 30px; }
+.contact-step .font-mono { color: var(--muted); font-size: 15px; }
+.contact-path .bg-zinc-950 p.text-white\/40 { color: #d6d7da; }
+.contact-benefits .grid { gap: 30px 60px; }
+.contact-directory .grid a { font-size: 15px; }
+
+/* Plan selection and accessible horizontal comparison */
+.plans-intro > div { text-align: left; }
+.plans-intro p { margin: 0; max-width: 65ch; }
+.plans-intro a, .growth-service a { color: #1645a1; text-decoration: underline; text-underline-offset: 3px; }
+.plan-options { display: grid; gap: 30px 18px; }
+.plan-options > div {
+  border: 1px solid #d5d7d1;
+  border-radius: 16px;
+  box-shadow: none;
+  padding: clamp(22px,2.4vw,36px);
+}
+.plan-options > div:nth-child(2) { border-color: var(--faaxa-ink); box-shadow: inset 0 6px var(--faaxa-gold); }
+.plan-options > div > a { display: grid; place-items: center; min-height: 48px; font-size: 15px; border-radius: 8px; }
+.plan-options > div > .absolute { white-space: nowrap; }
+.plan-options li,.plan-options li span { font-size: 14px; line-height: 1.5; }
+.plan-options .text-3xl, .reviews p.text-3xl { font-size: clamp(26px,2.45vw,36px); font-weight: 800; line-height: 1.14; }
+.plan-options h3 { font-size: 27px; }
+.plan-options li > svg, .plan-includes .grid svg, .company-commitment .grid svg { width: 18px; height: 18px; }
+.compare-scroll { overflow: auto; }
+.compare-scroll table, .compare-rows { min-width: 660px; font-size: 15px; }
+.compare-rows > div > div:first-child,.compare-scroll tr > :first-child { position: sticky; left: 0; background: white; }
+.compare-scroll :is(td, th) { padding: 16px; }
+.compare-rows > div:first-child > div:first-child,.compare-scroll thead tr > th {
+  color: white; background: var(--faaxa-ink);
+}
+.compare-scroll thead tr th:nth-child(3) { background: var(--faaxa-gold); color: var(--faaxa-ink); }
+.compare-scroll tbody tr td:nth-child(3) { background: #fddd6c22; }
+.compare-scroll tbody tr:hover > *, .compare-rows > div:not(:first-child):hover { background: #fff7d7; }
+.compare-scroll tbody svg { width: 18px; height: 18px; }
+.compare-rows > div:first-child .text-zinc-500 { color: white; }
+.compare-rows .text-sm { font-size: 14px; }
+.compare-rows .text-primary-700 { color: #654f01; }
+.plan-includes .grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,360px),1fr)); gap: 0 52px; }
+.plan-status > div.relative { max-width: 960px; }
+.plan-status .grid > div { border-radius: 0; border-top: 1px solid #15161966; background: transparent; padding-inline: 0; }
+.plan-status .grid p { color: #35301a; }
+.growth-stories .grid > div { padding: clamp(24px,3vw,48px); background: var(--faaxa-ink); }
+.growth-stories .grid > div > p { font-size: clamp(18px,1.5vw,22px); }
+.reviews button:has(svg), .projects button { width: 44px; height: 44px; border-radius: 50%; }
+.reviews button svg, .projects button svg { width: 20px; height: 20px; }
+.reviews .bg-primary-500 .text-xs { color: #4a3e10; }
+.reviews p.text-white\/60 { color: #d3d4d8; }
+.growth-offers .plan-options li { padding-block: 10px; }
+.growth-offers .bg-zinc-950 { --muted: #c1c4cb; }
+.growth-service a { min-height: 44px; font-size: 15px; }
+.growth-service > span { color: #604d01; background: #fff2bd; font-size: 11px; }
+.projects .snap-start { width: min(84%,320px); padding: 24px; box-shadow: none; border: 1px solid var(--line); }
+
+/* Audit, pilot and PRO landing pages */
+.audit-trust .text-sm { font-size: 15px; }
+.audit-trust .text-primary-600, .audit-offer .text-primary-600 { color: #745a00; }
+.audit-problem .grid, .audit-cost .grid, .audit-stories .grid { gap: 30px; }
+.audit-problem .grid > div, .audit-cost .grid > div, .audit-stories .grid > div {
+  padding: 26px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.audit-cost .grid .text-4xl { font-size: clamp(30px,3vw,42px); line-height: 1.15; }
+.audit-offer ul { max-width: 600px; }
+.audit-offer li { border-top: 1px solid var(--line); margin: 0; border-radius: 0; background: transparent; padding: 20px 0; box-shadow: none; }
+.audit-offer li .text-base { font-size: 16px; }
+.audit-steps .grid > .bg-zinc-50 { padding: 24px; box-shadow: none; align-self: stretch; background-color: var(--faaxa-paper); }
+.audit-stories .italic { font-size: clamp(20px,2vw,26px); line-height: 1.5; font-style: normal; letter-spacing: -.025em; }
+.audit-availability .text-xs { font-size: 13px; }
+.pilot-deal > div { max-width: 920px; }
+.pilot-deal, .pilot-apply { --muted: #c1c4cb; }
+.pilot-deal .text-5xl, .pilot-includes p.text-5xl { font-size: clamp(36px,5.4vw,70px); line-height: 1.05; }
+.pilot-deal .text-6xl { font-size: clamp(48px,6.6vw,82px); line-height: 1; }
+.pilot-deal p.text-3xl, .pilot-includes p.text-3xl { font-size: clamp(25px,3vw,34px); line-height: 1.12; }
+.pilot-deal p.text-2xl { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; }
+.pilot-deal .promise-mark p { font-size: 9px; line-height: 1.25; }
+.pilot-deal p.text-xl, .pilot-includes p.text-xl { font-size: 22px; line-height: 1.3; }
+.pilot-deal .rounded-3xl, .pilot-includes .rounded-3xl { border-radius: 14px; }
+.pilot-fit .grid > div, .pilot-includes .grid > .group {
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+}
+.pilot-fit .grid, .pilot-includes .grid-cols-1 { column-gap: 48px; }
+.pilot-includes { border-top: 1px solid var(--line); }
+.pilot-apply > .max-w-xl { max-width: 720px; }
+.pilot-apply h3 { font-size: clamp(28px,3.8vw,42px); }
+section.decision[class*="pro-"] { margin-bottom: 0; padding-block: clamp(36px,5.5vw,68px); }
+.pro-problem { max-width: 1152px; text-align: left; }
+.pro-problem h2 span { color: var(--faaxa-gold); }
+.pro-problem p { font-size: 19px; }
+.pro-problem h2 { font-size: clamp(32px,3.55vw,48px); }
+.pro-channel { padding: clamp(24px,4vw,46px); border-radius: 16px; }
+.pro-channel p { font-size: 18px; }
+.pro-quote { max-width: 980px; }
+.pro-quote-body { padding: clamp(26px,5vw,60px); border-radius: 16px; text-align: center; }
+.pro-quote-body > .text-2xl { font-size: clamp(24px,3.2vw,42px); line-height: 1.25; }
+.pro-quote-body .mt-12 { border-width: 1px; border-radius: 10px; }
+.pro-quote-body .mt-12 .text-2xl { font-size: 23px; }
+.pro-steps { max-width: 1152px; }
+.pro-steps .grid > div { border-top: 1px solid var(--line); padding-top: 32px; text-align: left; }
+.pro-audit a { border-radius: 12px; box-shadow: none; padding: 20px 32px; font-size: 18px; }
+.pro-faq { max-width: 880px; }
+.pro-faq button[aria-expanded] > span:first-child { text-transform: none; letter-spacing: normal; }
+.pro-faq button + div { font-size: 16px; }
+.pro-footer p, .audit-footer p { font-size: 13px; }
+.pro-footer .text-white\/40, .pro-quote .text-white\/40, .pro-steps .text-white\/40, .pro-phone p { color: #bdc9df; }
+
+@media (min-width: 960px) {
+  .company-origin, .decision-faq > div > div:first-child, .company-process > div > div:first-child {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
+  .company-process > div, .decision-faq > div, .plans-intro > div,
+  .company-values > div.relative, .pro-problem {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(36px,6vw,94px);
+    align-items: start;
+  }
+  .company-values .grid { grid-template-columns: 1fr; }
+  .company-principle:has(svg) { display: grid; grid-template-columns: 48px 1fr; }
+  .company-principle:has(svg) p { grid-column: 2; }
+  .company-principle:has(svg) > div { margin: 0; }
+  .company-advantage .text-center { max-width: 850px; }
+  .company-advantage .grid, .contact-benefits .grid { grid-template-columns: 1fr 1fr; }
+  .contact-strip .grid > div + div { border-left: 1px solid var(--line); padding-left: 24px; }
+  .strategy .grid.lg\:grid-cols-2 { align-items: start; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .plan-options { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .plans-offers .plan-options > div { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; }
+  .audit-offer > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 66px;
+    text-align: left;
+    justify-items: start;
+    align-content: start;
+  }
+  .audit-offer ul { grid-area: 1 / 2 / span 4; margin: 0; }
+  .audit-offer button { align-self: start; }
+  .pro-quote-body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 42px; text-align: left; }
+  .pro-quote-body > .mt-12 { grid-area: 1 / 2 / span 6; margin: 0; align-self: center; text-align: center; }
+  .pro-quote-body > :is(p, .h-px) { margin-inline: 0; }
+}
+@media (max-width: 959px) {
+  .plan-options { max-width: 630px; margin-inline: auto; }
+  .contact-strip .grid { grid-template-columns: 1fr; gap: 16px; }
+  .contact-strip .grid > div { align-items: center; }
+  .contact-strip .grid > div + div { border-top: 1px solid var(--line); padding-top: 16px; }
+  .company-process .text-center, .decision-faq > div > div:first-child { margin-bottom: 30px; }
+  .audit-trust .max-w-5xl > div { flex-wrap: wrap; }
+  .audit-steps .grid { grid-template-columns: 1fr; }
+  .audit-steps .grid > .hidden { display: none; }
+}
+@media (max-width: 640px) {
+  .strategy .grid.gap-20 { gap: 28px; }
+  .strategy-form [role=group] { grid-template-columns: 1fr; }
+  .company-metrics .grid { gap: 24px 16px; }
+  .pilot-deal .grid-cols-3 > div { padding-inline: 4px; }
+  .pilot-deal .grid-cols-3 p.uppercase { font-size: 10px; letter-spacing: 0; }
+  .pilot-deal .grid-cols-3 { max-width: 100%; }
+  .decision button[aria-expanded] { padding-inline: 12px; }
+  .decision button[aria-expanded] > span:first-child { font-size: 16px; }
+}

@@ -7,10 +7,10 @@ import ServiceTemplate, { ServiceData } from './ServiceTemplate';
 function LeadGenerationSeo() {
   return (
     <>
-      <section className="relative z-10 bg-white py-14 sm:py-20 border-t border-zinc-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400 mb-4">
+      <section className="faaxa-section offer-reading">
+        <div className="faaxa-shell">
+          <div>
+            <p className="offer-label">
               How it works
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight leading-[1.1] mb-6">

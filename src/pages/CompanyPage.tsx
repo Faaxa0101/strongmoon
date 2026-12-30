@@ -1,3 +1,4 @@
+import '../styles/conversion.css';
 import { motion } from 'motion/react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -106,7 +107,7 @@ export default function CompanyPage() {
       </section>
 
       {/* Our Story */}
-      <section className="relative z-10 bg-white py-14 sm:py-28">
+      <section className="faaxa-body decision company-story relative z-10 bg-white py-14 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
             {/* Left: story text */}
@@ -122,12 +123,8 @@ export default function CompanyPage() {
             </div>
 
             {/* Right: origin card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-2 bg-zinc-950 rounded-3xl p-8 sm:p-10 flex flex-col gap-8"
+            <div
+              className="company-origin lg:col-span-2"
             >
               <p className="text-base font-bold text-white leading-snug">
                 "The best contractor in any city is rarely the most visible one online. We fix that."
@@ -150,13 +147,13 @@ export default function CompanyPage() {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Why European = Advantage */}
-      <section className="relative z-10 bg-zinc-950 text-white py-20 sm:py-28 overflow-hidden">
+      <section className="faaxa-body decision company-advantage decision-dark relative z-10 bg-zinc-950 text-white py-20 sm:py-28 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 right-1/4 w-[500px] h-[400px] bg-primary-500/8 rounded-full blur-[120px]" />
         </div>
@@ -173,19 +170,19 @@ export default function CompanyPage() {
               { num: '03', title: 'Eastern Europe builds the internet', desc: 'The technical talent powering Stripe, Cloudflare, Wix, and many of the world\'s largest SaaS companies is largely Eastern European. We come from that tradition: rigorous, data-driven, and obsessed with measurable outcomes.' },
               { num: '04', title: 'We have to earn every client', desc: 'We cannot rely on a local reputation or warm referrals in the US market. Every client we win is earned purely on results. That pressure makes us better than agencies who coast on brand name.' },
             ].map((item, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="p-6 rounded-2xl" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
+              <div key={i}
+                className="company-principle">
                 <span className="text-xs font-bold text-primary-500 font-mono block mb-4">{item.num}</span>
                 <h3 className="text-base font-bold text-white mb-3">{item.title}</h3>
                 <p className="text-sm text-zinc-400 leading-relaxed">{item.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Mission */}
-      <section className="relative z-10 bg-zinc-50 py-14 sm:py-32">
+      <section className="faaxa-body decision company-mission decision-paper relative z-10 bg-zinc-50 py-14 sm:py-32">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-500 mb-5">Our mission</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.1] mb-8">Every contractor deserves to be found by the customers who need them.</h2>
@@ -196,7 +193,7 @@ export default function CompanyPage() {
       </section>
 
       {/* By the Numbers */}
-      <section className="relative z-10 bg-white py-14 sm:py-32">
+      <section className="faaxa-body decision company-metrics relative z-10 bg-white py-14 sm:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-5">By the numbers</p>
@@ -204,19 +201,19 @@ export default function CompanyPage() {
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {stats.map((s, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="ring-1 ring-black/[0.06] rounded-2xl p-6 sm:p-8 text-center">
+              <div key={i}
+                className="company-metric">
                 <p className="text-4xl sm:text-5xl font-black text-zinc-950 tracking-tight mb-2">{s.value}</p>
                 <p className="text-sm font-bold text-zinc-800 mb-1">{s.label}</p>
                 <p className="text-xs text-zinc-400">{s.sub}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Values */}
-      <section className="relative z-10 bg-zinc-950 py-14 sm:py-32 overflow-hidden">
+      <section className="faaxa-body decision company-values decision-dark relative z-10 bg-zinc-950 py-14 sm:py-32 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/4 w-[500px] h-[400px] bg-blue-600/10 rounded-full blur-[120px]" />
         </div>
@@ -227,21 +224,21 @@ export default function CompanyPage() {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {values.map((v, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.07 }}
-                className="p-6 sm:p-8 rounded-2xl group" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
+              <div key={i}
+                className="company-principle">
                 <div className="w-11 h-11 rounded-xl bg-white/6 border border-white/8 flex items-center justify-center mb-5">
                   <v.icon className="w-5 h-5 text-white/40" />
                 </div>
                 <h3 className="text-base font-bold text-white mb-2">{v.title}</h3>
                 <p className="text-sm text-white/50 leading-relaxed">{v.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* How We Work */}
-      <section className="relative z-10 bg-white py-14 sm:py-32">
+      <section className="faaxa-body decision company-process relative z-10 bg-white py-14 sm:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-5">How we work</p>
@@ -250,19 +247,19 @@ export default function CompanyPage() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {steps.map((s, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.07 }}
-                className="ring-1 ring-black/[0.06] rounded-2xl p-6 hover:ring-primary-400/30 transition-all">
+              <div key={i}
+                className="company-step">
                 <span className="text-xs font-bold text-primary-500 font-mono block mb-3">{s.num}</span>
                 <h3 className="text-base font-bold text-zinc-950 mb-2">{s.title}</h3>
                 <p className="text-sm text-zinc-500 leading-relaxed">{s.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Commitment */}
-      <section className="relative z-10 bg-zinc-50 py-14 sm:py-32">
+      <section className="faaxa-body decision company-commitment decision-paper relative z-10 bg-zinc-50 py-14 sm:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <div>
@@ -276,11 +273,11 @@ export default function CompanyPage() {
             </div>
             <div className="space-y-4">
               {['You own your website and all content', 'You own your ad accounts and data', 'Live dashboard access from day one', 'Annual partnership', '90-day results guarantee', 'Dedicated account strategist', 'Monthly strategy calls', 'Proactive algorithm and platform updates'].map((item, i) => (
-                <motion.div key={i} initial={{ opacity: 0, x: 12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.05 }}
+                <div key={i}
                   className="flex items-center gap-3 bg-white p-4 rounded-xl ring-1 ring-black/[0.04]">
                   <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0" />
                   <span className="text-sm font-medium text-zinc-800">{item}</span>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -288,7 +285,7 @@ export default function CompanyPage() {
       </section>
 
       {/* FAQ */}
-      <section className="relative z-10 bg-white py-14 sm:py-32">
+      <section className="faaxa-body decision decision-faq relative z-10 bg-white py-14 sm:py-32">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-5">FAQ</p>
@@ -296,17 +293,17 @@ export default function CompanyPage() {
           </div>
           <div className="divide-y divide-zinc-100">
             {faqs.map((faq, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.06 }} className="py-5 sm:py-8">
+              <div key={i} className="py-5 sm:py-8">
                 <h3 className="text-lg font-bold text-zinc-950 mb-3">{faq.q}</h3>
                 <p className="text-base text-zinc-500 leading-relaxed">{faq.a}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Internal Links + CTA */}
-      <section className="relative z-10 bg-zinc-50 py-14 sm:py-32">
+      <section className="faaxa-body decision company-next decision-paper relative z-10 bg-zinc-50 py-14 sm:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight mb-4">Ready to work with us?</h2>

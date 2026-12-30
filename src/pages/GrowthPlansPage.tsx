@@ -1,3 +1,4 @@
+import '../styles/conversion.css';
 import { motion, AnimatePresence } from 'motion/react';
 import { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -196,7 +197,7 @@ function TestimonialsCarousel() {
   const visible = testimonials.slice(idx, idx + 3);
 
   return (
-    <section className="relative z-10 bg-zinc-950 py-20 sm:py-28 overflow-hidden">
+    <section className="faaxa-body decision reviews decision-dark relative z-10 bg-zinc-950 py-20 sm:py-28 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-blue-600/8 rounded-full blur-[120px]" />
         <div className="absolute bottom-0 right-1/4 w-[500px] h-[300px] bg-primary-500/6 rounded-full blur-[100px]" />
@@ -212,13 +213,13 @@ function TestimonialsCarousel() {
           </div>
           <div className="flex items-center gap-3">
             <button
-              onClick={prev}
+              onClick={prev} aria-label="Previous testimonial"
               className="w-10 h-10 rounded-xl border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:border-white/40 transition-all"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
-              onClick={next}
+              onClick={next} aria-label="Next testimonial"
               className="w-10 h-10 rounded-xl border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:border-white/40 transition-all"
             >
               <ChevronRight className="w-4 h-4" />
@@ -265,7 +266,7 @@ function TestimonialsCarousel() {
           {testimonials.map((_, i) => (
             <button
               key={i}
-              onClick={() => setIdx(i)}
+              onClick={() => setIdx(i)} aria-label={`Show testimonial ${i + 1}`} aria-pressed={i === idx}
               className={`p-2 rounded-full transition-all ${i === idx ? 'w-6 h-3 bg-primary-500' : 'w-3 h-3 bg-white/20 hover:bg-white/40'}`}
             />
           ))}
@@ -277,7 +278,7 @@ function TestimonialsCarousel() {
 
 function PlansSection() {
   return (
-    <section className="relative z-10 bg-zinc-50 py-20 sm:py-28">
+    <section className="faaxa-body decision growth-offers decision-paper relative z-10 bg-zinc-50 py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Scarcity — above the fold */}
         <div className="flex items-center justify-center mb-8">
@@ -299,14 +300,10 @@ function PlansSection() {
         </div>
 
         {/* Plan cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch mb-12 mt-4">
+        <div className="plan-options mb-12 mt-4">
           {plans.map((plan, i) => (
-            <motion.div
+            <div
               key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: i * 0.1 }}
               className={`relative flex flex-col rounded-3xl p-6 sm:p-8 ${
                 plan.highlight
                   ? 'bg-white ring-2 ring-primary-500 shadow-2xl shadow-primary-500/10'
@@ -371,7 +368,7 @@ function PlansSection() {
               <p className="text-center text-[11px] text-zinc-400 mt-2.5 leading-snug">
                 90-day results guarantee. If you don't see measurable lead growth, we keep working for free.
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -405,9 +402,9 @@ function PlansSection() {
         </div>
 
         {/* Comparison table */}
-        <div className="max-w-5xl mx-auto overflow-x-auto px-0 sm:px-0">
+        <div className="compare-scroll" role="region" aria-label="Plan comparison" tabIndex={0}>
           <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-zinc-400 mb-8">Plan Comparison</p>
-          <div className="min-w-[560px] rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/[0.08]">
+          <div className="compare-rows">
             {/* Table header */}
             <div className="grid grid-cols-4">
               <div className="bg-zinc-900 px-6 py-5 flex items-center justify-center text-center">
@@ -458,7 +455,7 @@ function PlansSection() {
 
 function IndividualServices() {
   return (
-    <section className="relative z-10 bg-white py-20 sm:py-24">
+    <section className="faaxa-body decision growth-services relative z-10 bg-white py-20 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-4">A La Carte</p>
@@ -467,13 +464,9 @@ function IndividualServices() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {individualServices.map((s, i) => (
-            <motion.div
+            <div
               key={i}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="group bg-zinc-50 hover:bg-zinc-100 rounded-2xl p-6 ring-1 ring-black/[0.05] hover:ring-primary-400/30 transition-all duration-300"
+              className="growth-service group"
             >
               <span className="inline-block text-[9px] font-black uppercase tracking-[0.15em] px-2.5 py-1 rounded-lg bg-primary-500/15 text-primary-700 mb-4">{s.tag}</span>
               <h3 className="text-base font-bold text-zinc-950 mb-2 leading-snug">{s.name}</h3>
@@ -484,7 +477,7 @@ function IndividualServices() {
               >
                 Learn more <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -512,7 +505,7 @@ function CaseStudiesCarousel() {
   };
 
   return (
-    <section className="relative z-10 bg-zinc-50 py-20 sm:py-28 overflow-hidden">
+    <section className="faaxa-body decision projects decision-paper relative z-10 bg-zinc-50 py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
           <div>
@@ -521,10 +514,10 @@ function CaseStudiesCarousel() {
             <p className="text-base text-zinc-500 mt-2">Real contractors, real websites, real results.</p>
           </div>
           <div className="flex items-center gap-3">
-            <button onClick={() => scroll('left')} className="w-10 h-10 rounded-xl border border-zinc-200 flex items-center justify-center text-zinc-500 hover:text-zinc-900 hover:border-zinc-400 transition-all">
+            <button aria-label="Previous project" onClick={() => scroll('left')} className="w-10 h-10 rounded-xl border border-zinc-200 flex items-center justify-center text-zinc-500 hover:text-zinc-900 hover:border-zinc-400 transition-all">
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <button onClick={() => scroll('right')} className="w-10 h-10 rounded-xl border border-zinc-200 flex items-center justify-center text-zinc-500 hover:text-zinc-900 hover:border-zinc-400 transition-all">
+            <button aria-label="Next project" onClick={() => scroll('right')} className="w-10 h-10 rounded-xl border border-zinc-200 flex items-center justify-center text-zinc-500 hover:text-zinc-900 hover:border-zinc-400 transition-all">
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -536,12 +529,8 @@ function CaseStudiesCarousel() {
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {caseStudies.map((cs, i) => (
-            <motion.div
+            <div
               key={i}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.06 }}
               className="flex-shrink-0 w-72 sm:w-80 snap-start bg-white rounded-2xl ring-1 ring-black/[0.06] p-6 hover:ring-primary-400/30 transition-all duration-300"
             >
               {/* Logo placeholder */}
@@ -557,7 +546,7 @@ function CaseStudiesCarousel() {
                 </div>
               </div>
               <p className="text-sm font-semibold text-zinc-500">{cs.company}</p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
@@ -567,7 +556,7 @@ function CaseStudiesCarousel() {
 
 function AwardsBar() {
   return (
-    <section className="relative z-10 bg-white py-14 border-y border-zinc-100">
+    <section className="faaxa-body decision awards relative z-10 bg-white py-14 border-y border-zinc-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-4 sm:px-6 lg:px-8">
         <p className="text-center text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-8">Platform Certifications</p>
         <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
@@ -587,7 +576,7 @@ function FAQSection() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section className="relative z-10 bg-zinc-50 py-20 sm:py-28">
+    <section className="faaxa-body decision decision-faq decision-paper relative z-10 bg-zinc-50 py-20 sm:py-28">
       <div className="max-w-3xl mx-auto px-4 sm:px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
           <p className="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-4">FAQ</p>
@@ -595,16 +584,12 @@ function FAQSection() {
         </div>
         <div className="space-y-3">
           {faqs.map((faq, i) => (
-            <motion.div
+            <div
               key={i}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: i * 0.06 }}
               className="bg-white rounded-2xl ring-1 ring-black/[0.06] overflow-hidden"
             >
               <button
-                onClick={() => setOpen(open === i ? null : i)}
+                onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}
                 className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
               >
                 <span className="text-sm font-bold text-zinc-950">{faq.q}</span>
@@ -623,7 +608,7 @@ function FAQSection() {
                   </motion.div>
                 )}
               </AnimatePresence>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
@@ -696,7 +681,7 @@ function ContactFormSection() {
   };
 
   return (
-    <section className="relative z-10 bg-white py-20 sm:py-28">
+    <section className="faaxa-body decision strategy relative z-10 bg-white py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left: image */}
@@ -716,7 +701,7 @@ function ContactFormSection() {
           </div>
 
           {/* Right: form */}
-          <div className="ring-1 ring-black/[0.06] rounded-[2rem] p-2">
+          <div className="strategy-form">
             <div className="rounded-[calc(2rem-0.5rem)] bg-white p-8">
               {submitted ? (
                 <div id="contact-success" className="flex flex-col items-center justify-center py-12 text-center gap-6">
@@ -744,9 +729,10 @@ function ContactFormSection() {
               ) : (
                 <form className="space-y-5" onSubmit={handleSubmit}>
                   <div>
-                    <label className="text-sm font-bold text-zinc-700 block mb-1.5">Full name</label>
+                    <label htmlFor="growthplans-name" className="text-sm font-bold text-zinc-700 block mb-1.5">Full name</label>
                     <input
                       required
+                      id="growthplans-name" autoComplete="name"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 transition-all"
@@ -755,10 +741,11 @@ function ContactFormSection() {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-sm font-bold text-zinc-700 block mb-1.5">Email address</label>
+                      <label htmlFor="growthplans-email" className="text-sm font-bold text-zinc-700 block mb-1.5">Email address</label>
                       <input
                         required
                         type="email"
+                        id="growthplans-email" autoComplete="email"
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 transition-all"
@@ -766,10 +753,11 @@ function ContactFormSection() {
                       />
                     </div>
                     <div>
-                      <label className="text-sm font-bold text-zinc-700 block mb-1.5">Phone number</label>
+                      <label htmlFor="growthplans-phone" className="text-sm font-bold text-zinc-700 block mb-1.5">Phone number</label>
                       <input
                         required
                         type="tel"
+                        id="growthplans-phone" autoComplete="tel"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 transition-all"
@@ -778,9 +766,10 @@ function ContactFormSection() {
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm font-bold text-zinc-700 block mb-1.5">Company name</label>
+                    <label htmlFor="growthplans-company" className="text-sm font-bold text-zinc-700 block mb-1.5">Company name</label>
                     <input
                       required
+                      id="growthplans-company" autoComplete="organization"
                       value={form.company}
                       onChange={(e) => setForm({ ...form, company: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 transition-all"
@@ -788,9 +777,10 @@ function ContactFormSection() {
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-bold text-zinc-700 block mb-1.5">Your trade</label>
+                    <label htmlFor="growthplans-trade" className="text-sm font-bold text-zinc-700 block mb-1.5">Your trade</label>
                     <select
                       required
+                      id="growthplans-trade"
                       value={form.trade}
                       onChange={(e) => setForm({ ...form, trade: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 transition-all"
@@ -802,8 +792,8 @@ function ContactFormSection() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-sm font-bold text-zinc-700 block mb-3">Services you are interested in</label>
-                    <div className="grid grid-cols-2 gap-2">
+                    <span id="service-interest" className="text-sm font-bold text-zinc-700 block mb-3">Services you are interested in</span>
+                    <div role="group" aria-labelledby="service-interest" className="grid grid-cols-2 gap-2">
                       {growthServiceOptions.map((service) => (
                         <label
                           key={service}
@@ -836,9 +826,10 @@ function ContactFormSection() {
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm font-bold text-zinc-700 block mb-1.5">Monthly marketing budget</label>
+                    <label htmlFor="growthplans-budget" className="text-sm font-bold text-zinc-700 block mb-1.5">Monthly marketing budget</label>
                     <select
                       required
+                      id="growthplans-budget"
                       value={form.budget}
                       onChange={(e) => setForm({ ...form, budget: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 transition-all"
@@ -850,8 +841,9 @@ function ContactFormSection() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-sm font-bold text-zinc-700 block mb-1.5">Tell us about your goals</label>
+                    <label htmlFor="growthplans-message" className="text-sm font-bold text-zinc-700 block mb-1.5">Tell us about your goals</label>
                     <textarea
+                      id="growthplans-message"
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                       rows={4}
@@ -977,7 +969,7 @@ export default function GrowthPlansPage() {
       </section>
 
       {/* ── Pinned Testimonials ── */}
-      <section className="relative z-10 bg-white py-14 sm:py-20 border-b border-zinc-100">
+      <section className="faaxa-body decision growth-stories relative z-10 bg-white py-14 sm:py-20 border-b border-zinc-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-center text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-8">What contractors say</p>
           <div className="grid md:grid-cols-2 gap-6">
@@ -999,12 +991,8 @@ export default function GrowthPlansPage() {
                 location: 'Houston, TX',
               },
             ].map((t, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.1 }}
                 className="bg-zinc-950 rounded-2xl p-8 flex flex-col gap-4"
               >
                 <div className="flex gap-0.5">
@@ -1026,7 +1014,7 @@ export default function GrowthPlansPage() {
                     <p className="text-xs text-zinc-500">{t.company} · {t.location}</p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -1056,17 +1044,13 @@ export default function GrowthPlansPage() {
       <ContactFormSection />
 
       {/* ── Footer CTA Banner ── */}
-      <section className="relative z-10 bg-zinc-950 py-20 sm:py-24 overflow-hidden">
+      <section className="faaxa-body decision decision-close decision-dark relative z-10 bg-zinc-950 py-20 sm:py-24 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/3 w-[600px] h-[400px] bg-primary-500/8 rounded-full blur-[120px]" />
           <div className="absolute bottom-0 right-1/3 w-[400px] h-[300px] bg-blue-600/8 rounded-full blur-[100px]" />
         </div>
         <div className="relative max-w-4xl mx-auto px-4 sm:px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <div
           >
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-500 mb-6">Take the First Step</p>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.06] mb-5">
@@ -1088,7 +1072,7 @@ export default function GrowthPlansPage() {
                 <ArrowRight className="w-4 h-4" />
               </span>
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
     </>

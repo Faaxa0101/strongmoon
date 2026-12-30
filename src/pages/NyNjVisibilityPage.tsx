@@ -1,3 +1,4 @@
+import '../styles/conversion.css';
 import { Fragment, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'motion/react';
@@ -72,7 +73,7 @@ function FAQItem({ q, a, isOpen, onClick }: { q: string; a: string; isOpen: bool
   return (
     <div className="bg-white rounded-2xl ring-1 ring-black/[0.06] overflow-hidden">
       <button
-        onClick={onClick}
+        onClick={onClick} aria-expanded={isOpen}
         className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left group"
       >
         <span className="text-sm sm:text-base font-bold text-zinc-950">{q}</span>
@@ -234,7 +235,7 @@ export default function NyNjVisibilityPage() {
         </section>
 
         {/* ─── SECTION 2: TRUST BAR ─── */}
-        <section className="bg-white border-b border-zinc-100 py-10">
+        <section className="faaxa-body decision audit-trust bg-white border-b border-zinc-100 py-10">
           <div className="max-w-5xl mx-auto px-5 sm:px-8">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10 text-center sm:text-left">
               <div className="flex items-center gap-3">
@@ -273,7 +274,7 @@ export default function NyNjVisibilityPage() {
         </section>
 
         {/* ─── SECTION 3: PROBLEM BLOCK ─── */}
-        <section className="bg-zinc-50 py-20 sm:py-28">
+        <section className="faaxa-body decision audit-problem decision-paper bg-zinc-50 py-20 sm:py-28">
           <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-600 mb-4">If this sounds familiar</p>
             <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 leading-tight mb-6">
@@ -301,25 +302,21 @@ export default function NyNjVisibilityPage() {
                   body: 'Homeowners ask ChatGPT for a contractor and it lists 3 names. If your competitor is one of them and you are not, you lose the job before the phone ever rings.',
                 },
               ].map((p, i) => (
-                <motion.div
+                <div
                   key={p.title}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
                   className="bg-white rounded-2xl ring-1 ring-black/[0.05] p-6 sm:p-8 text-left"
                 >
                   <div className="text-2xl mb-4">{p.icon}</div>
                   <h3 className="text-lg font-black text-zinc-950 mb-2 leading-tight">{p.title}</h3>
                   <p className="text-sm text-zinc-600 leading-relaxed">{p.body}</p>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
         {/* ─── SECTION 3.5: COST OF WAITING (urgency math) ─── */}
-        <section className="relative bg-zinc-950 text-white py-20 sm:py-28 overflow-hidden">
+        <section className="faaxa-body decision audit-cost decision-dark relative bg-zinc-950 text-white py-20 sm:py-28 overflow-hidden">
           <div className="absolute top-0 left-1/3 w-[600px] h-[400px] bg-red-500/10 rounded-full blur-[140px] pointer-events-none" />
           <div className="absolute bottom-0 right-0 w-[400px] h-[300px] bg-primary-500/10 rounded-full blur-[100px] pointer-events-none" />
 
@@ -357,18 +354,14 @@ export default function NyNjVisibilityPage() {
                   body: 'Google AI Overviews already answer the majority of "best [trade] near me" queries on-page. If your business is not in the answer, the searcher never sees you exist.',
                 },
               ].map((s, i) => (
-                <motion.div
+                <div
                   key={s.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
                   className="bg-white/[0.04] border border-white/10 rounded-2xl p-7 sm:p-8 text-left backdrop-blur"
                 >
                   <p className="text-4xl sm:text-5xl font-black text-primary-500 tracking-[-0.02em] leading-none mb-2">{s.big}</p>
                   <p className="text-xs font-black uppercase tracking-[0.14em] text-white/60 mb-4">{s.label}</p>
                   <p className="text-sm text-white/70 leading-relaxed">{s.body}</p>
-                </motion.div>
+                </div>
               ))}
             </div>
 
@@ -391,7 +384,7 @@ export default function NyNjVisibilityPage() {
         </section>
 
         {/* ─── SECTION 4: OFFER BLOCK ─── */}
-        <section className="bg-white py-20 sm:py-28">
+        <section className="faaxa-body decision audit-offer bg-white py-20 sm:py-28">
           <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-600 mb-4">The offer</p>
             <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 leading-tight mb-12">
@@ -400,17 +393,13 @@ export default function NyNjVisibilityPage() {
 
             <ul className="space-y-3 text-left mb-10 max-w-xl mx-auto">
               {offer.map((item, i) => (
-                <motion.li
+                <li
                   key={item}
-                  initial={{ opacity: 0, x: -8 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.06 }}
                   className="flex items-start gap-4 bg-zinc-50 ring-1 ring-black/[0.04] rounded-2xl p-5"
                 >
                   <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary-500 text-zinc-900 flex items-center justify-center text-sm font-black">✓</span>
                   <span className="text-base text-zinc-800 leading-snug font-semibold">{item}</span>
-                </motion.li>
+                </li>
               ))}
             </ul>
 
@@ -431,7 +420,7 @@ export default function NyNjVisibilityPage() {
         </section>
 
         {/* ─── SECTION 5: SCARCITY BLOCK ─── */}
-        <section className="relative bg-zinc-950 text-white py-20 sm:py-28 overflow-hidden">
+        <section className="faaxa-body decision audit-availability decision-dark relative bg-zinc-950 text-white py-20 sm:py-28 overflow-hidden">
           <div className="absolute top-0 left-1/3 w-[500px] h-[400px] bg-primary-500/10 rounded-full blur-[120px] pointer-events-none" />
 
           <div className="relative max-w-3xl mx-auto px-5 sm:px-8 text-center">
@@ -478,7 +467,7 @@ export default function NyNjVisibilityPage() {
         </section>
 
         {/* ─── SECTION 6: HOW IT WORKS ─── */}
-        <section className="bg-white py-20 sm:py-28">
+        <section className="faaxa-body decision audit-steps bg-white py-20 sm:py-28">
           <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-600 mb-4">How it works</p>
             <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 leading-tight mb-14">
@@ -488,11 +477,7 @@ export default function NyNjVisibilityPage() {
             <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-6 md:gap-4">
               {steps.map((s, i) => (
                 <Fragment key={s.n}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: i * 0.1 }}
+                  <div
                     className="bg-zinc-50 ring-1 ring-black/[0.05] rounded-2xl p-6 sm:p-8 text-center"
                   >
                     <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-500 text-zinc-900 text-xl font-black mb-4">
@@ -500,7 +485,7 @@ export default function NyNjVisibilityPage() {
                     </div>
                     <h3 className="text-lg font-black text-zinc-950 mb-2">{s.title}</h3>
                     <p className="text-sm text-zinc-600 leading-relaxed">{s.desc}</p>
-                  </motion.div>
+                  </div>
                   {i < steps.length - 1 && (
                     <div className="hidden md:flex items-center justify-center text-primary-500">
                       <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none">
@@ -515,7 +500,7 @@ export default function NyNjVisibilityPage() {
         </section>
 
         {/* ─── SECTION 7: SOCIAL PROOF ─── */}
-        <section className="bg-zinc-50 py-20 sm:py-28">
+        <section className="faaxa-body decision audit-stories decision-paper bg-zinc-50 py-20 sm:py-28">
           <div className="max-w-5xl mx-auto px-5 sm:px-8">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-600 mb-4 text-center">Social proof</p>
             <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 leading-tight text-center mb-14">
@@ -524,12 +509,8 @@ export default function NyNjVisibilityPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {testimonials.map((t, i) => (
-                <motion.div
+                <div
                   key={t.name}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
                   className="bg-white rounded-2xl ring-1 ring-black/[0.05] p-8"
                 >
                   <div className="flex items-center gap-0.5 text-primary-500 mb-5">
@@ -546,14 +527,14 @@ export default function NyNjVisibilityPage() {
                     <p className="text-sm font-black text-zinc-950">{t.name}</p>
                     <p className="text-xs text-zinc-500">{t.role}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
         {/* ─── SECTION 8: FAQ ─── */}
-        <section className="bg-white py-20 sm:py-28">
+        <section className="faaxa-body decision audit-faq bg-white py-20 sm:py-28">
           <div className="max-w-3xl mx-auto px-5 sm:px-8">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-primary-600 mb-4 text-center">FAQ</p>
             <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 leading-tight text-center mb-14">
@@ -575,7 +556,7 @@ export default function NyNjVisibilityPage() {
         </section>
 
         {/* ─── SECTION 9: FINAL CTA ─── */}
-        <section className="relative bg-zinc-950 text-white overflow-hidden py-24 sm:py-32">
+        <section className="faaxa-body decision decision-close decision-dark relative bg-zinc-950 text-white overflow-hidden py-24 sm:py-32">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-primary-500/10 rounded-full blur-[140px] pointer-events-none" />
 
           <div className="relative max-w-3xl mx-auto px-5 sm:px-8 text-center">
@@ -598,7 +579,7 @@ export default function NyNjVisibilityPage() {
         </section>
 
         {/* ─── SECTION 10: FOOTER ─── */}
-        <footer className="bg-zinc-950 text-zinc-400 py-10 border-t border-white/5">
+        <footer className="faaxa-body decision audit-footer decision-dark bg-zinc-950 text-zinc-400 py-10 border-t border-white/5">
           <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-5">
             <div className="flex items-center gap-2">
               <span className="text-xl font-black tracking-tight text-white">FAAXA</span>
