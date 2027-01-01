@@ -1,8 +1,3 @@
-import { LinkedinLogoIcon } from '@phosphor-icons/react/dist/csr/LinkedinLogo';
-import { FacebookLogoIcon } from '@phosphor-icons/react/dist/csr/FacebookLogo';
-import { XLogoIcon } from '@phosphor-icons/react/dist/csr/XLogo';
-import { InstagramLogoIcon } from '@phosphor-icons/react/dist/csr/InstagramLogo';
-import { ThreadsLogoIcon } from '@phosphor-icons/react/dist/csr/ThreadsLogo';
 import { Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { hl } from '../utils/highlightSEO';
@@ -16,18 +11,18 @@ export default function Footer() {
         <div className="footer-groups">
           <div className="footer-brand">
             <Link to="/">
-              <img src={logoLight} alt="FAAXA Logo" width="142" height="55" />
+              <img src={logoLight} alt="FAAXA Logo" />
             </Link>
             <p>The only full-service growth system built exclusively for contractors and home service businesses.</p>
             <div className="footer-social">
               {([
-                [LinkedinLogoIcon, 'LinkedIn', 'https://www.linkedin.com/company/faaxa'],
-                [FacebookLogoIcon, 'Facebook', 'https://www.facebook.com/profile.php?id=61588101222685'],
-                [XLogoIcon, 'X / Twitter', 'https://x.com/faaxa_digital'],
-                [InstagramLogoIcon, 'Instagram', 'https://www.instagram.com/faaxa_digital'],
-                [ThreadsLogoIcon, 'Threads', 'https://www.threads.com/@faaxa_digital'],
-              ] as const).map(([Icon, name, href]) => (
-                <a key={name} href={href} aria-label={name} target="_blank" rel="noopener noreferrer"><Icon size={20} aria-hidden="true" /></a>
+                ['in', 'LinkedIn', 'https://www.linkedin.com/company/faaxa'],
+                ['f', 'Facebook', 'https://www.facebook.com/profile.php?id=61588101222685'],
+                ['X', 'X / Twitter', 'https://x.com/faaxa_digital'],
+                ['ig', 'Instagram', 'https://www.instagram.com/faaxa_digital'],
+                ['th', 'Threads', 'https://www.threads.com/@faaxa_digital'],
+              ] as const).map(([label, name, href]) => (
+                <a key={name} href={href} aria-label={name} target="_blank" rel="noopener noreferrer">{label}</a>
               ))}
             </div>
           </div>

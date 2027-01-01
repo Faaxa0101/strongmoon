@@ -11,7 +11,7 @@ export default function Enemy() {
     <section className="faaxa-section faaxa-shell difference">
       <div>
         <p className="home-kicker">Why this is different</p>
-        <h2>You hired an agency that promised leads. <span>All they delivered was excuses.</span></h2>
+        <h2>You hired an agency that promised leads.<br /><span>All they delivered was excuses.</span></h2>
         <dl>
           {pitfalls.map(({ tag, body }) => (
             <div key={tag}>

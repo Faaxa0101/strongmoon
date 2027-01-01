@@ -1,3 +1,5 @@
+/* Reserve the logo’s SVG view box before either color variant loads. */
+.site-nav img { aspect-ratio: 44 / 17; }
 .site-nav :focus-visible {
   outline: 2px solid #3475ce;
   outline-offset: 3px;

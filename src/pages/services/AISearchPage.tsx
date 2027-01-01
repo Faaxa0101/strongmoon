@@ -44,7 +44,7 @@ function GeoStepsSection() {
             Most contractors are invisible to AI search right now. We fix that with a four-step system built specifically for home service businesses.
           </p>
           <Link to="/contact#contact-form" className="offer-button">
-            Get My AI Audit <ArrowRight size={19} />
+            Get My AI Audit<ArrowRight size={19} />
           </Link>
         </header>
         <ol>

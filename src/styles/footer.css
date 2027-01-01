@@ -15,6 +15,7 @@
   grid-template-columns: 1.65fr 1fr 1.2fr .85fr auto;
   padding-bottom: 48px;
 }
+.footer-brand img { width: 142px; height: 55px; }
 .footer-brand p { margin: 18px 0 22px; max-width: 32ch; }
 .site-footer :is(p, li) { font-size: inherit; font-weight: inherit; }
 .site-footer h4 {
@@ -33,12 +34,16 @@
 .footer-social a {
   display: grid;
   place-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  color: var(--faaxa-ink);
   width: 40px;
   height: 40px;
   border-radius: 50%;
   border: 1px solid var(--faaxa-rule);
 }
-.site-footer .footer-social a:hover { background: var(--faaxa-gold); color: var(--faaxa-ink); }
+.site-footer .footer-social a:hover { background: var(--faaxa-gold); text-decoration: none; }
 .footer-trust { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; }
 .footer-fineprint {
   display: flex;

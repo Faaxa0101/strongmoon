@@ -77,7 +77,9 @@ function QuestionRow({ question, index, numbered }: {
     <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
       {numbered && <span>{String(index + 1).padStart(2, '0')}</span>}
       {question.q}
-      <Icon size={20} aria-hidden="true" />
+      {numbered
+        ? <span className="offer-toggle" aria-hidden="true">{open ? '−' : '+'}</span>
+        : <Icon size={20} aria-hidden="true" />}
     </button>
   );
   return (

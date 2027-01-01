@@ -175,7 +175,9 @@
 .offer-quotes figure { display: flex; flex-direction: column; }
 .offer-quotes figure span { letter-spacing: 2px; font-size: 14px; }
 .offer-quotes blockquote { margin: 18px 0 32px; font-size: 18px; line-height: 1.62; letter-spacing: -.02em; }
+.offer-quotes blockquote span { display: block; font-size: 44px; line-height: .65; color: #94701b; }
 .offer-quotes figcaption { margin-top: auto; font-size: 14px; color: var(--muted); }
+.offer-quotes figcaption span { display: block; margin-top: 8px; color: var(--faaxa-ink); }
 .offer-quotes strong { display: block; font-size: 16px; color: var(--faaxa-ink); }
 
 /* FAQs and related links. */
@@ -197,18 +199,17 @@
   letter-spacing: -.02em;
   font-weight: 650;
 }
-.offer-answers svg {
+.offer-answers :is(svg, .offer-toggle) {
   margin-left: auto;
   flex: none;
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  padding: 6px;
+  padding: 4px;
   background: var(--faaxa-paper);
 }
-.offer-answers [aria-expanded=true] svg { background: var(--faaxa-gold); }
-.offer-answers button:hover svg { background: var(--faaxa-gold); }
-.offer-answers button svg { padding: 4px; }
+.offer-answers button:is([aria-expanded=true], :hover) :is(svg, .offer-toggle) { background: var(--faaxa-gold); }
+.offer-toggle { display: grid; place-items: center; font-size: 19px; line-height: 1; }
 .offer-answers > div:has(button) p { margin: -4px 0 26px; }
 .offer-links { border-top: 1px solid var(--faaxa-rule); }
 .offer-links h2 { margin-bottom: var(--step); }

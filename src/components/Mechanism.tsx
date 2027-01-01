@@ -45,7 +45,7 @@ export default function Mechanism() {
         </ol>
         <div className="audit">
           <Link to="/contact#contact-form" className="home-button">
-            Get my free market audit <ArrowRight size={19} />
+            Get my free market audit<ArrowRight size={19} />
           </Link>
           <p>Free. Yours to keep. No pitch deck.</p>
         </div>

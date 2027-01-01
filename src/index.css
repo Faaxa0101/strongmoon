@@ -2,6 +2,39 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Match Montserrat’s line metrics while the web font loads. The ascent and
+   descent overrides compensate for each fallback weight's width adjustment. */
+@font-face {
+  font-family: "Montserrat Fallback";
+  font-weight: 100 549;
+  src: local('Arial'), local('Roboto'), local('Liberation Sans');
+  size-adjust: 113%;
+  ascent-override: 85.66%;
+  descent-override: 22.21%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat Fallback";
+  font-weight: 550 749;
+  src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold');
+  size-adjust: 109%;
+  ascent-override: 88.81%;
+  descent-override: 23.03%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat Fallback";
+  font-weight: 750 900;
+  src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold');
+  size-adjust: 111.5%;
+  ascent-override: 86.82%;
+  descent-override: 22.51%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
+
 html, body { overflow-x: hidden; -webkit-overflow-scrolling: touch; }
 html { scroll-behavior: smooth; font-size: 78%; }
 body { font-weight: 700; }
@@ -20,8 +53,8 @@ strong, b { font-weight: 800; }
 h1, h2, h3, h4 { text-wrap: balance; }
 
 @theme {
-  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Montserrat", "Montserrat Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", "Montserrat Fallback", ui-sans-serif, system-ui, sans-serif;
   --color-primary-50: #fffce8;
   --color-primary-100: #fff8c2;
   --color-primary-200: #ffef8a;

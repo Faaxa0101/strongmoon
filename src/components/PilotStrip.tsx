@@ -7,7 +7,7 @@ export default function PilotStrip() {
       <Link to="/pilot" className="faaxa-shell">
         <span className="pilot-status">Pilot full</span>
         <span><strong>All 3 pilot spots claimed.</strong> Join the waitlist for the next round.</span>
-        <span className="pilot-link">Waitlist <ArrowUpRight size={18} /></span>
+        <span className="pilot-link">Waitlist<ArrowUpRight size={18} /></span>
       </Link>
     </section>
   );
