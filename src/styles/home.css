@@ -83,20 +83,53 @@
 .process .faaxa-shell { display: grid; grid-template-columns: auto auto; align-items: end; gap: 52px 32px; }
 .process .audit { grid-area: 1 / 2; justify-self: end; text-align: center; }
 .audit p { font-size: 14px; margin-top: 12px; color: #545658; }
-.process ol { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 60px); }
-.step-marker {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 24px;
-  padding-bottom: 17px;
-  border-bottom: 1px solid #c8cac5;
-  position: relative;
+.process ol {
+  --step-gap: clamp(24px, 4vw, 60px);
+  --marker: 50px;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--step-gap);
 }
-.step-marker::after { content: ''; position: absolute; bottom: -1px; height: 3px; width: 70px; background: #f0c644; }
-.step-marker span:first-of-type { font-size: 26px; font-weight: 600; letter-spacing: -.05em; }
-.step-marker span:last-child { margin-left: auto; font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; }
-.process li p { color: #515458; margin-top: 12px; }
+/* Join the icon centres across columns, then down the list on phones. */
+.process li { position: relative; }
+.process li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--marker) / 2);
+  left: var(--marker);
+  width: calc(100% + var(--step-gap) - var(--marker));
+  height: 1px;
+  background: #d3b663;
+}
+.step-marker {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 22px 12px;
+  margin-bottom: 10px;
+}
+.step-marker svg {
+  grid-column: 1 / -1;
+  width: var(--marker);
+  height: var(--marker);
+  padding: 11px;
+  border: 1px solid #cfb25d;
+  border-radius: 50%;
+  background: white;
+}
+.step-marker span:first-of-type { font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+.step-marker span:last-child {
+  border-left: 1px solid #c7c7bf;
+  padding-left: 12px;
+  color: #63501b;
+  font-size: 12px;
+  line-height: 1.15;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.process li p { color: #515458; margin-top: 10px; text-wrap: pretty; }
 
 .trade-directory .trades-title {
   font-size: clamp(30px, 3.45vw, 46px);
@@ -129,12 +162,12 @@
 .review-score, .review-score > div { display: flex; align-items: center; }
 .review-score { flex-wrap: wrap; gap: 6px 12px; font-weight: 600; font-size: 14px; margin-bottom: 22px; }
 .review-score > div { gap: 3px; color: #bc8506; }
-.home-reviews h2 { max-width: 23ch; }
+.home-reviews h2 { max-width: 24ch; }
 .quotes {
   margin-top: clamp(28px, 4vw, 48px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(32px, 4vw, 48px) clamp(36px, 5vw, 72px);
+  gap: clamp(30px, 4vw, 48px) clamp(36px, 5vw, 72px);
 }
 @media (min-width: 768px) {
   .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -142,14 +175,32 @@
 .quotes figure {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid #c8cac5;
-  padding-top: clamp(22px, 2.5vw, 32px);
-  gap: 24px;
+  padding-left: clamp(16px, 2vw, 28px);
+  background: linear-gradient(#cca232 0 42px, #dcdcd3 42px) left top / 2px 100% no-repeat;
+  gap: 18px;
 }
-.quotes blockquote { font-size: clamp(17px, 1.36vw, 20px); line-height: 1.65; font-weight: 500; letter-spacing: -.02em; }
-.quotes figcaption { display: flex; align-items: center; gap: 14px; margin-top: auto; }
-.quotes figcaption > span { flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #fff5cf; display: grid; place-items: center; font-weight: 650; font-size: 14px; }
-.quotes figcaption p { font-size: 13px; color: #595c60; }
+.quotes blockquote {
+  font-size: clamp(16px, 1.38vw, 20px);
+  line-height: 1.56;
+  font-weight: 500;
+  letter-spacing: -.018em;
+  text-wrap: pretty;
+}
+.quotes figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; line-height: 1.4; }
+.quotes figcaption > span {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #dbdbd1;
+  background: white;
+  display: grid;
+  place-items: center;
+  font-weight: 650;
+  font-size: 13px;
+}
+.quotes strong { font-size: 15px; font-weight: 700; }
+.quotes figcaption p { margin-top: 3px; font-size: 13px; line-height: 1.5; color: #55595e; text-wrap: pretty; }
 
 .guarantee { background: white; }
 .guarantee .faaxa-shell { grid-template-columns: 1.6fr 1fr; }
@@ -204,8 +255,18 @@
   .difference, .trade-directory, .guarantee .faaxa-shell, .invitation .faaxa-shell, .process .faaxa-shell { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .difference aside { grid-template: auto / 40% 1fr; }
   .process .audit { grid-area: auto; justify-self: start; text-align: left; }
-  .process ol { grid-template-columns: minmax(0, 1fr); gap: 35px; }
-  .step-marker { margin-bottom: 16px; padding-bottom: 10px; }
+  .process ol { --step-gap: 30px; --marker: 40px; grid-template-columns: minmax(0, 1fr); }
+  .process li { padding-left: calc(var(--marker) + 16px); }
+  .process li:not(:last-child)::before {
+    top: var(--marker);
+    left: calc(var(--marker) / 2);
+    width: 1px;
+    height: calc(100% + var(--step-gap) - var(--marker));
+  }
+  .step-marker { min-height: var(--marker); margin-bottom: 4px; }
+  .step-marker svg { position: absolute; left: 0; top: 0; padding: 8px; }
+  .process li p { max-width: 57ch; line-height: 1.58; }
+  .process .home-button { width: 100%; }
   .trade-directory > div img, .guarantee-seal { display: none; }
   .trade-directory a img { display: block; width: 64px; height: 44px; object-fit: cover; border-radius: 6px; }
   .trade-directory a { padding-block: 10px; }

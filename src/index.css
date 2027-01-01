@@ -78,6 +78,9 @@ h1, h2, h3, h4 { text-wrap: balance; }
   --faaxa-space: clamp(56px, 7.6vw, 100px);
 }
 :where(.faaxa-body) {
+  --faaxa-paper: #f8f8f4;
+  --faaxa-rule: #e2e2da;
+  --faaxa-space: clamp(46px, 7vw, 92px);
   font-size: 16px;
   line-height: 1.7;
   font-weight: 500;
@@ -111,6 +114,32 @@ h1, h2, h3, h4 { text-wrap: balance; }
   margin-inline: auto;
 }
 .faaxa-section { padding-block: var(--faaxa-space); }
+
+/* Feedback on content links and controls, separate from the page heroes. */
+:where(.faaxa-body, .site-footer) :where(a, button, input, select, textarea) {
+  transition: color .16s, background-color .16s, border-color .16s, text-decoration-color .16s, box-shadow .16s;
+}
+:where(.faaxa-body, .site-footer) :where(a, button:enabled):active {
+  opacity: .8;
+}
+:where(.faaxa-body) :where(input:not([type=checkbox],[type=radio]), select, textarea):focus-visible {
+  box-shadow: 0 0 0 5px #2877df12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.faaxa-body, .site-footer) :is(.home-button, .offer-button, .footer-social a, button[type=submit], .plan-options a, .reading-call a) {
+    transition: translate .16s ease, box-shadow .16s, background-color .16s, color .16s;
+  }
+  @media (hover: hover) {
+    :where(.faaxa-body, .site-footer) :is(.home-button, .offer-button, .footer-social a, button[type=submit]:enabled, .plan-options a, .reading-call a):hover {
+      translate: 0 -2px;
+      box-shadow: 0 5px 12px #15161912;
+    }
+  }
+  :where(.faaxa-body, .site-footer) :is(.home-button, .offer-button, .footer-social a, button[type=submit]:enabled, .plan-options a, .reading-call a):active {
+    translate: 0 1px;
+    box-shadow: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

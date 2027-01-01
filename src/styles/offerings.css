@@ -1,6 +1,7 @@
 /* Shared by service and trade pages, starting after their heroes. */
 .offerings {
   --muted: #54575a;
+  --offer-ochre: #87660e;
   --gap: clamp(32px, 6vw, 88px);
   --step: clamp(28px, 4vw, 56px);
   position: relative;
@@ -60,7 +61,7 @@
 .offer-button:hover { filter: brightness(1.05); }
 
 /* Opening comparison strip and challenge. */
-.offer-stats { background: var(--faaxa-paper); border-bottom: 1px solid var(--faaxa-rule); }
+.offer-stats { background: #faf9f5; border-bottom: 1px solid var(--faaxa-rule); }
 .offer-stats > div, .offer-quotes .faaxa-shell > div {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
@@ -78,7 +79,8 @@
   line-height: 1;
   letter-spacing: -.055em;
   font-weight: 700;
-  background: linear-gradient(transparent 87%,var(--faaxa-gold) 87% 94%,transparent 94%);
+  font-variant-numeric: lining-nums tabular-nums;
+  background: linear-gradient(transparent 89%, #e1be56 89% 94%, transparent 94%);
 }
 .offer-stats strong { display: block; margin: 18px 0 4px; font-size: 18px; line-height: 1.25; }
 .offer-stats p, .offer-benefits p, .offer-more p { font-size: 15px; line-height: 1.56; }
@@ -135,50 +137,55 @@
 .offer-cases {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: var(--gap);
-  margin-top: var(--step);
+  gap: 32px var(--gap);
+  margin-top: clamp(32px, 4vw, 56px);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .offer-cases article {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--faaxa-ink);
-  padding-top: 28px;
+  padding-top: 22px;
+  background: linear-gradient(90deg, #c59c24 54px, var(--faaxa-rule) 54px) top / 100% 2px no-repeat;
 }
 .offer-cases .offer-client {
   font-size: 12px;
   color: var(--muted);
-  letter-spacing: .06em;
+  letter-spacing: .09em;
+  line-height: 1.5;
   text-transform: uppercase;
   font-weight: 650;
 }
 .offer-cases .offer-headline {
-  margin: 18px 0 36px;
+  margin: 12px 0 clamp(20px, 2.4vw, 32px);
   color: inherit;
-  font-size: clamp(24px,2.5vw,32px);
-  line-height: 1.13;
-  letter-spacing: -.035em;
+  font-size: clamp(26px, 2.65vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -.04em;
   font-weight: 700;
+  text-wrap: balance;
 }
 .offer-cases ul { margin-top: auto; }
 .offer-cases li {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  padding: 14px 0;
+  padding: 12px 0;
   border-top: 1px solid var(--faaxa-rule);
+  font-weight: 575;
+  letter-spacing: -.015em;
   line-height: 1.5;
 }
 .offer-cases li:last-child { padding-bottom: 0; }
-.offer-cases svg { flex: none; align-self: flex-start; margin-top: 3px; }
-.offer-quotes { background: var(--faaxa-paper); }
-.offer-quotes .faaxa-shell > div { padding-bottom: 0; }
+.offer-cases svg { flex: none; align-self: flex-start; margin-top: 3px; color: var(--offer-ochre); }
+.offer-quotes { background: #faf9f5; }
+.offer-quotes .faaxa-shell > div { padding-block: clamp(24px, 3vw, 44px) 0; }
 .offer-quotes figure { display: flex; flex-direction: column; }
-.offer-quotes figure span { letter-spacing: 2px; font-size: 14px; }
-.offer-quotes blockquote { margin: 18px 0 32px; font-size: 18px; line-height: 1.62; letter-spacing: -.02em; }
-.offer-quotes blockquote span { display: block; font-size: 44px; line-height: .65; color: #94701b; }
-.offer-quotes figcaption { margin-top: auto; font-size: 14px; color: var(--muted); }
-.offer-quotes figcaption span { display: block; margin-top: 8px; color: var(--faaxa-ink); }
-.offer-quotes strong { display: block; font-size: 16px; color: var(--faaxa-ink); }
+.offer-quotes figure span { letter-spacing: 2px; font-size: 14px; color: var(--offer-ochre); }
+.offer-quotes blockquote { margin: 14px 0 26px; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.58; letter-spacing: -.02em; text-wrap: pretty; }
+.offer-quotes blockquote span { display: block; font-size: 44px; line-height: .65; }
+.offer-quotes figcaption { margin-top: auto; padding-left: 14px; border-left: 2px solid #d5ae39; font-size: 14px; color: var(--muted); line-height: 1.55; }
+.offer-quotes figcaption span { display: block; margin-top: 6px; }
+.offer-quotes strong { display: block; font-size: 16px; font-weight: 700; color: var(--faaxa-ink); }
 
 /* FAQs and related links. */
 .offer-answers { border-top: 1px solid var(--faaxa-ink); }
@@ -387,35 +394,56 @@
 .offer-steps li p:first-child { text-transform: uppercase; font-weight: 650; font-size: 12px; letter-spacing: .12em; margin-bottom: 6px; }
 
 /* Long-form reading layouts. */
-.offer-guide h2 { max-width: 32ch; margin-bottom: var(--step); }
-.offer-guide > div > .offer-copy { max-width: 68ch; }
+.offer-guide h2 { max-width: 32ch; margin-bottom: 24px; }
+.offer-guide .offer-copy { max-width: 72ch; }
+.offer-guide .offer-copy p + p { margin-top: 16px; }
+.offer-guide .offer-copy p, .offer-reading p:not(.offer-label) {
+  color: #45484a;
+  line-height: 1.62;
+  letter-spacing: -.009em;
+}
 .offer-chapter {
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(0,2fr);
   gap: var(--gap);
   border-top: 1px solid var(--faaxa-rule);
-  margin-top: var(--step);
-  padding-top: var(--step);
+  margin-top: clamp(28px, 3.5vw, 46px);
+  padding-top: clamp(22px, 3vw, 38px);
 }
+.offer-chapter h3 { padding-left: 16px; border-left: 2px solid #d5ae39; }
 .offer-areas { columns: 3 160px; }
 .offer-areas li { break-inside: avoid; padding-block: 5px; }
 .offer-related { display: flex; flex-wrap: wrap; gap: 10px; }
-.offer-related li { padding: 6px 12px; background: var(--faaxa-paper); font-size: 14px; }
-.offer-reading { border-top: 1px solid var(--faaxa-rule); }
-.offer-reading--zinc { background: var(--faaxa-paper); }
+.offer-related li { padding: 6px 12px; background: var(--faaxa-paper); font-size: 14px; border-radius: 6px; }
+.offer-reading { border-top: 1px solid var(--faaxa-rule); padding-block: clamp(38px, 5vw, 72px); }
+.offer-reading--zinc { background: #faf9f5; }
 .offer-reading .faaxa-shell { max-width: 736px; }
-.offer-reading h2 { font-size: clamp(30px,3vw,42px); margin-bottom: 30px; }
-.offer-reading h3 { margin: 36px 0 16px; }
-.offer-reading :is(p:not(.offer-label),li) { font-size: 16px; line-height: 1.75; margin-bottom: 18px; }
+.offer-reading .offer-label { margin-bottom: 16px; }
+.offer-reading h2 { font-size: clamp(28px, 2.65vw, 38px); margin-bottom: 22px; text-wrap: balance; }
+.offer-reading h3 { margin: 28px 0 10px; }
+.offer-reading :is(p:not(.offer-label),li) { font-size: 16px; line-height: 1.62; margin-bottom: 15px; }
+.offer-reading .faaxa-shell > :last-child { margin-bottom: 0; }
+.offer-reading li > span:first-child { color: var(--offer-ochre); }
 .offer-copy a, .offer-reading a { color: #1d4ed8; text-underline-offset: 3px; text-decoration: underline; }
 .offer-reading table { font-size: 15px; line-height: 1.55; }
-.offer-reading tr { border-color: #c9cac9; }
+.offer-reading tr { border-color: #dedfdc; }
 .offer-reading th { border-bottom: 2px solid var(--faaxa-ink); }
-.offer-reading :is(th,td) { padding: 14px; }
+.offer-reading :is(th,td) { padding: 12px 10px; }
 .offer-reading .overflow-x-auto { margin-inline: 0; }
 
+/* Keep the trade guide topic alongside its paragraphs without wrapping the copy
+   or the keyword tables around the bottom edge of a short heading. */
+@media (min-width: 1024px) {
+  .offer-reading .faaxa-shell:has(> .offer-label) { display: flow-root; max-width: 1152px; }
+  .offer-reading .faaxa-shell > h2 { float: left; width: 34%; text-wrap: pretty; }
+  .offer-reading .faaxa-shell > h2 ~ * { margin-left: 40%; }
+  .offer-reading .faaxa-shell > h2 + :is(p, h3) { margin-top: 0; }
+}
 @media (min-width: 920px) and (min-height: 740px) {
   .offer-split > header, .offer-chapter h3 { position: sticky; top: 104px; align-self: start; }
+}
+@media (min-width: 1024px) and (min-height: 740px) {
+  .offer-reading .faaxa-shell > h2 { position: sticky; top: 104px; }
 }
 @media (max-width: 1100px) {
   .offer-trades { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -423,6 +451,7 @@
 }
 @media (max-width: 919px) {
   .offer-split, .offer-chapter { grid-template-columns: minmax(0,1fr); gap: 30px; }
+  .offer-chapter { gap: 15px; }
   .offer-split h2 { max-width: 30ch; }
   .offer-approach header { flex-direction: column; align-items: flex-start; }
   .offer-more { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -445,7 +474,7 @@
   .offer-stats span { align-self: center; grid-row: span 2; justify-self: start; font-size: clamp(20px,6vw,36px); }
   .offer-stats strong { margin: 0; font-size: 16px; }
   .offer-stats p { font-size: 14px; line-height: 1.45; }
-  .offer-approach li { grid-template-columns: 36px minmax(0,1fr); gap: 12px; padding-block: 24px; }
+  .offer-approach li { grid-template-columns: 24px minmax(0,1fr); gap: 8px 12px; padding-block: 20px; }
   .offer-approach li p { grid-column: 2; }
   .offer-quotes figure:first-child { padding-top: 0; }
   .offer-quotes figure:last-child { padding-bottom: 0; }

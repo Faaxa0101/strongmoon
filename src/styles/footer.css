@@ -1,10 +1,10 @@
 .site-footer {
   position: relative;
   z-index: 10;
-  background: white;
+  background: #fcfcf9;
   border-top: 1px solid var(--faaxa-rule);
   color: #525657;
-  padding: clamp(44px, 6vw, 82px) 0 34px;
+  padding: clamp(30px, 4vw, 58px) 0 24px;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.65;
@@ -13,10 +13,10 @@
   display: grid;
   gap: 32px;
   grid-template-columns: 1.65fr 1fr 1.2fr .85fr auto;
-  padding-bottom: 48px;
+  padding-bottom: 34px;
 }
 .footer-brand img { width: 142px; height: 55px; }
-.footer-brand p { margin: 18px 0 22px; max-width: 32ch; }
+.footer-brand p { margin: 14px 0 18px; max-width: 32ch; }
 .site-footer :is(p, li) { font-size: inherit; font-weight: inherit; }
 .site-footer h4 {
   font-size: 12px;
@@ -25,10 +25,10 @@
   text-transform: uppercase;
   letter-spacing: .12em;
   color: var(--faaxa-ink);
-  margin: 12px 0 18px;
+  margin: 10px 0 12px;
 }
 .site-footer li a { display: inline-block; padding-block: 5px; }
-.site-footer a:hover { color: var(--faaxa-ink); text-decoration: underline; text-underline-offset: 4px; }
+.site-footer a:hover { color: var(--faaxa-ink); text-decoration: underline #ba922b; text-underline-offset: 4px; }
 .site-footer .text-blue-700 { color: inherit; }
 .footer-social { display: flex; gap: 8px; }
 .footer-social a {
@@ -49,30 +49,64 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding-top: 26px;
+  padding-top: 22px;
   border-top: 1px solid var(--faaxa-rule);
   gap: 24px;
   font-size: 13px;
   color: #5c6166;
 }
 .footer-fineprint > p { max-width: 37ch; }
-.footer-fineprint a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-fineprint a { text-decoration: underline #c6c7bf; text-underline-offset: 3px; }
 .footer-fineprint > div > div { justify-content: flex-end; }
 @media (max-width: 1100px) {
   .footer-groups { grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .footer-brand { grid-column: 1 / -1; }
-  .footer-brand p { max-width: 48ch; }
-  .footer-fineprint { flex-direction: column; }
+  .footer-brand {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--faaxa-rule);
+  }
+  .footer-brand p { margin: 0; max-width: 48ch; }
+  .footer-fineprint { flex-direction: column; gap: 12px; }
+  .footer-fineprint > p { max-width: none; }
   .footer-fineprint > div { align-items: flex-start; }
   .footer-fineprint > div > div { justify-content: flex-start; }
 }
 @media (max-width: 740px) {
-  .footer-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
-  .site-footer li { font-size: 13px; overflow-wrap: anywhere; }
-  .site-footer li a { padding-block: 8px; }
-  .site-footer h4 { margin: 8px 0; }
+  .site-footer { font-size: 13px; line-height: 1.5; }
+  .footer-brand { grid-template-columns: 1fr auto; gap: 14px 8px; }
+  .footer-brand img { width: 106px; height: 41px; }
+  .footer-brand p { grid-column: 1 / -1; max-width: 52ch; }
+  .footer-social { grid-area: 1 / 2; gap: 5px; }
+  .footer-social a { width: 40px; height: 40px; font-size: 14px; }
+  /* Let each column continue below its own list, without empty rows. */
+  .footer-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+    align-items: start;
+    padding-bottom: 22px;
+  }
+  .footer-groups > :nth-child(3) { grid-area: 2 / 2 / 4; }
+  .footer-groups > :nth-child(4) { grid-area: 3 / 1 / 5; }
+  .footer-groups > :last-child { grid-area: 4 / 2; }
+  .site-footer h4 { margin: 0 0 5px; }
+  .site-footer li { overflow-wrap: anywhere; }
+  .site-footer li a { padding-block: 7px; }
   .site-footer li svg { display: none; }
-  .footer-social a { width: 44px; height: 44px; }
-  .footer-fineprint > div > div { gap: 16px; }
-  .footer-fineprint a { padding-block: 4px; }
+  .footer-trust { margin-top: 10px; }
+  .footer-fineprint { font-size: 12px; padding-top: 18px; }
+  .footer-fineprint > div > div { gap: 2px 14px; }
+  .footer-fineprint a { display: inline-flex; align-items: center; min-height: 32px; }
+}
+@media (max-width: 459px) {
+  .footer-fineprint > div, .footer-fineprint > div > div { width: 100%; }
+  .footer-fineprint > div > div { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .footer-fineprint a:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 379px) {
+  .footer-brand { grid-template-columns: 1fr; }
+  .footer-social { grid-area: auto; gap: 10px; }
 }
